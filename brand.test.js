@@ -34,7 +34,8 @@ test('no page uses the old game name outside the protected legal text', () => {
 });
 
 test('no page links to the old domains (the old .com redirects, the old .app is being retired)', () => {
-  const hits = textFiles.filter((f) => BRAND.OLD_DOMAIN_PATTERN.test(withoutPrizeRules(fs.readFileSync(f, 'utf8'))));
+  // vercel.json is exempt: it names the old hosts in order to redirect them.
+  const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && BRAND.OLD_DOMAIN_PATTERN.test(withoutPrizeRules(fs.readFileSync(f, 'utf8'))));
   assert.deepStrictEqual(hits.map(rel), []);
 });
 
@@ -85,5 +86,21 @@ test('the legal pages keep their paths', () => {
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   for (const p of ['/privacy', '/terms', '/delete-account']) {
     assert.ok(v.rewrites.some((r) => r.source === p), p);
+  }
+});
+
+test('the old .com redirects to the same path on the main site, except the files crawlers must fetch directly', () => {
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const host of ['www.37themathpuzzle.com', '37themathpuzzle.com']) {
+    const r = v.redirects.find((x) => (x.has || []).some((h) => h.type === 'host' && h.value === host));
+    assert.ok(r, host);
+    assert.strictEqual(r.destination, BRAND.SITE + '/$1');
+    assert.strictEqual(r.permanent, true);
+    // Vercel matches the source as a regex over the path: check it the same way.
+    const re = new RegExp('^' + r.source + '$');
+    for (const kept of ['/app-ads.txt', '/ads.txt', '/google25ecc382b541775d.html']) assert.ok(!re.test(kept), `${kept} must not redirect`);
+    for (const moved of ['/', '/privacy', '/terms', '/delete-account', '/play/k3xa2b9q', '/blog/why-37/', '/app-ads.txt.bak']) {
+      assert.ok(re.test(moved), `${moved} must redirect`);
+    }
   }
 });

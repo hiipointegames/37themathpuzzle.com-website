@@ -45,6 +45,28 @@
   },
   "redirects": [
     {
+      "source": "/((?!app-ads\\.txt$|ads\\.txt$|google25ecc382b541775d\\.html$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.37themathpuzzle.com"
+        }
+      ],
+      "destination": "https://www.pipdle.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!app-ads\\.txt$|ads\\.txt$|google25ecc382b541775d\\.html$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "37themathpuzzle.com"
+        }
+      ],
+      "destination": "https://www.pipdle.com/$1",
+      "permanent": true
+    },
+    {
       "source": "/draw",
       "destination": "/drawing",
       "permanent": true
