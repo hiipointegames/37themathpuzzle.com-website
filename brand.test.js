@@ -1,0 +1,89 @@
+// Brand guard: every public page uses the values in ./brand.js.
+// Legal text we must not reword is allowed to keep the old name:
+//  - the official $37 prize rules (<section id="prize"> on the home page)
+//  - the drawing pages under drawing/
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const BRAND = require('./brand');
+
+const ROOT = __dirname;
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'drawing']);
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(path.join(dir, e.name), out); }
+    else out.push(path.join(dir, e.name));
+  }
+  return out;
+}
+const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
+const files = walk(ROOT);
+const pages = files.filter((f) => f.endsWith('.html') && !path.basename(f).startsWith('google'));
+const textFiles = files.filter((f) => /\.(html|txt|xml|js|json)$/.test(f) && !f.endsWith('.test.js') && rel(f) !== 'brand.js');
+const withoutPrizeRules = (t) => t.replace(/<section id="prize">[\s\S]*?<\/section>/, '');
+
+test('no page uses the old game name outside the protected legal text', () => {
+  const hits = textFiles.filter((f) => BRAND.OLD_NAME_PATTERN.test(withoutPrizeRules(fs.readFileSync(f, 'utf8'))
+    // the old names stay listed as schema.org alternateName so searches for them still find us
+    .replace(/"alternateName": \[[\s\S]*?\]/, '')));
+  assert.deepStrictEqual(hits.map(rel), []);
+});
+
+test('no page links to the old domains (the old .com redirects, the old .app is being retired)', () => {
+  const hits = textFiles.filter((f) => BRAND.OLD_DOMAIN_PATTERN.test(withoutPrizeRules(fs.readFileSync(f, 'utf8'))));
+  assert.deepStrictEqual(hits.map(rel), []);
+});
+
+test('every canonical URL is on the main site address', () => {
+  for (const f of pages) {
+    const m = fs.readFileSync(f, 'utf8').match(/<link rel="canonical" href="([^"]+)"/);
+    if (m) assert.ok(m[1].startsWith(BRAND.SITE + '/'), `${rel(f)}: ${m[1]}`);
+  }
+});
+
+test('every page has the favicon and the apple-touch-icon, and the files exist', () => {
+  for (const f of pages) {
+    const t = fs.readFileSync(f, 'utf8');
+    assert.match(t, /<link rel="icon" href="\/favicon\.ico"/, rel(f));
+    assert.match(t, /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png">/, rel(f));
+  }
+  for (const icon of ['favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png', 'og-card.jpg', 'app-icon.jpg', 'app-icon.webp']) {
+    assert.ok(fs.existsSync(path.join(ROOT, icon)), icon);
+  }
+});
+
+test('the home page leads with the one-liner, and its meta descriptions are the one-liner', () => {
+  const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(t, new RegExp(`<h1 class="hero-title"><span class="hero-37">${BRAND.NAME}</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER}</p>`));
+  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    assert.ok(t.includes(`<meta ${tag} content="${BRAND.ONE_LINER}">`), tag);
+  }
+  assert.match(t, /<title>Pipdle \|/);
+});
+
+test('schema.org: the game is named Pipdle and the organization links both store pages', () => {
+  const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const graph = JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const game = graph.find((n) => [].concat(n['@type']).includes('VideoGame'));
+  assert.strictEqual(game.name, BRAND.NAME);
+  const org = graph.find((n) => n['@type'] === 'Organization');
+  assert.ok(org.sameAs.some((u) => u.startsWith('https://apps.apple.com/')), 'App Store');
+  assert.ok(org.sameAs.some((u) => u.startsWith('https://play.google.com/')), 'Google Play');
+});
+
+test('app-ads.txt and ads.txt are unchanged by the rebrand (AdMob reads app-ads.txt)', () => {
+  const line = 'google.com, pub-6906001828646372, DIRECT, f08c47fec0942fa0';
+  assert.strictEqual(fs.readFileSync(path.join(ROOT, 'app-ads.txt'), 'utf8').trim(), line);
+  assert.strictEqual(fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8').trim(), line);
+});
+
+test('the legal pages keep their paths', () => {
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const p of ['/privacy', '/terms', '/delete-account']) {
+    assert.ok(v.rewrites.some((r) => r.source === p), p);
+  }
+});

@@ -19,7 +19,7 @@ const SUPABASE_KEY = 'sb_publishable_inh_7hk5qODnKu-fLBGVmw_N4codqp9';
 const CODE_RE = /^[a-z0-9]{6,12}$/;
 const CARD_WIDTH = 1080;
 const CARD_HEIGHT = 760;
-const GENERIC_IMAGE = 'https://www.37themathpuzzle.com/og-card.jpg';
+const GENERIC_IMAGE = 'https://www.pipdle.com/og-card.jpg';
 
 function cardImageUrl(code, supabaseUrl = SUPABASE_URL) {
   return `${supabaseUrl}/storage/v1/object/public/share-cards/${code}.jpg`;
@@ -64,7 +64,7 @@ function renderPlayPage(html, { code, hasCard, supabaseUrl = SUPABASE_URL }) {
   if (!code) return html;
   let out = html.replace(
     /<meta property="og:url" content="[^"]*">/,
-    `<meta property="og:url" content="https://www.37themathpuzzle.com/play/${code}">`,
+    `<meta property="og:url" content="https://www.pipdle.com/play/${code}">`,
   );
   if (!hasCard) return out;
   const img = cardImageUrl(code, supabaseUrl);

@@ -37,7 +37,7 @@ test('no share: the generic magenta page with tumbling dice', () => {
     assert.strictEqual(v.vs, null);
     assert.strictEqual(v.button, null);
     assert.strictEqual(v.dice, true);
-    assert.strictEqual(text(v.headline), "Today's 37 is waiting. Your turn?");
+    assert.strictEqual(text(v.headline), "Today's Pipdle is waiting. Your turn?");
     assert.strictEqual(v.steps.length, 3);
   }
 });
@@ -68,13 +68,13 @@ test('a solved share with no time: no VS strip, "Take the challenge"', () => {
   assert.strictEqual(v.steps[1][1], "Beat @dicegoblin42's time");
 });
 
-test('a forfeit: "37 beat @x", a skull for their side, no time to beat', () => {
+test('a forfeit: "Pipdle beat @x", a skull for their side, no time to beat', () => {
   const v = playView(row({ mode: 'daily', result: 'forfeit', solve_seconds: null }));
   assert.strictEqual(v.theme, PLAY_THEMES.daily);
   assert.strictEqual(v.chip, 'CHALLENGE DAILY #202');
-  assert.strictEqual(text(v.headline), '37 beat @dicegoblin42 today. Can you beat 37? 💀');
+  assert.strictEqual(text(v.headline), 'Pipdle beat @dicegoblin42 today. Can you beat Pipdle? 💀');
   assert.deepStrictEqual(v.vs, { name: '@dicegoblin42', value: '💀' });
-  assert.strictEqual(v.button, "Take on today's 37");
+  assert.strictEqual(v.button, "Take on today's Pipdle");
   assert.strictEqual(v.steps[1][1], "Do what @dicegoblin42 couldn't");
 });
 

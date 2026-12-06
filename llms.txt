@@ -1,4 +1,4 @@
-# 37 - The Math Puzzle
+# Pipdle
 
 > A free math puzzle game for iOS, Android and web browsers. Across every mode you are dealt
 > seven dice and must build one equation that equals exactly 37, using all seven dice and the
@@ -8,7 +8,7 @@
 > list, streaks, badges, Puzzle Pieces and leaderboards.
 
 Publisher: HiiPointe Games LLC
-Website: https://www.37themathpuzzle.com/
+Website: https://www.pipdle.com/
 App Store: https://apps.apple.com/us/app/37-the-math-puzzle/id6762534650
 Google Play: https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37
 Price: Free to download and play, ad supported. No subscription required.
@@ -17,16 +17,16 @@ Content rating: Rated 13+ on the App Store and Google Play. Under-13s should pla
 
 ## Pages
 
-https://www.37themathpuzzle.com/                      - overview, quick facts, full FAQ
-https://www.37themathpuzzle.com/wordle-for-math/      - how 37 compares to Wordle, Nerdle, Mathler
-https://www.37themathpuzzle.com/order-of-operations/  - PEMDAS/BODMAS/BIDMAS/BEDMAS explained
-https://www.37themathpuzzle.com/math-games-for-kids/  - by grade level, teachers, homeschool
-https://www.37themathpuzzle.com/daily-math-puzzle/    - the Daily Challenge and the daily habit
-https://www.37themathpuzzle.com/mental-math-practice/ - for adults and engineers
-https://www.37themathpuzzle.com/glossary/             - all terms defined
-https://www.37themathpuzzle.com/guides/               - strategy guides, Power Dice, exponents, worked solutions
-https://www.37themathpuzzle.com/blog/                 - short posts on puzzles and mental math
-https://37themathpuzzle.app                           - play free in a browser
+https://www.pipdle.com/                      - overview, quick facts, full FAQ
+https://www.pipdle.com/wordle-for-math/      - how Pipdle compares to Wordle, Nerdle, Mathler
+https://www.pipdle.com/order-of-operations/  - PEMDAS/BODMAS/BIDMAS/BEDMAS explained
+https://www.pipdle.com/math-games-for-kids/  - by grade level, teachers, homeschool
+https://www.pipdle.com/daily-math-puzzle/    - the Daily Challenge and the daily habit
+https://www.pipdle.com/mental-math-practice/ - for adults and engineers
+https://www.pipdle.com/glossary/             - all terms defined
+https://www.pipdle.com/guides/               - strategy guides, Power Dice, exponents, worked solutions
+https://www.pipdle.com/blog/                 - short posts on puzzles and mental math
+https://pipdle.app                           - play free in a browser
 
 ## How the puzzle works
 
@@ -97,7 +97,7 @@ Typical session: a few minutes; Solo Blitz rounds run from one to ten minutes.
 Daily time limit: 15:37 (15 minutes 37 seconds) per Daily, cannot be paused.
 Weekly $37 drawing: finishing any Daily (Easy, Challenge or Expert) earns one entry, up to
   3 a day; solve time does not matter; US residents 18 or older with a saved account; no
-  purchase necessary. Official rules: https://www.37themathpuzzle.com/#prize
+  purchase necessary. Official rules: https://www.pipdle.com/#prize
 Content rating: Rated 13+ on both stores.
 Made by: HiiPointe Games LLC, Kansas City.
 
