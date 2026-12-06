@@ -1,0 +1,17 @@
+// The site's brand in ONE place. This is a plain static site with no build
+// step, so the HTML can't import these values. brand.test.js reads them and
+// checks every page against them instead. To change the name, the one-liner
+// or a domain: edit it here, run `node --test`, and the failures list every
+// page that still needs the old value replaced.
+'use strict';
+
+module.exports = Object.freeze({
+  NAME: 'Pipdle',
+  GALAXY: 'the Pippy Way', // galaxy mode, formerly "Sector 73"
+  ONE_LINER:
+    'Pipdle is a free daily math puzzle: roll 7 dice and combine them to hit the target number.',
+  SITE: 'https://www.pipdle.com', // this site; the bare pipdle.com redirects here
+  GAME: 'https://pipdle.app', // the playable web game
+  OLD_NAME_PATTERN: /37\s*(?:-|—|–|&mdash;|&ndash;|,)?\s*the math puzzle/i,
+  OLD_DOMAIN_PATTERN: /37themathpuzzle\.(?:com|app)/,
+});

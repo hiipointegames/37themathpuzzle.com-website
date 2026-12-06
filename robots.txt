@@ -1,4 +1,4 @@
-# 37 - The Math Puzzle | HiiPointe Games LLC
+# Pipdle | HiiPointe Games LLC
 User-agent: *
 Allow: /
 
@@ -34,4 +34,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://www.37themathpuzzle.com/sitemap.xml
+Sitemap: https://www.pipdle.com/sitemap.xml

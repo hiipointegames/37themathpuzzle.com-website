@@ -32,7 +32,7 @@ test('with a card: og:image and twitter:image are the player card, sized, and og
   assert.strictEqual(twImage(html), cardImageUrl('k3xa2b9q'));
   assert.match(html, /<meta property="og:image:width" content="1080">/);
   assert.match(html, /<meta property="og:image:height" content="760">/);
-  assert.strictEqual(ogUrl(html), 'https://www.37themathpuzzle.com/play/k3xa2b9q');
+  assert.strictEqual(ogUrl(html), 'https://www.pipdle.com/play/k3xa2b9q');
   assert.ok(!html.includes(GENERIC_IMAGE), 'generic image fully replaced');
 });
 
@@ -40,7 +40,7 @@ test('without a card: the generic preview stays, only og:url changes', () => {
   const html = renderPlayPage(PAGE, { code: 'k3xa2b9q', hasCard: false });
   assert.strictEqual(ogImage(html), GENERIC_IMAGE);
   assert.strictEqual(twImage(html), GENERIC_IMAGE);
-  assert.strictEqual(ogUrl(html), 'https://www.37themathpuzzle.com/play/k3xa2b9q');
+  assert.strictEqual(ogUrl(html), 'https://www.pipdle.com/play/k3xa2b9q');
 });
 
 test('no code: the page is returned untouched', () => {
