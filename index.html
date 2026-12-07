@@ -225,7 +225,7 @@
       "@id": "https://www.pipdle.com/#webpage",
       "url": "https://www.pipdle.com/",
       "name": "Pipdle | Free Daily Math Game",
-      "description": "Free daily math game for iOS, Android and browser. Build an equation from 7 dice that equals exactly 37. Daily Challenge, streaks, leaderboards, $37 weekly prize.",
+      "description": "Free daily math game for iOS, Android and browser. Build an equation from 7 dice that equals exactly 37. Daily Challenge, streaks and leaderboards.",
       "isPartOf": {
         "@id": "https://www.pipdle.com/#site"
       },
@@ -322,7 +322,7 @@
           "@type": "DefinedTerm",
           "@id": "https://www.pipdle.com/#term-7",
           "name": "Expert",
-          "description": "The same setup as Challenge, but all three Power Dice must be placed correctly. Like Easy and Challenge, finishing it earns an entry into that week’s $37 drawing.",
+          "description": "The same setup as Challenge, but all three Power Dice must be placed correctly.",
           "inDefinedTermSet": {
             "@id": "https://www.pipdle.com/#glossary"
           }
@@ -984,28 +984,6 @@
       .hero{padding-top:16px !important}
     }
     .jump-nav-bottom{padding:30px 16px 22px;margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}
-    /* This week's $37 drawing: the one pill that should catch the eye. */
-    .jump-nav .jump-drawing{color:#fff;font-weight:600;border-color:rgba(255,43,208,.75);
-      background:linear-gradient(95deg,rgba(255,43,208,.28),rgba(177,59,255,.28));
-      box-shadow:0 0 14px rgba(255,43,208,.35);display:inline-flex;align-items:center;gap:7px}
-    .jump-nav .jump-drawing:hover{background:linear-gradient(95deg,rgba(255,43,208,.42),rgba(177,59,255,.42));
-      border-color:#ff2bd0;color:#fff}
-    .live-dot{width:8px;height:8px;border-radius:50%;background:#ff2bd0;box-shadow:0 0 0 0 rgba(255,43,208,.7);
-      animation:livePulse 1.8s ease-out infinite;flex:none}
-    @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(255,43,208,.7)}100%{box-shadow:0 0 0 9px rgba(255,43,208,0)}}
-    /* The hero's live card for the drawing. Works as a plain link with no JS. */
-    .draw-card{display:grid;gap:4px;margin-top:16px;padding:14px 18px;border-radius:16px;text-decoration:none;
-      color:var(--ink);border:1px solid rgba(255,43,208,.6);
-      background:radial-gradient(ellipse at 0% 0%,rgba(255,43,208,.22),transparent 60%),
-        radial-gradient(ellipse at 100% 100%,rgba(177,59,255,.22),transparent 60%),rgba(12,8,30,.85);
-      box-shadow:0 0 24px rgba(255,43,208,.22);transition:transform .2s,box-shadow .2s}
-    .draw-card:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(255,43,208,.4)}
-    .draw-card:focus-visible{outline:2px solid #ff2bd0;outline-offset:3px}
-    .draw-card .dc-eyebrow{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;
-      letter-spacing:.12em;text-transform:uppercase;color:#ff7ae6}
-    .draw-card .dc-stats{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.12rem;line-height:1.3}
-    .draw-card .dc-cta{font-weight:600;color:var(--gold-bright);font-size:.95rem}
-    @media(prefers-reduced-motion:reduce){.live-dot{animation:none}.draw-card{transition:none}}
     footer .social-row{display:flex;justify-content:center;gap:16px;margin:0 0 18px}
     .updated{text-align:center;color:var(--muted);font-size:.8rem;margin:0 0 12px;opacity:.75}
     @media(max-width:860px){.jump-nav{gap:5px 6px;padding:12px 10px 0}
@@ -1113,36 +1091,6 @@
       .pod-label{font-size:.72rem;min-height:2.8em}
       .pod-1 .pod-label{font-size:.78rem}
       .podium-cta .web-btn{width:100%;justify-content:center}
-    }
-    /* --- weekly prize banner --- */
-    .prize-bar{position:relative;z-index:8;
-      background:linear-gradient(100deg,#f5c84b 0%,#ffe07a 28%,#f5c84b 55%,#ffd45e 100%);
-      background-size:220% 100%;animation:prizeshine 7s linear infinite;
-      border-bottom:1px solid rgba(0,0,0,.22);
-      box-shadow:0 4px 26px rgba(245,200,75,.30)}
-    @keyframes prizeshine{0%{background-position:0% 0}100%{background-position:220% 0}}
-    .prize-inner{max-width:1120px;margin:0 auto;padding:11px 18px;
-      display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-      text-align:center}
-    .prize-flash{font-size:1.25rem;line-height:1}
-    .prize-main{font-family:'Fredoka',sans-serif;font-weight:700;color:#1a1400;
-      font-size:1.12rem;letter-spacing:-.2px;white-space:nowrap}
-    .prize-main strong{font-size:1.28rem}
-    .prize-sub{color:#3a2d00;font-size:.9rem;font-weight:500;opacity:.92;flex:1 1 320px;min-width:0;max-width:640px}
-    .prize-cta{flex:0 0 auto;background:#1a1400;color:#ffe07a;text-decoration:none;
-      font-family:'Fredoka',sans-serif;font-weight:600;font-size:.86rem;
-      padding:7px 16px;border-radius:999px;white-space:nowrap;
-      transition:transform .16s,background .16s}
-    .prize-cta:hover{transform:translateY(-1px);background:#2b2200;color:#fff}
-    .prize-cta-text{cursor:default}
-    .prize-cta-text:hover{transform:none;background:#1a1400;color:#ffe07a}
-    @media(max-width:860px){
-      .prize-inner{gap:7px;padding:10px 14px}
-      .prize-main{font-size:1rem}
-      .prize-main strong{font-size:1.15rem}
-      .prize-sub{display:none}          /* one line on phones; the details live in the rules */
-      .prize-inner{flex-wrap:nowrap}
-      .prize-cta{font-size:.8rem;padding:6px 14px}
     }
     .rules-lede{max-width:640px;margin:0 auto 26px;text-align:center;color:var(--ink);
       font-size:1.04rem;line-height:1.7}
@@ -1372,33 +1320,6 @@
       .store-btn .lg{font-size:1.04rem !important}
     }
 
-    /* --- $37 Prize Rules tab: money green, animated --- */
-    .ctab[data-goto="prize"]{
-      background:linear-gradient(100deg,#0b7a3d 0%,#1db954 28%,#5ee08a 50%,#1db954 72%,#0b7a3d 100%) !important;
-      background-size:240% 100% !important;
-      color:#04240f !important; font-weight:700 !important;
-      border-color:rgba(255,255,255,.5) !important;
-      text-shadow:0 1px 0 rgba(255,255,255,.35);
-      box-shadow:0 4px 18px rgba(29,185,84,.5), inset 0 1px 0 rgba(255,255,255,.45) !important;
-      animation:moneyFlow 5s linear infinite, moneyPulse 2.6s ease-in-out infinite !important;
-    }
-    @keyframes moneyFlow{0%{background-position:0% 0}100%{background-position:240% 0}}
-    @keyframes moneyPulse{
-      0%,100%{box-shadow:0 4px 18px rgba(29,185,84,.5), inset 0 1px 0 rgba(255,255,255,.45)}
-      50%{box-shadow:0 6px 28px rgba(94,224,138,.85), inset 0 1px 0 rgba(255,255,255,.6)}
-    }
-    .ctab[data-goto="prize"]:hover{
-      color:#04240f !important; border-color:#fff !important;
-      transform:translateY(-1px);
-    }
-    .ctab[data-goto="prize"][aria-selected="true"]{
-      color:#04240f !important;
-      border-color:#fff !important;
-      box-shadow:0 0 0 3px rgba(255,255,255,.9), 0 6px 26px rgba(29,185,84,.7) !important;
-    }
-    @media(prefers-reduced-motion:reduce){
-      .ctab[data-goto="prize"]{animation:none !important}
-    }
 
   /* "Keep reading" — the cross-link to the guides on .app. It carries real SEO
      weight (it is how crawlers reach the guide set from this domain), so it
@@ -1443,15 +1364,6 @@
 </style>
 </head>
 <body>
-<aside class="prize-bar" role="note">
-  <div class="prize-inner">
-    <span class="prize-flash">🏆</span>
-    <span class="prize-main">Win <strong>$37</strong> every week</span>
-    <span class="prize-sub">Finish any Daily Challenge - Easy, Challenge or Expert - to enter Sunday’s draw. Up to 3 entries a day, 21 a week. Free to play.</span>
-    <a class="prize-cta" href="/drawing">See the drawing &rarr;</a>
-  </div>
-</aside>
-
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="cosmos"></div>
 <div class="galaxy"></div>
@@ -1498,11 +1410,6 @@
         </a>
       </div>
       <p class="hero-freebie">Free to download. Free to play.</p>
-      <a class="draw-card" href="/drawing" id="drawCard">
-        <span class="dc-eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="dcEyebrow">$37 weekly drawing</span></span>
-        <span class="dc-stats" id="dcStats">Every Daily you finish is an entry. See who&#x27;s in the hat.</span>
-        <span class="dc-cta"><span id="dcCta">See this week&#x27;s drawing</span> &rarr;</span>
-      </a>
       </div>
     </div>
     <div class="phone-stage">
@@ -1520,12 +1427,12 @@
 <!-- HOW IT WORKS -->
 <main id="main">
   <div class="carousel" id="carousel">
-    <div class="ctabs" role="tablist" aria-label="Sections"><button type="button" class="ctab" data-goto="prize">💵 $37 Prize Rules</button><button type="button" class="ctab" data-goto="how">How to play</button><button type="button" class="ctab" data-goto="modes">Game modes</button><button type="button" class="ctab" data-goto="example">Winning examples</button><button type="button" class="ctab" data-goto="power">Power Dice</button><button type="button" class="ctab" data-goto="podium">🏆 Daily Podium</button><button type="button" class="ctab" data-goto="reviews">Reviews</button><button type="button" class="ctab" data-goto="faq">FAQ</button><button type="button" class="ctab" data-goto="about">Who it&#x27;s for</button><button type="button" class="ctab ctab-hot" data-goto="learn-more">Blog &amp; Guides</button><button type="button" class="ctab" data-goto="at-a-glance">Quick facts</button><button type="button" class="ctab" data-goto="glossary">Glossary</button><button type="button" class="ctab" data-goto="download">Get the game</button></div>
+    <div class="ctabs" role="tablist" aria-label="Sections"><button type="button" class="ctab" data-goto="how">How to play</button><button type="button" class="ctab" data-goto="modes">Game modes</button><button type="button" class="ctab" data-goto="example">Winning examples</button><button type="button" class="ctab" data-goto="power">Power Dice</button><button type="button" class="ctab" data-goto="podium">🏆 Daily Podium</button><button type="button" class="ctab" data-goto="reviews">Reviews</button><button type="button" class="ctab" data-goto="faq">FAQ</button><button type="button" class="ctab" data-goto="about">Who it&#x27;s for</button><button type="button" class="ctab ctab-hot" data-goto="learn-more">Blog &amp; Guides</button><button type="button" class="ctab" data-goto="at-a-glance">Quick facts</button><button type="button" class="ctab" data-goto="glossary">Glossary</button><button type="button" class="ctab" data-goto="download">Get the game</button></div>
     <div class="cbar">
       <button type="button" class="cnav prev" aria-label="Previous section"><span class="cnav-ar">&lsaquo;</span><span class="cnav-tx">Previous</span></button>
       <div class="cnow" aria-live="polite">
         <span class="cnow-t" id="cnow-title">How to play</span>
-        <span class="cnow-n" id="cnow-count">1 of 11</span>
+        <span class="cnow-n" id="cnow-count">1 of 10</span>
         <span class="cprog"><i id="cprog-fill"></i></span>
       </div>
       <button type="button" class="cnav next" aria-label="Next section"><span class="cnav-tx">Next</span><span class="cnav-ar">&rsaquo;</span></button>
@@ -1533,28 +1440,6 @@
     <div class="cstage">
       <button type="button" class="carrow prev" aria-label="Previous section">&lsaquo;</button>
       <div class="ctrack" id="ctrack" tabindex="0" aria-label="Swipe or use arrow keys">
-      <div class="slide" data-slide="prize" role="tabpanel" aria-label="💵 $37 Prize Rules">
-        <div class="slide-inner"><section id="prize">
-  <div class="wrap">
-    <p class="eyebrow reveal in">Weekly Giveaway</p>
-    <h2 class="sec-title reveal in">$37 Prize Rules</h2>
-    <p class="rules-lede reveal in">Play the Daily Challenges for free. Finish any one of the three - Easy, Challenge or Expert - on any day, and you are entered into that week’s drawing for <strong>$37</strong>. Your time does not matter, and finishing all three earns three entries. No purchase necessary.</p>
-    <div class="rules reveal in">
-      <div class="rule"><h3>The game</h3><p>Solve any of the three Daily Challenges - Easy, Challenge or Expert - which reset every day at 12:00am ET. Finishing a Daily Challenge is what enters you - <strong>you do not need to be fastest, and your solve time does not matter</strong>. Each mode still has its own podium and leaderboard, but those decide bragging rights, not entries. One winner is randomly selected every Sunday by 9:00pm ET and announced on all of our social channels, linked at the bottom of this page. All times are US Eastern Time (ET), which is EDT while daylight saving is in effect and EST at other times – this giveaway runs across both.</p></div>
-      <div class="rule"><h3>Eligibility</h3><p>Players must be at least 18 years old and must live in the United States. You also need a saved account, meaning a custom username, a password, and an email address attached to the account, so that we can contact you for payment information.</p><p>You must also <strong>confirm in the app that you are 18 or older and live in the United States</strong>. You are asked when you create your account, and on the giveaway details screen if you already have one. It takes one tap, it is the only record we keep of your eligibility, and <strong>we cannot enter you into a drawing without it</strong> – however many Daily Challenges you finish.</p></div>
-      <div class="rule"><h3>Verified email (from 8 November 2026)</h3><p>From 8 November 2026, an entry also needs a verified email: in the app, you enter a 6-digit code we send to the email address on your account. You have 7 days to do this, counted from the first time you play on an app version that can verify (1.0.335 or later), and never starting before 8 November 2026. After those 7 days, a Daily earns an entry only if the email on your account is the one you verified. If you are on an older app version, nothing changes until you update. Verification is free and takes about 30 seconds. Entries earned before then are not affected. Accounts created before 9 November 2026 with a real email address are treated as verified.</p></div>
-      <div class="rule"><h3>How many entries you can earn</h3><p>One entry for every Daily Challenge you finish. There are three a day – Easy, Challenge and Expert – and you get <strong>one attempt at each per day</strong>, so <strong>3 entries a day</strong> is the ceiling. Finish all three every day and that is <strong>21 entries in a Sunday-to-Saturday week, all of them yours</strong>, plus up to 10 bonus entries for inviting friends (see below) – one person really can hold all 21. Finishing two modes on the same day is two entries. Entries do not carry over: every Sunday the count resets and a new week begins.</p></div>
-      <div class="rule"><h3>Bonus entries for inviting friends (from 26 October 2026)</h3><p>You earn <strong>2 bonus entries</strong> for each friend who (1) creates a new 37 account on or after 25 October 2026, (2) enters your username as the person who invited them, during sign-up or within 7 days of creating their account, and (3) finishes a Daily Challenge that itself earns an entry under these rules (so the friend must also be 18+, live in the US, and have an email address on their account, which from 8 November 2026 must be verified). The bonus goes into the drawing for the week in which your friend’s qualifying Daily falls. You must be eligible that week yourself. <strong>Bonus entries are capped at 10 per week (5 friends); there is no limit on how many weeks you can earn them.</strong> Your friend gets no bonus. Each person can name only one inviter, ever, and cannot name themselves. Inviting is free; no purchase is needed. We may refuse or remove bonus entries obtained by creating accounts for people who do not exist, or by one person using several accounts, and they count towards disqualification as set out in the <a href="/terms">Terms</a>. Bonus entries are included in the entry count shown on the drawing page.</p></div><div class="rule"><h3>What does not earn an entry</h3><p>Practice rounds never earn entries, however many you play – only the Daily Challenge for each mode counts. And a Daily you finish while you are not eligible – under 18, living outside the United States, without a saved account and a verified email address, or without the confirmation described above – earns no entry, even though your time may still appear on that day’s podium.</p></div><div class="rule"><h3>Becoming eligible later does not backfill</h3><p>Eligibility is <strong>not retroactive</strong>. If you finish Dailies and then sort out your account, your email or the confirmation afterwards, those earlier Dailies stay unentered – we cannot go back and count them. Entries begin from the moment you qualify, which is why it is worth getting it done before you play rather than after.</p></div><div class="rule"><h3>Entry period</h3><p>Each drawing runs weekly, from Sunday through Saturday. Every entry earned during that week goes into that week’s drawing, and all entries are drawn together regardless of which mode earned them.</p></div><div class="rule"><h3>Which week each drawing covers</h3><p>A Sunday drawing covers <strong>the seven days that ended the day before it</strong>. The first drawing is <strong>Sunday 27 September 2026</strong>, for 20–26 September; the last is <strong>Sunday 28 February 2027</strong>, for 21–27 February. A Daily you finish on a drawing day itself counts towards the <em>following</em> week’s drawing, not the one held that evening.</p></div><div class="rule"><h3>Odds of winning</h3><p>Your odds depend on the total number of entries that week’s drawing receives from all eligible players. We cannot state a figure in advance, because that number is not known until the week closes. What you can control is your share of it: every Daily Challenge you finish is another entry, so finishing all three every day – up to <strong>21 entries a week from your own Dailies</strong>, plus up to 10 bonus entries for inviting friends – gives you the best chance available to you.</p></div>
-      <div class="rule"><h3>Claiming your prize</h3><p>If you win, HiiPointe Games LLC will email you from <strong>contactus@hiipointegames.com</strong>. We will send a maximum of two emails. You have <strong>4 weeks from the date of the first email</strong> to reply with your payment details. If we do not hear from you within those 4 weeks, the prize is forfeited. Please check your spam folder, and add our address to your contacts so our emails reach you. A forfeited prize is not redrawn &mdash; we do not pick a replacement winner from that week&#x27;s entries. It rolls forward instead: the unclaimed $37 is added to the prize for the next weekly drawing held after the claim period ends, so that drawing&#x27;s winner receives $74. A rolled-forward prize that also goes unclaimed rolls forward again the same way. If the claim period ends after the final drawing on 28 February 2027 there is no drawing left to roll into, and HiiPointe Games LLC retains the prize.</p></div>
-      <div class="rule"><h3>Emails we send you</h3><p>If your account has an email address attached, we may email you about this giveaway &mdash; for example to confirm that you have earned an entry that week, to tell you the entry rules have changed, or to tell you your account is not yet eligible. <strong>We send at most one entry confirmation per week</strong>, so playing every day does not mean an email every day. We may also tell you about other prize draws or promotions we run in future. Every one of these emails tells you how to stop receiving them, and opting out never affects your ability to play, to earn entries, or to be paid if you win. This is separate from the prize emails described above: if you win, we contact you whether or not you have opted out. Account emails such as password resets are not affected either.</p></div>
-      <div class="rule"><h3>Payment</h3><p>All prizes are paid via Venmo or Zelle, no exceptions, sent directly from HiiPointe Games LLC, the company behind 37 - The Math Puzzle.</p></div><div class="rule"><h3>Taxes</h3><p>Any tax on a prize is the winner’s responsibility. A single prize of this size is far below the level at which we have to report anything, but if the prizes we pay to one winner total <strong>$600 or more in a calendar year</strong>, we are required to collect a completed IRS Form W-9 before paying any further prize, and to report the total to the IRS. We cannot give tax advice.</p></div>
-      <div class="rule"><h3>Duration</h3><p>The giveaway runs from Sunday 20 September 2026 through Saturday 27 February 2027, which is 23 full weekly drawings. An extension is possible and would be announced at a later date.</p></div>
-      <div class="rule"><h3>Cost to enter</h3><p>None. 37 - The Math Puzzle is free to download and free to play, and no purchase is required to enter or to win (you couldn&rsquo;t buy anything in here if you tried, lol).</p></div>
-      <div class="rule"><h3>Who won</h3><p>Winners are announced on all of our social channels, linked at the bottom of this page. If you would rather ask us directly, email <a href="mailto:contactus@hiipointegames.com">contactus@hiipointegames.com</a> within 60 days of a drawing and we will reply with the winning username for that week. We publish a winner’s username – never their real name, email address or payment details. If you would prefer your username not to be published, tell us and we will withhold it; you can still claim the prize.</p></div><div class="rule"><h3>This week&#x27;s entrants</h3><p>From the drawing of Sunday 11 October 2026, while a drawing week is open we show the username of each entrant and the number of entries they hold at <a href="/drawing">37themathpuzzle.com/drawing</a>. The list updates once a day, shortly after midnight ET, with the Daily Challenges completed the day before. It shows nothing else about entrants, and after the drawing it shows the winning username. If you would rather be listed as &ldquo;Anonymous entrant&rdquo;, email <a href="mailto:contactus@hiipointegames.com">contactus@hiipointegames.com</a>; your entries still count.</p></div><div class="rule"><h3>Void where prohibited</h3><p>This promotion is void where prohibited or restricted by law, and is subject to all applicable federal, state and local laws. It is open only to residents of the United States who are 18 or older.</p></div><div class="rule"><h3>Sponsor</h3><p>This promotion is sponsored solely by HiiPointe Games LLC. It is not sponsored, endorsed, administered by, or associated with Apple Inc. or Google LLC. Apple is not a sponsor of, and is not responsible for conducting, this promotion.</p></div>
-    </div>
-  </div>
-</section></div>
-      </div>
       <div class="slide" data-slide="how" role="tabpanel" aria-label="How to play">
         <div class="slide-inner"><section id="how">
   <div class="wrap">
@@ -1608,7 +1493,7 @@
         <div class="mode-tag">Mode 3</div>
         <h3>Expert</h3>
         <p class="mode-dice">4 white + 3 Power Dice</p>
-        <p>Same setup as Challenge, stricter bar. Nothing short of all three Power Dice placed correctly counts. Like Easy and Challenge, finishing it earns an entry into that week’s $37 drawing.</p>
+        <p>Same setup as Challenge, stricter bar. Nothing short of all three Power Dice placed correctly counts.</p>
         <p class="mode-win"><span>To win</span> All 3 Power Dice used correctly — a Perfect Solve.</p>
       </div>
     </div>
@@ -1830,10 +1715,6 @@
       <details class="faq-item">
         <summary><h4>What age rating is Pipdle?</h4></summary>
         <p>Pipdle is rated 13+ on both the App Store and Google Play. The content is a dice and arithmetic puzzle with nothing objectionable in it; the rating reflects that the game is ad-supported, carries player-chosen usernames on public leaderboards, and is built for a general teen and adult audience rather than as a children&#x27;s product. Younger players are welcome alongside a parent or teacher.</p>
-      </details>
-      <details class="faq-item">
-        <summary><h4>Can you win money playing Pipdle?</h4></summary>
-        <p>Yes. Finish any Daily Challenge - Easy, Challenge or Expert - and you are entered into that week&#x27;s drawing. Your solve time does not matter; finishing is the whole requirement. There are three Dailies a day and one attempt at each, so you can earn up to 3 entries a day and up to 21 entries in a Sunday-to-Saturday week from your own Dailies, all of them yours, plus up to 10 bonus entries a week for inviting friends. Eligibility is not retroactive, so sort it out before you play. Each Sunday drawing covers the seven days that ended the day before. One winner is picked at random every Sunday by 9:00pm ET to receive $37, paid by Venmo or Zelle. Winners are emailed from contactus@hiipointegames.com and have 4 weeks to reply before the prize is forfeited; a forfeited prize is not redrawn, it rolls into the next weekly drawing. Entrants must be 18 or older, live in the United States, have a saved account with an email attached, and confirm in the app that they are 18 or older and live in the US - you are asked when you create your account, and on the giveaway details if you already have one; we cannot enter you without it. From 8 November 2026 you'll also need to verify your email with a code in the app (you get 7 days once your app can do it). Practice rounds do not earn entries. The giveaway runs from 20 September 2026 to 27 February 2027. Pipdle is free to play and no purchase is necessary to enter or win. This promotion is sponsored solely by HiiPointe Games LLC and is not sponsored, endorsed, administered by, or associated with Apple Inc. or Google LLC.</p>
       </details>
       <details class="faq-item">
         <summary><h4>Does Pipdle have ads?</h4></summary>
@@ -2152,7 +2033,7 @@
         <div class="gloss-item"><dt>Puzzle Piece</dt><dd>The collectable reward from the Dailies: 1 for a Perfect Solve on the Challenge Daily, 2 for an Expert Daily solved in under 37 seconds. Practice and Blitz earn none.</dd></div>
         <div class="gloss-item"><dt>Easy</dt><dd>The mode with seven white dice and no Power Dice rules. Any equation using all seven that equals 37 wins.</dd></div>
         <div class="gloss-item"><dt>Challenge</dt><dd>The mode with four white dice plus three Power Dice, where at least two of the three must be placed correctly.</dd></div>
-        <div class="gloss-item"><dt>Expert</dt><dd>The same setup as Challenge, but all three Power Dice must be placed correctly. Like Easy and Challenge, finishing it earns an entry into that week’s $37 drawing.</dd></div>
+        <div class="gloss-item"><dt>Expert</dt><dd>The same setup as Challenge, but all three Power Dice must be placed correctly.</dd></div>
         <div class="gloss-item"><dt>Practice</dt><dd>The untimed version of any mode, with unlimited rolls. Practice runs do not post to the Global Leaderboards.</dd></div>
         <div class="gloss-item"><dt>Blitz Colosseum</dt><dd>The speed area of the game, containing Solo Blitz and Blitz Battle.</dd></div>
         <div class="gloss-item"><dt>Solo Blitz</dt><dd>Single-player speed rounds running from one minute to ten minutes, raced against your own previous best times.</dd></div>
@@ -2190,7 +2071,7 @@
       </div>
       <button type="button" class="carrow next" aria-label="Next section">&rsaquo;</button>
     </div>
-    <div class="cdots"><button type="button" class="cdot" data-goto="prize" aria-label="💵 $37 Prize Rules"></button><button type="button" class="cdot" data-goto="how" aria-label="How to play"></button><button type="button" class="cdot" data-goto="modes" aria-label="Game modes"></button><button type="button" class="cdot" data-goto="example" aria-label="Winning examples"></button><button type="button" class="cdot" data-goto="power" aria-label="Power Dice"></button><button type="button" class="cdot" data-goto="podium" aria-label="🏆 Daily Podium"></button><button type="button" class="cdot" data-goto="reviews" aria-label="Reviews"></button><button type="button" class="cdot" data-goto="faq" aria-label="FAQ"></button><button type="button" class="cdot" data-goto="about" aria-label="Who it&#x27;s for"></button><button type="button" class="cdot" data-goto="learn-more" aria-label="Blog &amp; Guides"></button><button type="button" class="cdot" data-goto="at-a-glance" aria-label="Quick facts"></button><button type="button" class="cdot" data-goto="glossary" aria-label="Glossary"></button><button type="button" class="cdot" data-goto="download" aria-label="Get the game"></button></div>
+    <div class="cdots"><button type="button" class="cdot" data-goto="how" aria-label="How to play"></button><button type="button" class="cdot" data-goto="modes" aria-label="Game modes"></button><button type="button" class="cdot" data-goto="example" aria-label="Winning examples"></button><button type="button" class="cdot" data-goto="power" aria-label="Power Dice"></button><button type="button" class="cdot" data-goto="podium" aria-label="🏆 Daily Podium"></button><button type="button" class="cdot" data-goto="reviews" aria-label="Reviews"></button><button type="button" class="cdot" data-goto="faq" aria-label="FAQ"></button><button type="button" class="cdot" data-goto="about" aria-label="Who it&#x27;s for"></button><button type="button" class="cdot" data-goto="learn-more" aria-label="Blog &amp; Guides"></button><button type="button" class="cdot" data-goto="at-a-glance" aria-label="Quick facts"></button><button type="button" class="cdot" data-goto="glossary" aria-label="Glossary"></button><button type="button" class="cdot" data-goto="download" aria-label="Get the game"></button></div>
   </div>
   <section id="get-it" class="bottom-cta">
   <div class="wrap">
@@ -2223,8 +2104,6 @@
 
 <!-- FOOTER -->
 <nav class="jump-nav jump-nav-bottom" aria-label="Section navigation">
-  <a class="jump-drawing" href="/drawing"><span class="live-dot" aria-hidden="true"></span>This week&#x27;s $37 drawing</a>
-  <a href="#prize" data-goto="prize">$37 Prize Rules</a>
   <a href="#how" data-goto="how">How to play</a>
   <a href="#example" data-goto="example">Winning examples</a>
   <a href="#modes" data-goto="modes">Game modes</a>
@@ -2411,25 +2290,4 @@
 </script>
 
 
-<script src="/drawing/drawPool.js" defer></script>
-<script>
-// The hero's live drawing card. Fetched after load so it never delays the page;
-// on any failure the card keeps its plain text and still links to /drawing.
-window.addEventListener('load', function () {
-  if (!window.DrawPool || !window.fetch) return;
-  fetch('https://xpruolmmhssfrgqkcfqx.supabase.co/rest/v1/rpc/get_contest_pool', {
-    method: 'POST',
-    headers: { apikey: 'sb_publishable_inh_7hk5qODnKu-fLBGVmw_N4codqp9', 'Content-Type': 'application/json' },
-    body: '{}'
-  })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (pool) {
-      var t = window.DrawPool.cardText(window.DrawPool.viewModel(pool));
-      document.getElementById('dcEyebrow').textContent = t.eyebrow;
-      document.getElementById('dcStats').textContent = t.stats;
-      document.getElementById('dcCta').textContent = t.cta;
-    })
-    .catch(function () {});
-});
-</script>
 </body></html>

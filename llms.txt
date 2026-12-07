@@ -95,9 +95,6 @@ Multiplayer: Battle Friends head to head, and 1-v-1 Blitz Battle.
 Progress: streaks, badges, Puzzle Pieces, personal stats, daily podium, Global Leaderboard.
 Typical session: a few minutes; Solo Blitz rounds run from one to ten minutes.
 Daily time limit: 15:37 (15 minutes 37 seconds) per Daily, cannot be paused.
-Weekly $37 drawing: finishing any Daily (Easy, Challenge or Expert) earns one entry, up to
-  3 a day; solve time does not matter; US residents 18 or older with a saved account; no
-  purchase necessary. Official rules: https://www.pipdle.com/#prize
 Content rating: Rated 13+ on both stores.
 Made by: HiiPointe Games LLC, Kansas City.
 

@@ -14,4 +14,6 @@ module.exports = Object.freeze({
   GAME: 'https://pipdle.app', // the playable web game
   OLD_NAME_PATTERN: /37\s*(?:-|—|–|&mdash;|&ndash;|,)?\s*the math puzzle/i,
   OLD_DOMAIN_PATTERN: /37themathpuzzle\.(?:com|app)/,
+  // The weekly $37 giveaway ended on 2026-12-06 and was removed from every page.
+  GIVEAWAY_PATTERN: /giveaway|\$37|sweepstake|official rules|prize|\/drawing|#prize|win money/i,
 });
