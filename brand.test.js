@@ -1,7 +1,4 @@
 // Brand guard: every public page uses the values in ./brand.js.
-// Legal text we must not reword is allowed to keep the old name:
-//  - the official $37 prize rules (<section id="prize"> on the home page)
-//  - the drawing pages under drawing/
 'use strict';
 
 const test = require('node:test');
@@ -11,7 +8,7 @@ const path = require('path');
 const BRAND = require('./brand');
 
 const ROOT = __dirname;
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'drawing']);
+const SKIP_DIRS = new Set(['.git', 'node_modules']);
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -24,10 +21,9 @@ const rel = (f) => path.relative(ROOT, f).split(path.sep).join('/');
 const files = walk(ROOT);
 const pages = files.filter((f) => f.endsWith('.html') && !path.basename(f).startsWith('google'));
 const textFiles = files.filter((f) => /\.(html|txt|xml|js|json)$/.test(f) && !f.endsWith('.test.js') && rel(f) !== 'brand.js');
-const withoutPrizeRules = (t) => t.replace(/<section id="prize">[\s\S]*?<\/section>/, '');
 
-test('no page uses the old game name outside the protected legal text', () => {
-  const hits = textFiles.filter((f) => BRAND.OLD_NAME_PATTERN.test(withoutPrizeRules(fs.readFileSync(f, 'utf8'))
+test('no page uses the old game name', () => {
+  const hits = textFiles.filter((f) => BRAND.OLD_NAME_PATTERN.test(fs.readFileSync(f, 'utf8')
     // the old names stay listed as schema.org alternateName so searches for them still find us
     .replace(/"alternateName": \[[\s\S]*?\]/, '')));
   assert.deepStrictEqual(hits.map(rel), []);
@@ -35,7 +31,7 @@ test('no page uses the old game name outside the protected legal text', () => {
 
 test('no page links to the old domains (the old .com redirects, the old .app is being retired)', () => {
   // vercel.json is exempt: it names the old hosts in order to redirect them.
-  const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && BRAND.OLD_DOMAIN_PATTERN.test(withoutPrizeRules(fs.readFileSync(f, 'utf8'))));
+  const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && BRAND.OLD_DOMAIN_PATTERN.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
 });
 
@@ -103,4 +99,22 @@ test('the old .com redirects to the same path on the main site, except the files
       assert.ok(re.test(moved), `${moved} must redirect`);
     }
   }
+});
+
+test('the ended $37 giveaway is mentioned nowhere, and its pages are gone', () => {
+  // vercel.json is exempt: it names /drawing in order to redirect it.
+  const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && BRAND.GIVEAWAY_PATTERN.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(hits.map(rel), []);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'drawing')), 'drawing/ removed');
+});
+
+test('the old giveaway URLs answer a 301 to the home page, never a 404', () => {
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const src of ['/drawing', '/drawing/', '/drawing/:path+', '/draw', '/draw/', '/draw/:path+']) {
+    const r = v.redirects.find((x) => x.source === src);
+    assert.ok(r, src);
+    assert.strictEqual(r.destination, '/');
+    assert.strictEqual(r.statusCode, 301);
+  }
+  assert.ok(!v.rewrites.some((r) => /^\/draw/.test(r.source)), 'no rewrite still points into drawing/');
 });

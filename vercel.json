@@ -17,22 +17,6 @@
       "destination": "/play/index.html"
     },
     {
-      "source": "/drawing",
-      "destination": "/drawing/index.html"
-    },
-    {
-      "source": "/drawing/live",
-      "destination": "/drawing/live.html"
-    },
-    {
-      "source": "/draw",
-      "destination": "/drawing/index.html"
-    },
-    {
-      "source": "/draw/",
-      "destination": "/drawing/index.html"
-    },
-    {
       "source": "/play/:code",
       "destination": "/api/play?code=:code"
     }
@@ -67,14 +51,34 @@
       "permanent": true
     },
     {
+      "source": "/drawing",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/drawing/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/drawing/:path+",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/draw",
-      "destination": "/drawing",
-      "permanent": true
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/draw/",
-      "destination": "/drawing",
-      "permanent": true
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/draw/:path+",
+      "destination": "/",
+      "statusCode": 301
     }
   ]
 }
