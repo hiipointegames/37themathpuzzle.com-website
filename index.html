@@ -338,26 +338,6 @@
     </div>
     <p class="free-note">Free to download. Free to play. No subscription.</p>
 
-    <div class="demo" id="demo">
-      <div class="demo-head">
-        <p>Try a roll. Use all 7 dice once to hit</p>
-        <p class="target"><span>Target</span> <b>65</b></p>
-      </div>
-      <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
-      <p class="demo-solution" hidden>One answer: <span class="eq">6 × 5 × 2 + 4 + 4 − 3 × 1 = 65</span></p>
-      <div class="demo-actions">
-        <button type="button" class="btn primary" data-act="roll">Roll new dice</button>
-        <button type="button" class="btn" data-act="show" aria-expanded="false">Show a solution</button>
-      </div>
-      <script type="application/json" id="demo-rolls">[
-        {"dice":[4,1,6,3,5,4,2],"target":65,"solution":"6 × 5 × 2 + 4 + 4 − 3 × 1"},
-        {"dice":[3,5,1,6,2,4,3],"target":23,"solution":"6 × 3 + 5 + 4 − 3 − 2 + 1"},
-        {"dice":[6,1,5,3,4,2,5],"target":31,"solution":"5 × 5 − 4 + 6 × 2 − 3 + 1"},
-        {"dice":[5,6,1,4,2,3,6],"target":41,"solution":"(6 + 6) × 4 − 5 − 3 + 2 − 1"},
-        {"dice":[2,6,4,3,1,5,2],"target":21,"solution":"4 ^ 2 + 5 + 6 − 3 − 2 − 1"},
-        {"dice":[2,6,1,5,6,3,2],"target":56,"solution":"6 × 6 + 5 × 3 + 2 + 2 + 1"}
-      ]</script>
-    </div>
     <a class="scroll-cue" href="#what"><span class="cue-label">Scroll</span><i aria-hidden="true"></i></a>
   </div>
 </section>
@@ -427,6 +407,31 @@
       <div class="card blue"><span class="die blue" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><h3>Blue: multiply or divide</h3><p>The blue die must be part of a multiplication or a division.</p></div>
       <div class="card red"><span class="die red" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><h3>Red: the exponent</h3><p>The red die must be used in an exponent. In Challenge it can be the base or the power; in Expert it must be the power (the small raised number).</p></div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="try" aria-label="Try a roll">
+  <div class="wrap">
+      <div class="demo" id="demo">
+        <div class="demo-head">
+          <p>Try a roll. Use all 7 dice once to hit</p>
+          <p class="target"><span>Target</span> <b>65</b></p>
+        </div>
+        <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
+        <p class="demo-solution" hidden>One answer: <span class="eq">6 × 5 × 2 + 4 + 4 − 3 × 1 = 65</span></p>
+        <div class="demo-actions">
+          <button type="button" class="btn primary" data-act="roll">Roll new dice</button>
+          <button type="button" class="btn" data-act="show" aria-expanded="false">Show a solution</button>
+        </div>
+        <script type="application/json" id="demo-rolls">[
+          {"dice":[4,1,6,3,5,4,2],"target":65,"solution":"6 × 5 × 2 + 4 + 4 − 3 × 1"},
+          {"dice":[3,5,1,6,2,4,3],"target":23,"solution":"6 × 3 + 5 + 4 − 3 − 2 + 1"},
+          {"dice":[6,1,5,3,4,2,5],"target":31,"solution":"5 × 5 − 4 + 6 × 2 − 3 + 1"},
+          {"dice":[5,6,1,4,2,3,6],"target":41,"solution":"(6 + 6) × 4 − 5 − 3 + 2 − 1"},
+          {"dice":[2,6,4,3,1,5,2],"target":21,"solution":"4 ^ 2 + 5 + 6 − 3 − 2 − 1"},
+          {"dice":[2,6,1,5,6,3,2],"target":56,"solution":"6 × 6 + 5 × 3 + 2 + 2 + 1"}
+        ]</script>
+      </div>
   </div>
 </section>
 

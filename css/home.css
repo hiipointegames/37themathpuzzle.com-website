@@ -100,7 +100,7 @@ img{max-width:100%;height:auto}
 .dice{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 
 /* ---------- try-a-roll demo ---------- */
-.demo{max-width:760px;margin:46px auto 0;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,13,24,.72);backdrop-filter:blur(6px)}
+.demo{max-width:760px;margin:46px auto 0;text-align:center;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,13,24,.72);backdrop-filter:blur(6px)}
 .demo-head{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .demo-head p{margin:0;color:var(--soft);font-size:15px}
 .target{display:inline-flex;align-items:baseline;gap:10px;padding:8px 18px;border-radius:14px;background:rgba(245,200,76,.12);border:1px solid rgba(245,200,76,.45)}

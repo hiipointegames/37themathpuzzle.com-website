@@ -34,16 +34,20 @@
     diceEl.replaceChildren.apply(diceEl, r.dice.map(die));
     targetEl.textContent = r.target;
     solEq.textContent = r.solution + ' = ' + r.target;
-    sol.hidden = true;
-    showBtn.setAttribute('aria-expanded', 'false');
+    setSolution(false);
+  }
+  // The button names what it will do next: "Show a solution" while hidden, "Hide solution" while shown.
+  function setSolution(show) {
+    sol.hidden = !show;
+    showBtn.textContent = show ? 'Hide solution' : 'Show a solution';
+    showBtn.setAttribute('aria-expanded', String(show));
   }
   box.querySelector('[data-act="roll"]').addEventListener('click', function () {
     i = (i + 1) % rolls.length;
     render();
   });
   showBtn.addEventListener('click', function () {
-    sol.hidden = !sol.hidden;
-    showBtn.setAttribute('aria-expanded', String(!sol.hidden));
+    setSolution(sol.hidden);
   });
 })();
 

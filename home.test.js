@@ -92,6 +92,12 @@ test('"HiiPointe Games presents" sits right above the title, outside the h1', ()
   assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<h1 id="title">Pipdle/);
 });
 
+test('section order: what, how, modes, Power Dice, the try-a-roll box, then the worked solves (Bryce, 2026-12-07)', () => {
+  const order = [...html.matchAll(/<section[^>]* id="([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual(order.slice(0, 6), ['what', 'how', 'modes', 'power', 'try', 'examples']);
+  assert.ok(html.indexOf('id="demo"') > html.indexOf('id="power"'), 'the demo box is not in the hero');
+});
+
 test('every section heading is unique and the page has exactly one h1', () => {
   assert.strictEqual((html.match(/<h1[ >]/g) || []).length, 1);
   const h2 = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
