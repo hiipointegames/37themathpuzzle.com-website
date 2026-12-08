@@ -1,0 +1,4 @@
+# Repo-only files: notes for the team and tests. Not part of the website.
+CLAUDE.md
+*.test.js
+brand.js
