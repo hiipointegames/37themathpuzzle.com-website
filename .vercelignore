@@ -1,0 +1,3 @@
+# Repo-only files: tests and the brand constants they read. Not part of the website.
+*.test.js
+brand.js

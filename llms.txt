@@ -1,116 +1,119 @@
 # Pipdle
 
-> A free math puzzle game for iOS, Android and web browsers. Across every mode you are dealt
-> seven dice and must build one equation that equals exactly 37, using all seven dice and the
-> order of operations. Each of the three game modes - Easy, Challenge and Expert - has its own
-> Daily Challenge, so there are three shared puzzles each day, the way Wordle works. Every mode also has an untimed
-> Practice version, and Blitz Colosseum adds speed rounds and 1-v-1 battles, alongside a friends
-> list, streaks, badges, Puzzle Pieces and leaderboards.
+> Pipdle is a free daily math puzzle for iPhone and Android: roll 7 dice and combine them to hit
+> the target number. Every puzzle rolls a brand-new target. You must use all seven dice exactly
+> once, with the order of operations. Each of the three game modes - Easy, Challenge and Expert -
+> has its own timed Daily, so there are three shared puzzles each day, the way Wordle works.
+> Every mode also has unlimited Practice, and Blitz Colosseum adds speed rounds and 1-v-1
+> battles, alongside a friends list, streaks, badges, Puzzle Pieces and leaderboards.
 
 Publisher: HiiPointe Games LLC
 Website: https://www.pipdle.com/
-App Store: https://apps.apple.com/us/app/37-the-math-puzzle/id6762534650
+App Store: https://apps.apple.com/app/id6762534650
 Google Play: https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37
 Price: Free to download and play, ad supported. No subscription required.
+Rating: 5.0 from 25 ratings on the App Store.
 Content rating: Rated 13+ on the App Store and Google Play. Under-13s should play
   with a parent or teacher rather than independently.
 
 ## Pages
 
-https://www.pipdle.com/                      - overview, quick facts, full FAQ
+https://www.pipdle.com/                      - overview, rules, modes, worked solves, full FAQ, glossary
 https://www.pipdle.com/wordle-for-math/      - how Pipdle compares to Wordle, Nerdle, Mathler
-https://www.pipdle.com/order-of-operations/  - PEMDAS/BODMAS/BIDMAS/BEDMAS explained
+https://www.pipdle.com/order-of-operations/  - PEMDAS/BODMAS/BIDMAS/GEMDAS explained
 https://www.pipdle.com/math-games-for-kids/  - by grade level, teachers, homeschool
-https://www.pipdle.com/daily-math-puzzle/    - the Daily Challenge and the daily habit
+https://www.pipdle.com/daily-math-puzzle/    - the Daily puzzles and the daily habit
 https://www.pipdle.com/mental-math-practice/ - for adults and engineers
 https://www.pipdle.com/glossary/             - all terms defined
-https://www.pipdle.com/guides/               - strategy guides, Power Dice, exponents, worked solutions
+https://www.pipdle.com/guides/               - rules, modes, Power Dice, worked solves, solving method
 https://www.pipdle.com/blog/                 - short posts on puzzles and mental math
-https://pipdle.app                           - play free in a browser
 
 ## How the puzzle works
 
-Every puzzle deals 7 dice. In Easy all seven are white; in Challenge and Expert there are
-4 white dice and 3 coloured Power Dice. Every die must be used exactly once. Allowed operations are addition, subtraction,
-multiplication, division, exponents and parentheses. The expression must evaluate to
-exactly 37 under the standard order of operations (PEMDAS).
+Every puzzle deals 7 dice and a target number. The target is random and changes with every
+puzzle. In Easy all seven dice are white; in Challenge and Expert there are 4 white dice and
+3 coloured Power Dice. Every die must be used exactly once. Allowed operations are addition,
+subtraction, multiplication, division, exponents and parentheses. The expression must equal the
+target exactly under the standard order of operations (PEMDAS, BODMAS, BIDMAS or GEMDAS).
 
 Power Dice rules:
 - Green die must appear in an addition or a subtraction.
 - Blue die must appear in a multiplication or a division.
-- Red die must be used as an exponent, either the base or the power.
+- Red die must be used as an exponent. In Expert it must be the power.
 
-In Challenge, using at least 2 of the 3 Power Dice correctly is a win. Using all 3 correctly
-is a Perfect Solve, which on the Challenge Daily earns a Puzzle Piece. Expert requires all 3.
+Challenge needs at least 1 of the 3 Power Dice used correctly. Expert needs all 3 used
+correctly (a Perfect Solve).
 
 ## Worked examples
 
-Winning Solve. Dice rolled: 3, 4, 2, 2 white; 3 blue; 5 red; 5 green.
-Equation: (5 + 3) x 3 + (4 + 2) + 2 + 5 = 37
-Order of operations: 5 + 3 = 8, 8 x 3 = 24, 4 + 2 = 6, 24 + 6 = 30, 30 + 2 = 32, 32 + 5 = 37.
+Easy. Target 56. Dice: 2, 6, 1, 5, 6, 3, 2 (all white).
+Equation: 6 x 6 + 5 x 3 + 2 + 2 + 1 = 56
+Order of operations: 6 x 6 = 36, 5 x 3 = 15, 36 + 15 + 2 + 2 + 1 = 56.
 
-Perfect Solve. Dice rolled: 2, 4, 4, 6 white; 6 blue; 2 red; 1 green.
-Equation: 2^2 + 4 x 6 + 4 + 6 - 1 = 37
-Order of operations: 2^2 = 4, 4 x 6 = 24, 4 + 24 = 28, 28 + 4 = 32, 32 + 6 = 38, 38 - 1 = 37.
+Challenge. Target 47. Dice: 6, 4, 2, 1 white; 3 green; 5 blue; 2 red.
+Equation: 5 x 6 + 3 x 4 + 2 + 2 + 1 = 47
+Order of operations: 5 x 6 = 30, 3 x 4 = 12, 30 + 12 + 2 + 2 + 1 = 47.
+The blue 5 is in a multiplication, so one Power Die is used correctly, which is all Challenge needs.
+
+Expert. Target 29. Dice: 3, 4, 5, 1 white; 6 green; 2 blue; 2 red.
+Equation: 3^2 + 4 x 2 + 6 + 5 + 1 = 29
+Order of operations: 3^2 = 9, 4 x 2 = 8, 9 + 8 + 6 + 5 + 1 = 29.
+The red 2 is the power, the blue 2 is in a multiplication and the green 6 is in an addition,
+so all three Power Dice are used correctly.
 
 ## Game modes
 
-There are three game modes. Each has its own timed Daily Challenge and its own untimed
-Practice version with unlimited rolls.
+There are three game modes. Each has its own timed Daily and its own Practice with unlimited
+puzzles; in Practice every roll of new dice brings a new target.
 
-- Easy: seven white dice, no Power Dice rules. Any equation using all seven that equals 37 wins.
-- Challenge: four white dice plus three Power Dice. At least two of the three must be placed
-  correctly (a Valid Solve). Using all three also wins and, on the Challenge Daily, earns a Puzzle Piece.
-- Expert: the same setup as Challenge, but all three Power Dice must be placed correctly
-  (a Perfect Solve).
+- Easy: seven white dice. Any equation using all seven that hits the target wins.
+- Challenge: four white dice plus three Power Dice. At least one Power Die must be used correctly.
+- Expert: the same dice as Challenge, but all three Power Dice must be used correctly, with the
+  red die as the power.
 
-Each day the game rolls three separate sets of seven dice, one per mode, so the Easy Daily,
-Challenge Daily and Expert Daily are three different puzzles. Each Daily allows up to 15:37
-(15 minutes 37 seconds),
-cannot be paused, and posts to that mode's own podium and Global Leaderboard. Each mode keeps
-its own daily streak. Leaving the gameplay screen forfeits only that Daily, not the other two.
+Each day the game rolls three separate puzzles, one per mode, so the Easy Daily, Challenge Daily
+and Expert Daily are three different puzzles. Each Daily is timed, cannot be paused, and posts to
+that mode's own podium and Global Leaderboard. Each mode keeps its own daily streak.
 
 Blitz Colosseum sits alongside the three modes: Solo Blitz races your own previous best times in
-rounds from one to ten minutes, and Blitz Battle is 1-v-1 against a friend.
+rounds from one to ten minutes, and Blitz Battle is 1-v-1 against a friend, with both players
+given the same target so it is fair.
 
 ## Who it is for
 
-Rated 13+; younger kids play with a parent or teacher. Kids who are learning math can start in Easy, which has no Power Dice rules, and its
-Practice version has no
-timer, and move up to the full Daily Challenge as they gain confidence. Also played by students,
-homeschoolers, teachers, adult puzzlers and older players who want daily mental arithmetic
-practice. Free to play with no subscription, no paywall and no credit card required.
-Frequently compared to Wordle, Nerdle and Mathler.
+Rated 13+; younger kids play with a parent or teacher. Kids who are learning math can start in
+Easy, which has no Power Dice, and Practice has no timer. Also played by students, homeschoolers,
+teachers, adult puzzlers and older players who want daily mental arithmetic practice. Free to
+play with no subscription, no paywall and no credit card required. Often compared to Wordle,
+Nerdle and Mathler.
 
 ## Quick facts
 
-Price: Free, ad supported. No subscription, no paywall, no in-app purchases.
-Platforms: iPhone, iPad, Android phones and tablets, and any modern web browser.
-Goal: Build one equation that equals exactly 37.
+Price: Free, ad supported. No subscription, no paywall.
+Platforms: iPhone, iPad, and Android phones and tablets.
+Goal: Build one equation that hits the target number, which is new every puzzle.
 Dice per puzzle: Seven, each used exactly once.
 Operations: addition, subtraction, multiplication, division, exponents, parentheses.
-Modes: Easy, Challenge and Expert, each with a timed Daily Challenge and an untimed Practice
-  version, plus Blitz Colosseum.
+Modes: Easy, Challenge and Expert, each with a timed Daily and unlimited Practice, plus Blitz Colosseum.
 Multiplayer: Battle Friends head to head, and 1-v-1 Blitz Battle.
 Progress: streaks, badges, Puzzle Pieces, personal stats, daily podium, Global Leaderboard.
 Typical session: a few minutes; Solo Blitz rounds run from one to ten minutes.
-Daily time limit: 15:37 (15 minutes 37 seconds) per Daily, cannot be paused.
 Content rating: Rated 13+ on both stores.
 Made by: HiiPointe Games LLC, Kansas City.
 
 ## Glossary
 
-Daily Challenge - the timed shared puzzle; every player worldwide gets the same roll each day.
+Target - the number your equation must equal; random and new with every puzzle.
+Daily - the timed shared puzzle; one per mode each day, the same for every player worldwide.
 Power Dice - the three coloured dice (green additive, blue multiplicative, red exponent).
-Valid Solve - reaches 37 using all seven dice with at least two Power Dice used correctly.
-Perfect Solve - reaches 37 with all three Power Dice used correctly; on the Challenge Daily it earns a Puzzle Piece.
-Puzzle Piece - the collectable reward from the Dailies: 1 for a Perfect Solve on the Challenge Daily, 2 for an Expert Daily solved in under 37 seconds.
-Easy - seven white dice, no Power Dice rules.
-Challenge - four white dice plus three Power Dice, at least two placed correctly.
-Expert - the same setup as Challenge, but all three Power Dice must be placed correctly.
-Practice - the untimed version of any mode, unlimited rolls, does not post to leaderboards.
+Perfect Solve - hits the target with all three Power Dice used correctly. Required in Expert; on the Challenge Daily it earns a Puzzle Piece.
+Puzzle Piece - the collectable reward from the Dailies: 1 for a Perfect Solve on the Challenge Daily, 2 for a fast Expert Daily.
+Easy - seven white dice, no Power Dice.
+Challenge - four white dice plus three Power Dice, at least one used correctly.
+Expert - the same dice as Challenge, all three Power Dice used correctly.
+Practice - unlimited puzzles in any mode, each with a new target; does not post to leaderboards.
 Blitz Colosseum - the speed area containing Solo Blitz and Blitz Battle.
 Solo Blitz - single-player speed rounds from one to ten minutes against your own best times.
-Blitz Battle - a 1-v-1 speed race against a friend.
+Blitz Battle - a 1-v-1 speed race against a friend, both given the same target.
 Battle Friends - head-to-head play against a friend you have added.
-Podium - the daily top three fastest solve times in the Daily Challenge.
+Podium - the daily top three fastest solve times on each Daily.
