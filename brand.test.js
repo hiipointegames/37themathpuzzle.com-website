@@ -118,3 +118,19 @@ test('the old giveaway URLs answer a 301 to the home page, never a 404', () => {
   }
   assert.ok(!v.rewrites.some((r) => /^\/draw/.test(r.source)), 'no rewrite still points into drawing/');
 });
+
+test('Wordle appears only as a comparison, never as if Pipdle were part of it', () => {
+  const hits = textFiles.filter((f) => BRAND.WORDLE_CLAIM_PATTERN.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(hits.map(rel), []);
+  const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const names = t.match(/"alternateName": \[([\s\S]*?)\]/)[1];
+  assert.ok(!/wordle/i.test(names), 'Wordle is not one of our names');
+  assert.match(t, /not connected to Wordle or The New York Times/);
+});
+
+test('the old "Why 37?" post is the origin story and keeps its address', () => {
+  const t = fs.readFileSync(path.join(ROOT, 'blog', 'why-37', 'index.html'), 'utf8');
+  assert.match(t, /<title>Pipdle Started as 37:/);
+  assert.match(t, /<h1>Pipdle started as 37<\/h1>/);
+  assert.match(t, /<link rel="canonical" href="https:\/\/www\.pipdle\.com\/blog\/why-37\/">/);
+});

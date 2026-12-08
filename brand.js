@@ -15,5 +15,7 @@ module.exports = Object.freeze({
   OLD_NAME_PATTERN: /37\s*(?:-|—|–|&mdash;|&ndash;|,)?\s*the math puzzle/i,
   OLD_DOMAIN_PATTERN: /37themathpuzzle\.(?:com|app)/,
   // The weekly $37 giveaway ended on 2026-12-06 and was removed from every page.
+  // Wordle only as a comparison ("a daily math puzzle like Wordle"), never as if Pipdle were a Wordle.
+  WORDLE_CLAIM_PATTERN: /Pipdle (?:is|a) (?:a |the )?(?:math )?Wordle|Is Pipdle a (?:math )?Wordle|the Wordle of math!/i,
   GIVEAWAY_PATTERN: /giveaway|\$37|sweepstake|official rules|prize|\/drawing|#prize|win money/i,
 });
