@@ -128,9 +128,16 @@ test('Wordle appears only as a comparison, never as if Pipdle were part of it', 
   assert.match(t, /not connected to Wordle or The New York Times/);
 });
 
-test('the old "Why 37?" post is the origin story and keeps its address', () => {
-  const t = fs.readFileSync(path.join(ROOT, 'blog', 'why-37', 'index.html'), 'utf8');
-  assert.match(t, /<title>Pipdle Started as 37:/);
-  assert.match(t, /<h1>Pipdle started as 37<\/h1>/);
-  assert.match(t, /<link rel="canonical" href="https:\/\/www\.pipdle\.com\/blog\/why-37\/">/);
+test('the "Why 37?" naming story is gone everywhere, and its old address 301s to the blog', () => {
+  // vercel.json is exempt: it names the old address in order to redirect it.
+  const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && /why-37|why 37|started as 37/i.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(hits.map(rel), []);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'blog', 'why-37')), 'blog/why-37 removed');
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const src of ['/blog/why-37', '/blog/why-37/']) {
+    const r = v.redirects.find((x) => x.source === src);
+    assert.ok(r, src);
+    assert.strictEqual(r.destination, '/blog/');
+    assert.strictEqual(r.statusCode, 301);
+  }
 });

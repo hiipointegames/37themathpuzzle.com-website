@@ -51,6 +51,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/why-37",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-37/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
       "source": "/drawing",
       "destination": "/",
       "statusCode": 301
