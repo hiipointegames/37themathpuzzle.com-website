@@ -111,8 +111,12 @@ test('fonts, stylesheet and script are self-hosted and exist', () => {
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
 });
 
-test('the moving background can be paused and respects reduced motion', () => {
-  assert.match(html, /<button type="button" class="motion-btn" id="motion-btn" aria-pressed="false">Pause animation<\/button>/);
+test('the scroll cue links to the first section, and there is no Pause button (Bryce, 2026-12-07)', () => {
+  assert.match(html, /<a class="scroll-cue" href="#what"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
+  assert.doesNotMatch(html, /motion-btn|Pause animation/);
+});
+
+test('the moving background respects reduced motion and stops when off screen', () => {
   const js = fs.readFileSync(path.join(ROOT, 'js/home.js'), 'utf8');
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /visibilitychange/);

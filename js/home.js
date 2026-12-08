@@ -3,8 +3,8 @@
 //   1. "Try a roll": swaps between the solved example rolls in #demo-rolls.
 //   2. The pip swirl: a slow galaxy of dice pips behind the hero (canvas 2D, no library).
 //      It starts after the page has loaded, caps its frame rate and resolution, stops when
-//      off screen or in a hidden tab, never runs with reduced motion, and has a Pause button
-//      (WCAG 2.2.2: motion longer than 5 s needs a way to stop it).
+//      off screen or in a hidden tab, and never runs for people who have reduce motion on.
+//      (No on-screen Pause button: Bryce's call, 2026-12-07.)
 'use strict';
 
 (function demo() {
@@ -49,16 +49,15 @@
 
 (function swirl() {
   var canvas = document.getElementById('pips');
-  var btn = document.getElementById('motion-btn');
   if (!canvas || !canvas.getContext) return;
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (mq.matches || saveData) { if (btn) btn.hidden = true; return; }
+  if (mq.matches || saveData) return;
 
   var ctx = canvas.getContext('2d');
   var COLORS = ['#f6f3ec', '#f6f3ec', '#f6f3ec', '#34d399', '#60a5fa', '#f87171', '#f5c84c'];
   var pips = [], w = 0, h = 0, dpr = 1, raf = 0, last = 0, t = 0;
-  var running = false, paused = localStorage.getItem('pipdle-motion') === 'off', visible = true;
+  var running = false, paused = false, visible = true;
 
   function build() {
     var rect = canvas.getBoundingClientRect();
@@ -100,22 +99,12 @@
     var go = visible && !paused && !document.hidden;
     if (go && !running) { running = true; canvas.classList.add('on'); raf = requestAnimationFrame(frame); }
     if (!go && running) { running = false; cancelAnimationFrame(raf); }
-    if (btn) {
-      btn.textContent = paused ? 'Play animation' : 'Pause animation';
-      btn.setAttribute('aria-pressed', String(paused));
-    }
   }
   function start() {
     build();
-    if (paused) { canvas.classList.add('on'); frame(1e9); cancelAnimationFrame(raf); }  // one still frame
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }).observe(canvas);
     document.addEventListener('visibilitychange', sync);
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(build, 200); });
-    if (btn) btn.addEventListener('click', function () {
-      paused = !paused;
-      localStorage.setItem('pipdle-motion', paused ? 'off' : 'on');
-      sync();
-    });
     mq.addEventListener && mq.addEventListener('change', function () { if (mq.matches) { paused = true; sync(); } });
     sync();
   }
