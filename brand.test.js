@@ -55,7 +55,7 @@ test('every page has the favicon and the apple-touch-icon, and the files exist',
 
 test('the home page leads with the one-liner, and its meta descriptions are the one-liner', () => {
   const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(t, new RegExp(`<h1 class="hero-title"><span class="hero-37">${BRAND.NAME}</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER}</p>`));
+  assert.match(t, new RegExp(`<h1 id="title">${BRAND.NAME}<span class="tag">[^<]+</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER} `));
   for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
     assert.ok(t.includes(`<meta ${tag} content="${BRAND.ONE_LINER}">`), tag);
   }

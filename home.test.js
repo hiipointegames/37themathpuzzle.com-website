@@ -1,0 +1,112 @@
+// Guards for the one-page home page (2026-12-07 rebuild for the new rules: a random
+// target every puzzle, Challenge needs 1 Power Die, Expert needs all 3).
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const jsonld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+// What a reader (or a crawler that does not run JavaScript) sees: the body text, no tags, no scripts.
+const visible = html
+  .replace(/<head>[\s\S]*?<\/head>/, '')
+  .replace(/<script[\s\S]*?<\/script>/g, '')
+  .replace(/<svg[\s\S]*?<\/svg>/g, '')
+  .replace(/<[^>]+>/g, ' ');
+
+// "6 × 5 − 3 ^ 2" → a JS expression. Only digits, spaces, parentheses and the five operators allowed.
+function evaluate(expr) {
+  const js = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\^/g, '**');
+  assert.match(js, /^[\d\s()+\-*/]+$/, `unexpected characters in ${expr}`);
+  return Function(`"use strict"; return (${js});`)();
+}
+const digits = (expr) => (expr.match(/\d/g) || []).map(Number).sort();
+
+test('no visible text mentions 37: the target is random now', () => {
+  assert.doesNotMatch(visible, /\b37\b/);
+  assert.doesNotMatch(visible, /15:37|exactly 37/);
+});
+
+test('the new rules are stated: random target, Challenge needs one Power Die, Expert all three', () => {
+  assert.match(visible, /Every puzzle rolls a brand-new target/);
+  assert.match(visible, /at least 1 of the 3 Power Dice used correctly/);
+  assert.match(visible, /all 3 Power Dice used correctly/);
+  assert.doesNotMatch(visible, /at least two|2 of 3|two of the three/i);
+});
+
+test('every demo roll is solved correctly and uses exactly its seven dice', () => {
+  const rolls = JSON.parse(html.match(/id="demo-rolls">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(rolls.length >= 5);
+  const targets = new Set();
+  for (const r of rolls) {
+    assert.strictEqual(r.dice.length, 7);
+    assert.strictEqual(evaluate(r.solution), r.target, r.solution);
+    assert.deepStrictEqual(digits(r.solution), [...r.dice].sort(), `${r.solution} must use exactly ${r.dice}`);
+    targets.add(r.target);
+  }
+  assert.strictEqual(targets.size, rolls.length, 'every demo roll has a different target');
+});
+
+test('the first demo roll is already in the HTML (no JavaScript needed to see it)', () => {
+  const rolls = JSON.parse(html.match(/id="demo-rolls">([\s\S]*?)<\/script>/)[1]);
+  const demo = html.match(/<div class="demo" id="demo">([\s\S]*?)<script/)[1];
+  assert.ok(demo.includes(`<b>${rolls[0].target}</b>`));
+  const shown = [...demo.matchAll(/class="die[^"]*" role="img" aria-label="(\d)"/g)].map((m) => Number(m[1]));
+  assert.deepStrictEqual(shown, rolls[0].dice);
+});
+
+test('every worked example adds up and uses its seven dice', () => {
+  const blocks = [...html.matchAll(/<div class="solve">([\s\S]*?)<p class="why">/g)].map((m) => m[1]);
+  assert.strictEqual(blocks.length, 3, 'one example per mode');
+  for (const b of blocks) {
+    const target = Number(b.match(/<b>(\d+)<\/b>/)[1]);
+    const start = b.match(/<li><b>Start<\/b> ([^<]+)<\/li>/)[1].replace(/²/g, '^2');
+    const dice = [...b.matchAll(/role="img" aria-label="(\d)"/g)].map((m) => Number(m[1]));
+    assert.strictEqual(evaluate(start), target, start);
+    assert.deepStrictEqual(digits(start), dice.sort(), `${start} must use exactly its dice`);
+  }
+});
+
+test('everything is on one page: no carousel, no tabs, no collapsed FAQ answers', () => {
+  assert.doesNotMatch(html, /role="tablist"|role="tabpanel"|class="slide"|<details/);
+  const qs = html.match(/<div class="qa"><h4>/g) || [];
+  assert.ok(qs.length >= 40, `FAQ has ${qs.length} questions`);
+  for (const id of ['what', 'how', 'modes', 'power', 'examples', 'daily', 'friends', 'reviews', 'faq', 'glossary', 'download']) {
+    assert.match(html, new RegExp(`<section[^>]* id="${id}"`), id);
+  }
+});
+
+test('every section heading is unique and the page has exactly one h1', () => {
+  assert.strictEqual((html.match(/<h1[ >]/g) || []).length, 1);
+  const h2 = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  assert.strictEqual(new Set(h2).size, h2.length);
+});
+
+test('structured data: a free mobile game with the real rating shown on the page', () => {
+  const game = jsonld['@graph'].find((n) => [].concat(n['@type']).includes('VideoGame'));
+  assert.deepStrictEqual(game['@type'], ['VideoGame', 'MobileApplication']);
+  assert.strictEqual(game.offers.price, '0');
+  // Only claim a rating the page itself shows.
+  assert.match(visible, new RegExp(`${game.aggregateRating.ratingValue}\\s+from ${game.aggregateRating.ratingCount} ratings`));
+  assert.ok(!JSON.stringify(game.description).includes('37'));
+  assert.ok(!JSON.stringify(game.featureList).includes('37'));
+});
+
+test('fonts, stylesheet and script are self-hosted and exist', () => {
+  for (const f of ['fonts/unbounded.woff2', 'fonts/inter.woff2', 'fonts/OFL-LICENSE.txt', 'css/home.css', 'js/home.js']) {
+    assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  }
+  assert.doesNotMatch(html, /fonts\.googleapis\.com/);
+});
+
+test('the moving background can be paused and respects reduced motion', () => {
+  assert.match(html, /<button type="button" class="motion-btn" id="motion-btn" aria-pressed="false">Pause animation<\/button>/);
+  const js = fs.readFileSync(path.join(ROOT, 'js/home.js'), 'utf8');
+  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(js, /visibilitychange/);
+  assert.match(js, /IntersectionObserver/);
+});
