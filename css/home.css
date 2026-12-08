@@ -46,7 +46,7 @@ img{max-width:100%;height:auto}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;
-  text-align:center;padding:40px 0 70px;isolation:isolate}
+  text-align:center;padding:40px 0 24px;isolation:isolate}
 #pips{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.2s}
 #pips.on{opacity:1}
 /* "HiiPointe Games presents": small, spaced capitals between two hairlines, well under the title */
@@ -59,12 +59,12 @@ img{max-width:100%;height:auto}
 .hero h1{margin:0;padding-top:.06em;font:900 clamp(64px,17vw,250px)/1 var(--display);letter-spacing:-.02em;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:rise .7s ease-out both}
-.hero h1 .tag{display:block;margin-top:.15em;font:500 clamp(18px,2.6vw,34px)/1.2 var(--display);letter-spacing:0;
+.hero h1 .tag{display:block;margin-top:clamp(26px,calc(1.8vw + 18px),46px);font:500 clamp(18px,2.6vw,34px)/1.2 var(--display);letter-spacing:0;
   color:var(--ink);background:none;-webkit-text-fill-color:var(--ink)}
 @keyframes rise{from{opacity:.1;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-lead{max-width:760px;margin:22px auto 0;color:var(--soft);font-size:clamp(17px,1.7vw,21px)}
+.hero-lead{max-width:760px;margin:clamp(22px,2.6vw,34px) auto 0;color:var(--soft);font-size:clamp(17px,1.7vw,21px)}
 .hero-lead strong{color:var(--ink)}
-.rating{margin:26px 0 0;color:var(--soft);font-size:15px}
+.rating{margin:clamp(26px,3vw,40px) 0 0;color:var(--soft);font-size:15px}
 .rating .stars{color:var(--gold);letter-spacing:2px}
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
 .store-btn,.web-btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:10px 22px;border-radius:16px;text-decoration:none;
@@ -78,7 +78,7 @@ img{max-width:100%;height:auto}
 .web-btn:hover{background:#fff;color:#14110a;transform:translateY(-2px)}
 .free-note{margin:14px 0 0;color:var(--dim);font-size:14px}
 /* Scroll cue, same as hiipointegames.com: a light runs down the word, then a thin white line draws downward (2.4 s loop) */
-.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:14px;width:fit-content;min-height:44px;margin:44px auto 0;text-decoration:none}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:14px;width:fit-content;min-height:44px;margin:clamp(40px,5vw,64px) auto 0;text-decoration:none}
 .cue-label{font:700 clamp(14px,1.4vw,19px)/1 var(--body);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;
   background:linear-gradient(180deg,var(--dim) 0%,var(--dim) 36%,#fff 50%,var(--dim) 64%,var(--dim) 100%) 0 100%/100% 300%;
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,255,255,.18));
@@ -93,7 +93,8 @@ img{max-width:100%;height:auto}
 .die i{width:calc(var(--s)*.19);height:calc(var(--s)*.19);border-radius:50%;background:#1b1d2a;place-self:center}
 .die.green{background:#22c08a}.die.blue{background:#3b82f6}.die.red{background:#ef4444}
 .die.green i,.die.blue i,.die.red i{background:#fff}
-.die.ok{outline:3px solid #fff;outline-offset:3px}
+/* a Power Die used correctly: gold box, on the die and on its number in the equation (Bryce, 2026-12-07) */
+.die.ok{outline:3px solid var(--gold);outline-offset:3px}
 .die.sm{--s:40px}
 /* pip positions on the 3x3 grid: tl tr ml mc mr bl br */
 .die .tl{grid-area:1/1}.die .tr{grid-area:1/3}.die .ml{grid-area:2/1}.die .mc{grid-area:2/2}.die .mr{grid-area:2/3}.die .bl{grid-area:3/1}.die .br{grid-area:3/3}
@@ -137,8 +138,9 @@ h3{font:700 21px/1.3 var(--display);margin:0 0 10px}
 .m-expert{background:linear-gradient(180deg,#fff4c9 0%,#ffd36b 38%,#f5a30b 72%,#c97a06 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card.easy{border-top:3px solid #3ee0a1}.card.challenge{border-top:3px solid #4aa8ff}.card.expert{border-top:3px solid #f5a30b}
 .mode-title{margin:0;font:900 clamp(40px,5.5vw,72px)/1.05 var(--display);letter-spacing:-.01em}
-/* "Try Easy now" box, inside Game modes under the three mode cards */
+/* "Easy mode examples" box, inside Game modes under the three mode cards */
 .try{margin-top:clamp(40px,5vw,64px)}
+.try + .grid{margin-top:clamp(40px,5vw,64px)}
 .try-title{margin:0;text-align:center;font:800 clamp(26px,3.4vw,42px)/1.15 var(--display)}
 .try .demo{margin-top:22px}
 .card.green{border-top:3px solid var(--green)}.card.blue{border-top:3px solid var(--blue)}.card.red{border-top:3px solid var(--red)}
@@ -152,12 +154,17 @@ h3{font:700 21px/1.3 var(--display);margin:0 0 10px}
 @media (max-width:640px){.facts th,.facts td{display:block;width:auto;padding:8px 0}.facts th{padding-top:16px;border:0}}
 
 /* worked examples */
-.solve{margin-top:22px;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.solve{margin-top:22px;}
+.solve{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .solve-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px}   /* mode name on its own line, target beneath */
 .solve-top h3{margin:0}
 .solve .dice{justify-content:flex-start}
 .eqline{margin:20px 0 6px;font:700 clamp(18px,2vw,23px)/1.5 var(--body);word-spacing:.12em}
 .eqline .g{color:var(--green)}.eqline .b{color:var(--blue)}.eqline .r{color:var(--red)}
+.eqline .ok,.ok-box{display:inline-block;padding:0 .22em;border:2px solid var(--gold);border-radius:6px;line-height:1.15}
+.eqline sup.ok{padding:0 .15em;border-radius:4px}
+.key{display:flex;align-items:center;gap:12px;margin:34px 0 0;color:var(--soft);font-size:15px}
+.ok-box{min-width:1.6em;text-align:center;font:700 18px/1.4 var(--body);color:var(--ink)}
 .steps{margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-variant-numeric:tabular-nums}
 .steps li{padding:6px 0;border-bottom:1px dashed var(--line)}
 .steps li b{color:var(--ink);display:inline-block;min-width:150px}
@@ -202,11 +209,11 @@ h3{font:700 21px/1.3 var(--display);margin:0 0 10px}
 .links b{display:block;font:700 18px/1.3 var(--display);margin-bottom:6px}
 
 /* final CTA */
-.final{margin-top:clamp(70px,10vw,130px);padding:clamp(50px,8vw,90px) 24px;text-align:center;border-top:1px solid var(--line);
+.final{margin-top:clamp(70px,10vw,130px);padding:clamp(50px,7vw,90px) 24px clamp(40px,5vw,64px);text-align:center;border-top:1px solid var(--line);
   background:radial-gradient(60% 80% at 50% 100%,rgba(245,200,76,.12),transparent 70%)}
 .final h2{font-size:clamp(34px,6vw,80px)}
 
-#what{padding-bottom:clamp(60px,8vw,100px)}   /* the facts section closes the page, so give it room above the footer */
+#what{padding-top:clamp(40px,5vw,66px);padding-bottom:clamp(60px,8vw,100px)}   /* the facts section closes the page, so give it room above the footer */
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:18px}
 footer nav a{color:var(--soft);text-decoration:none}

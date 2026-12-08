@@ -96,13 +96,13 @@ test('"HiiPointe Games presents" sits right above the title, outside the h1', ()
   assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<h1 id="title">Pipdle/);
 });
 
-test('section order: how, modes (with the "Try Easy now" box), Power Dice, worked solves ... and "What is Pipdle?" last (Bryce, 2026-12-07)', () => {
+test('section order: how, modes (with the "Easy mode examples" box), Power Dice, worked solves ... and "What is Pipdle?" last (Bryce, 2026-12-07)', () => {
   const order = [...html.matchAll(/<section[^>]* id="([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepStrictEqual(order.slice(0, 4), ['how', 'modes', 'power', 'examples']);
   const modes = html.slice(html.indexOf('id="modes"'), html.indexOf('id="power"'));
   // inside Game modes: the three mode cards, then the try box, then Daily/Practice and Blitz
-  const iCards = modes.indexOf('class="card expert"'), iTry = modes.indexOf('<h3 class="try-title">Try <span class="m-easy">Easy</span> now</h3>'), iDaily = modes.indexOf('Daily puzzles and Practice');
-  assert.ok(iCards > 0 && iCards < iTry && iTry < iDaily, 'mode cards, then Try Easy now, then Daily/Practice');
+  const iCards = modes.indexOf('class="card expert"'), iTry = modes.indexOf('<h3 class="try-title"><span class="m-easy">Easy</span> mode examples</h3>'), iDaily = modes.indexOf('Daily puzzles and Practice');
+  assert.ok(iCards > 0 && iCards < iTry && iTry < iDaily, 'mode cards, then Easy mode examples, then Daily/Practice');
   assert.strictEqual(order[order.length - 1], 'what', 'the facts section is the last thing before the footer');
   assert.match(html, /<a class="scroll-cue" href="#how">/);
   assert.ok(html.indexOf('id="demo"') > html.indexOf('id="modes"') && html.indexOf('id="demo"') < html.indexOf('id="power"'), 'the demo box is in Game modes');
@@ -151,4 +151,20 @@ test('the moving background respects reduced motion and stops when off screen', 
   assert.match(js, /prefers-reduced-motion: reduce/);
   assert.match(js, /visibilitychange/);
   assert.match(js, /IntersectionObserver/);
+});
+
+test('a gold box marks each Power Die used correctly, and a key explains it (Bryce, 2026-12-07)', () => {
+  assert.match(html, /<p class="key"><span class="ok-box" aria-hidden="true">\d<\/span> A gold box marks a Power Die used correctly\.<\/p>/);
+  assert.ok(html.indexOf('class="key"') < html.indexOf('<div class="solve">'), 'the key sits above the examples');
+  const blocks = [...html.matchAll(/<div class="solve">([\s\S]*?)<p class="why">/g)].map((m) => m[1]);
+  // Easy has no Power Dice; the Challenge example uses one correctly; Expert uses all three.
+  blocks.forEach((b, i) => {
+    const want = [0, 1, 3][i];
+    const eq = b.match(/<p class="eqline">([\s\S]*?)<\/p>/)[1];
+    assert.strictEqual((eq.match(/class="[gbr] ok"/g) || []).length, want, `boxed numbers in example ${i + 1}`);
+    assert.strictEqual((b.match(/class="die (green|blue|red) ok"/g) || []).length, want, `boxed dice in example ${i + 1}`);
+  });
+  const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8');
+  assert.match(css, /\.die\.ok\{outline:3px solid var\(--gold\)/);
+  assert.match(css, /\.eqline \.ok,\.ok-box\{[^}]*border:2px solid var\(--gold\)/);
 });

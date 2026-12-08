@@ -366,10 +366,10 @@
       <div class="card expert"><span class="num">Mode 3</span><h3 class="m-expert">Expert</h3><p>The same dice as Challenge with the strictest rule: every Power Dice rule must be met, and the red die must be the exponent itself, not the base.</p><p class="win"><b>To win:</b> hit the target with all 3 Power Dice used correctly, a Perfect Solve.</p></div>
     </div>
     <div class="try" id="try">
-      <h3 class="try-title">Try <span class="m-easy">Easy</span> now</h3>
+      <h3 class="try-title"><span class="m-easy">Easy</span> mode examples</h3>
       <div class="demo" id="demo">
         <div class="demo-head">
-          <p>Try a roll. Use all 7 dice once to hit</p>
+          <p>Use all 7 dice once to hit</p>
           <p class="target"><span>Target</span> <b>65</b></p>
         </div>
         <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
@@ -412,6 +412,7 @@
     <p class="eyebrow">Worked solves</p>
     <h2 id="ex-h">What does a winning solve look like?</h2>
     <p class="answer">Here is one winning solve for each mode, each with a different target, worked through step by step in the order of operations. Most rolls have more than one correct answer.</p>
+    <p class="key"><span class="ok-box" aria-hidden="true">5</span> A gold box marks a Power Die used correctly.</p>
 
     <div class="solve">
       <div class="solve-top"><h3 class="mode-title m-easy">Easy<span class="sr-only"> example, target 56</span></h3><p class="target"><span>Target</span> <b>56</b></p></div>
@@ -428,26 +429,26 @@
     <div class="solve">
       <div class="solve-top"><h3 class="mode-title m-challenge">Challenge<span class="sr-only"> example, target 47</span></h3><p class="target"><span>Target</span> <b>47</b></p></div>
       <div class="dice" aria-label="Four white dice 6, 4, 2 and 1, a green 3, a blue 5 and a red 2"><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die green" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die blue ok" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die red" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
-      <p class="eqline"><span class="b">5</span> × 6 + <span class="g">3</span> × 4 + 2 + <span class="r">2</span> + 1 = 47</p>
+      <p class="eqline"><span class="b ok">5</span> × 6 + <span class="g">3</span> × 4 + 2 + <span class="r">2</span> + 1 = 47</p>
       <ol class="steps">
         <li><b>Start</b> 5 × 6 + 3 × 4 + 2 + 2 + 1</li>
         <li><b>1. Multiply</b> 30 + 12 + 2 + 2 + 1</li>
         <li><b>2. Add</b> 47</li>
       </ol>
-      <p class="why">The blue 5 is in a multiplication, so one Power Die is used correctly, which is all Challenge needs. The green and red dice are used as plain numbers here, and that is allowed.</p>
+      <p class="why">The blue 5 is in a multiplication, so one Power Die is used correctly (boxed in gold), which is all Challenge needs. The green and red dice are used as plain numbers here, and that is allowed.</p>
     </div>
 
     <div class="solve">
       <div class="solve-top"><h3 class="mode-title m-expert">Expert<span class="sr-only"> example, target 29</span></h3><p class="target"><span>Target</span> <b>29</b></p></div>
       <div class="dice" aria-label="Four white dice 3, 4, 5 and 1, a green 6, a blue 2 and a red 2"><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die green ok" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die blue ok" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die red ok" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
-      <p class="eqline">3<sup class="r">2</sup> + 4 × <span class="b">2</span> + <span class="g">6</span> + 5 + 1 = 29</p>
+      <p class="eqline">3<sup class="r ok">2</sup> + 4 × <span class="b ok">2</span> + <span class="g ok">6</span> + 5 + 1 = 29</p>
       <ol class="steps">
         <li><b>Start</b> 3² + 4 × 2 + 6 + 5 + 1</li>
         <li><b>1. Exponent</b> 9 + 4 × 2 + 6 + 5 + 1</li>
         <li><b>2. Multiply</b> 9 + 8 + 6 + 5 + 1</li>
         <li><b>3. Add</b> 29</li>
       </ol>
-      <p class="why">The red 2 is the power, the blue 2 is in a multiplication and the green 6 is in an addition, so all three Power Dice are used correctly. That Perfect Solve is what Expert requires.</p>
+      <p class="why">The red 2 is the power, the blue 2 is in a multiplication and the green 6 is in an addition, so all three Power Dice are used correctly and all three are boxed in gold. That Perfect Solve is what Expert requires.</p>
     </div>
   </div>
 </section>
