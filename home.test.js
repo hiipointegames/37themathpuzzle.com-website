@@ -39,6 +39,10 @@ test('phone apps only: no link to, button for or mention of a web version (Bryce
   assert.strictEqual(game.potentialAction, undefined);
 });
 
+test('the order of operations is named every common way: PEMDAS, BODMAS, BIDMAS and GEMDAS', () => {
+  for (const name of ['PEMDAS', 'BODMAS', 'BIDMAS', 'GEMDAS']) assert.match(visible, new RegExp(`\\b${name}\\b`), name);
+});
+
 test('the new rules are stated: random target, Challenge needs one Power Die, Expert all three', () => {
   assert.match(visible, /Every puzzle rolls a brand-new target/);
   assert.match(visible, /at least 1 of the 3 Power Dice used correctly/);
@@ -92,9 +96,11 @@ test('"HiiPointe Games presents" sits right above the title, outside the h1', ()
   assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<h1 id="title">Pipdle/);
 });
 
-test('section order: what, how, modes, Power Dice, the try-a-roll box, then the worked solves (Bryce, 2026-12-07)', () => {
+test('section order: how, modes, Power Dice, the try-a-roll box, worked solves ... and "What is Pipdle?" last (Bryce, 2026-12-07)', () => {
   const order = [...html.matchAll(/<section[^>]* id="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(order.slice(0, 6), ['what', 'how', 'modes', 'power', 'try', 'examples']);
+  assert.deepStrictEqual(order.slice(0, 5), ['how', 'modes', 'power', 'try', 'examples']);
+  assert.strictEqual(order[order.length - 1], 'what', 'the facts section is the last thing before the footer');
+  assert.match(html, /<a class="scroll-cue" href="#how">/);
   assert.ok(html.indexOf('id="demo"') > html.indexOf('id="power"'), 'the demo box is not in the hero');
 });
 
@@ -122,7 +128,7 @@ test('fonts, stylesheet and script are self-hosted and exist', () => {
 });
 
 test('the scroll cue links to the first section, and there is no Pause button (Bryce, 2026-12-07)', () => {
-  assert.match(html, /<a class="scroll-cue" href="#what"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
+  assert.match(html, /<a class="scroll-cue" href="#how"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
   assert.doesNotMatch(html, /motion-btn|Pause animation/);
 });
 
