@@ -49,6 +49,13 @@ img{max-width:100%;height:auto}
   text-align:center;padding:40px 0 70px;isolation:isolate}
 #pips{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.2s}
 #pips.on{opacity:1}
+/* "HiiPointe Games presents": small, spaced capitals between two hairlines, well under the title */
+.presents{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 clamp(10px,1.6vw,22px);
+  font:600 clamp(11px,1vw,13px)/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--dim);animation:rise .7s ease-out both}
+.presents::before,.presents::after{content:"";width:clamp(28px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45))}
+.presents::after{transform:scaleX(-1)}
+.presents a{color:var(--ink);text-decoration:none}
+.presents a:hover{color:var(--gold)}
 .hero h1{margin:0;padding-top:.06em;font:900 clamp(64px,17vw,250px)/1 var(--display);letter-spacing:-.02em;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:rise .7s ease-out both}

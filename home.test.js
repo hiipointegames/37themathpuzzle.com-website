@@ -88,6 +88,10 @@ test('everything is on one page: no carousel, no tabs, no collapsed FAQ answers'
   }
 });
 
+test('"HiiPointe Games presents" sits right above the title, outside the h1', () => {
+  assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<h1 id="title">Pipdle/);
+});
+
 test('every section heading is unique and the page has exactly one h1', () => {
   assert.strictEqual((html.match(/<h1[ >]/g) || []).length, 1);
   const h2 = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
