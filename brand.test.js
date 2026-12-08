@@ -118,3 +118,26 @@ test('the old giveaway URLs answer a 301 to the home page, never a 404', () => {
   }
   assert.ok(!v.rewrites.some((r) => /^\/draw/.test(r.source)), 'no rewrite still points into drawing/');
 });
+
+test('Wordle appears only as a comparison, never as if Pipdle were part of it', () => {
+  const hits = textFiles.filter((f) => BRAND.WORDLE_CLAIM_PATTERN.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(hits.map(rel), []);
+  const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const names = t.match(/"alternateName": \[([\s\S]*?)\]/)[1];
+  assert.ok(!/wordle/i.test(names), 'Wordle is not one of our names');
+  assert.match(t, /not connected to Wordle or The New York Times/);
+});
+
+test('the "Why 37?" naming story is gone everywhere, and its old address 301s to the blog', () => {
+  // vercel.json is exempt: it names the old address in order to redirect it.
+  const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && /why-37|why 37|started as 37/i.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(hits.map(rel), []);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'blog', 'why-37')), 'blog/why-37 removed');
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const src of ['/blog/why-37', '/blog/why-37/']) {
+    const r = v.redirects.find((x) => x.source === src);
+    assert.ok(r, src);
+    assert.strictEqual(r.destination, '/blog/');
+    assert.strictEqual(r.statusCode, 301);
+  }
+});
