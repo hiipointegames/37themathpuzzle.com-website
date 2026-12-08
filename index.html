@@ -361,9 +361,31 @@
     <h2 id="modes-h">What are the game modes in Pipdle?</h2>
     <p class="answer">Pipdle has three modes: Easy, Challenge and Expert. They all use seven dice and a random target. What changes is how many of the three Power Dice you must use correctly. Easy needs none, Challenge needs one, and Expert needs all three.</p>
     <div class="grid g3">
-      <div class="card easy"><span class="num">Mode 1</span><h3>Easy</h3><p>Seven white dice and no Power Dice. Use all seven to reach the target and you win. The best place to start.</p><p class="win"><b>To win:</b> any equation that uses all 7 dice and equals the target.</p></div>
-      <div class="card challenge"><span class="num">Mode 2</span><h3>Challenge</h3><p>Four white dice plus three coloured Power Dice. Use any one of the three Power Dice correctly and the solve counts. Using all three correctly is a Perfect Solve, and on the Challenge Daily it earns a Puzzle Piece.</p><p class="win"><b>To win:</b> hit the target with at least 1 of the 3 Power Dice used correctly.</p></div>
-      <div class="card expert"><span class="num">Mode 3</span><h3>Expert</h3><p>The same dice as Challenge with the strictest rule: every Power Dice rule must be met, and the red die must be the exponent itself, not the base.</p><p class="win"><b>To win:</b> hit the target with all 3 Power Dice used correctly, a Perfect Solve.</p></div>
+      <div class="card easy"><span class="num">Mode 1</span><h3 class="m-easy">Easy</h3><p>Seven white dice and no Power Dice. Use all seven to reach the target and you win. The best place to start.</p><p class="win"><b>To win:</b> any equation that uses all 7 dice and equals the target.</p></div>
+      <div class="card challenge"><span class="num">Mode 2</span><h3 class="m-challenge">Challenge</h3><p>Four white dice plus three coloured Power Dice. Use any one of the three Power Dice correctly and the solve counts. Using all three correctly is a Perfect Solve, and on the Challenge Daily it earns a Puzzle Piece.</p><p class="win"><b>To win:</b> hit the target with at least 1 of the 3 Power Dice used correctly.</p></div>
+      <div class="card expert"><span class="num">Mode 3</span><h3 class="m-expert">Expert</h3><p>The same dice as Challenge with the strictest rule: every Power Dice rule must be met, and the red die must be the exponent itself, not the base.</p><p class="win"><b>To win:</b> hit the target with all 3 Power Dice used correctly, a Perfect Solve.</p></div>
+    </div>
+    <div class="try" id="try">
+      <h3 class="try-title">Try <span class="m-easy">Easy</span> now</h3>
+      <div class="demo" id="demo">
+        <div class="demo-head">
+          <p>Try a roll. Use all 7 dice once to hit</p>
+          <p class="target"><span>Target</span> <b>65</b></p>
+        </div>
+        <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
+        <p class="demo-solution" hidden>One answer: <span class="eq">6 × 5 × 2 + 4 + 4 − 3 × 1 = 65</span></p>
+        <div class="demo-actions">
+          <button type="button" class="btn primary" data-act="roll">Roll new dice</button>
+          <button type="button" class="btn" data-act="show" aria-expanded="false">Show a solution</button>
+        </div>
+        <script type="application/json" id="demo-rolls">[
+          {"dice":[4,1,6,3,5,4,2],"target":65,"solution":"6 × 5 × 2 + 4 + 4 − 3 × 1"},
+          {"dice":[3,5,1,6,2,4,3],"target":23,"solution":"6 × 3 + 5 + 4 − 3 − 2 + 1"},
+          {"dice":[6,1,5,3,4,2,5],"target":31,"solution":"5 × 5 − 4 + 6 × 2 − 3 + 1"},
+          {"dice":[5,6,1,4,2,3,6],"target":41,"solution":"(6 + 6) × 4 − 5 − 3 + 2 − 1"},
+          {"dice":[2,6,4,3,1,5,2],"target":21,"solution":"4 ^ 2 + 5 + 6 − 3 − 2 − 1"},
+          {"dice":[2,6,1,5,6,3,2],"target":56,"solution":"6 × 6 + 5 × 3 + 2 + 2 + 1"}
+        ]</script>
     </div>
     <div class="grid g2">
       <div class="card"><h3>Daily puzzles and Practice</h3><p>Every mode has one Daily puzzle a day. All players get the same dice and the same target for that mode, the clock runs and cannot be paused, and your time posts to the podium and Global Leaderboard. Practice is untimed and unlimited: every roll brings new dice and a new target, and tapping <em>Roll new dice</em> gives you another.</p></div>
@@ -385,31 +407,6 @@
   </div>
 </section>
 
-<section class="block" id="try" aria-label="Try a roll">
-  <div class="wrap">
-      <div class="demo" id="demo">
-        <div class="demo-head">
-          <p>Try a roll. Use all 7 dice once to hit</p>
-          <p class="target"><span>Target</span> <b>65</b></p>
-        </div>
-        <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
-        <p class="demo-solution" hidden>One answer: <span class="eq">6 × 5 × 2 + 4 + 4 − 3 × 1 = 65</span></p>
-        <div class="demo-actions">
-          <button type="button" class="btn primary" data-act="roll">Roll new dice</button>
-          <button type="button" class="btn" data-act="show" aria-expanded="false">Show a solution</button>
-        </div>
-        <script type="application/json" id="demo-rolls">[
-          {"dice":[4,1,6,3,5,4,2],"target":65,"solution":"6 × 5 × 2 + 4 + 4 − 3 × 1"},
-          {"dice":[3,5,1,6,2,4,3],"target":23,"solution":"6 × 3 + 5 + 4 − 3 − 2 + 1"},
-          {"dice":[6,1,5,3,4,2,5],"target":31,"solution":"5 × 5 − 4 + 6 × 2 − 3 + 1"},
-          {"dice":[5,6,1,4,2,3,6],"target":41,"solution":"(6 + 6) × 4 − 5 − 3 + 2 − 1"},
-          {"dice":[2,6,4,3,1,5,2],"target":21,"solution":"4 ^ 2 + 5 + 6 − 3 − 2 − 1"},
-          {"dice":[2,6,1,5,6,3,2],"target":56,"solution":"6 × 6 + 5 × 3 + 2 + 2 + 1"}
-        ]</script>
-      </div>
-  </div>
-</section>
-
 <section class="block" id="examples" aria-labelledby="ex-h">
   <div class="wrap">
     <p class="eyebrow">Worked solves</p>
@@ -417,7 +414,7 @@
     <p class="answer">Here is one winning solve for each mode, each with a different target, worked through step by step in the order of operations. Most rolls have more than one correct answer.</p>
 
     <div class="solve">
-      <div class="solve-top"><h3>Easy: target 56</h3><p class="target"><span>Target</span> <b>56</b></p></div>
+      <div class="solve-top"><h3 class="mode-title m-easy">Easy<span class="sr-only"> example, target 56</span></h3><p class="target"><span>Target</span> <b>56</b></p></div>
       <div class="dice" aria-label="Seven white dice: 2, 6, 1, 5, 6, 3, 2"><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
       <p class="eqline">6 × 6 + 5 × 3 + 2 + 2 + 1 = 56</p>
       <ol class="steps">
@@ -429,7 +426,7 @@
     </div>
 
     <div class="solve">
-      <div class="solve-top"><h3>Challenge: target 47</h3><p class="target"><span>Target</span> <b>47</b></p></div>
+      <div class="solve-top"><h3 class="mode-title m-challenge">Challenge<span class="sr-only"> example, target 47</span></h3><p class="target"><span>Target</span> <b>47</b></p></div>
       <div class="dice" aria-label="Four white dice 6, 4, 2 and 1, a green 3, a blue 5 and a red 2"><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die green" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die blue ok" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die red" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
       <p class="eqline"><span class="b">5</span> × 6 + <span class="g">3</span> × 4 + 2 + <span class="r">2</span> + 1 = 47</p>
       <ol class="steps">
@@ -441,7 +438,7 @@
     </div>
 
     <div class="solve">
-      <div class="solve-top"><h3>Expert: target 29</h3><p class="target"><span>Target</span> <b>29</b></p></div>
+      <div class="solve-top"><h3 class="mode-title m-expert">Expert<span class="sr-only"> example, target 29</span></h3><p class="target"><span>Target</span> <b>29</b></p></div>
       <div class="dice" aria-label="Four white dice 3, 4, 5 and 1, a green 6, a blue 2 and a red 2"><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die green ok" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die blue ok" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die red ok" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
       <p class="eqline">3<sup class="r">2</sup> + 4 × <span class="b">2</span> + <span class="g">6</span> + 5 + 1 = 29</p>
       <ol class="steps">

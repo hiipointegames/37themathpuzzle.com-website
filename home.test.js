@@ -96,12 +96,26 @@ test('"HiiPointe Games presents" sits right above the title, outside the h1', ()
   assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<h1 id="title">Pipdle/);
 });
 
-test('section order: how, modes, Power Dice, the try-a-roll box, worked solves ... and "What is Pipdle?" last (Bryce, 2026-12-07)', () => {
+test('section order: how, modes (with the "Try Easy now" box), Power Dice, worked solves ... and "What is Pipdle?" last (Bryce, 2026-12-07)', () => {
   const order = [...html.matchAll(/<section[^>]* id="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(order.slice(0, 5), ['how', 'modes', 'power', 'try', 'examples']);
+  assert.deepStrictEqual(order.slice(0, 4), ['how', 'modes', 'power', 'examples']);
+  const modes = html.slice(html.indexOf('id="modes"'), html.indexOf('id="power"'));
+  // inside Game modes: the three mode cards, then the try box, then Daily/Practice and Blitz
+  const iCards = modes.indexOf('class="card expert"'), iTry = modes.indexOf('<h3 class="try-title">Try <span class="m-easy">Easy</span> now</h3>'), iDaily = modes.indexOf('Daily puzzles and Practice');
+  assert.ok(iCards > 0 && iCards < iTry && iTry < iDaily, 'mode cards, then Try Easy now, then Daily/Practice');
   assert.strictEqual(order[order.length - 1], 'what', 'the facts section is the last thing before the footer');
   assert.match(html, /<a class="scroll-cue" href="#how">/);
-  assert.ok(html.indexOf('id="demo"') > html.indexOf('id="power"'), 'the demo box is not in the hero');
+  assert.ok(html.indexOf('id="demo"') > html.indexOf('id="modes"') && html.indexOf('id="demo"') < html.indexOf('id="power"'), 'the demo box is in Game modes');
+});
+
+test('mode names are colour-coded in the mode cards and the worked solves', () => {
+  for (const [mode, cls] of [['Easy', 'm-easy'], ['Challenge', 'm-challenge'], ['Expert', 'm-expert']]) {
+    assert.match(html, new RegExp(`<h3 class="${cls}">${mode}</h3>`), `${mode} card`);
+    assert.match(html, new RegExp(`<h3 class="mode-title ${cls}">${mode}<span class="sr-only">`), `${mode} worked solve`);
+  }
+  const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8');
+  const gold = css.match(/--gold:(#[0-9a-f]{6})/i)[1];
+  assert.ok(!css.match(/\.m-expert\{[^}]*\}/)[0].includes(gold), 'Expert gold differs from the UI gold');
 });
 
 test('every section heading is unique and the page has exactly one h1', () => {
