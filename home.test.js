@@ -31,6 +31,14 @@ test('no visible text mentions 37: the target is random now', () => {
   assert.doesNotMatch(visible, /15:37|exactly 37/);
 });
 
+test('phone apps only: no link to, button for or mention of a web version (Bryce, 2026-12-07)', () => {
+  assert.doesNotMatch(html, /pipdle\.app|class="web-btn"/);
+  assert.doesNotMatch(visible, /browser|Chromebook|desktop|play (it )?online/i);
+  const game = jsonld['@graph'].find((n) => [].concat(n['@type']).includes('VideoGame'));
+  assert.deepStrictEqual(game.gamePlatform, ['iOS', 'Android']);
+  assert.strictEqual(game.potentialAction, undefined);
+});
+
 test('the new rules are stated: random target, Challenge needs one Power Die, Expert all three', () => {
   assert.match(visible, /Every puzzle rolls a brand-new target/);
   assert.match(visible, /at least 1 of the 3 Power Dice used correctly/);
