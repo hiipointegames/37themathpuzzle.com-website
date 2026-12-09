@@ -1,0 +1,224 @@
+/* pipdle.com home page. Look follows hiipointegames.com: near-black, huge display type,
+   a pill nav, and a slow swirl of dice pips behind the hero (js/home.js).
+   Every fact on the page is plain HTML; nothing here hides content. */
+
+@font-face{font-family:"Unbounded";src:url(/fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --bg:#06070d; --bg2:#0b0d18; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.12);
+  --ink:#f4f1ea; --soft:#b9bccb; --dim:#9296a8;
+  --gold:#f5c84c; --green:#34d399; --blue:#60a5fa; --red:#f87171; --violet:#a78bfa;
+  --grad:linear-gradient(90deg,var(--green),var(--blue) 35%,var(--violet) 60%,var(--red) 82%,var(--gold));
+  --display:"Unbounded",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px; --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 50vh at 10% 0%,rgba(52,211,153,.10),transparent 70%),
+             radial-gradient(60vw 60vh at 95% 30%,rgba(167,139,250,.12),transparent 70%),
+             radial-gradient(70vw 60vh at 50% 110%,rgba(96,165,250,.10),transparent 70%)}
+a{color:var(--gold)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:90px}
+img{max-width:100%;height:auto}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-999px;top:12px;z-index:50;background:var(--gold);color:#111;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip-link:focus{left:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(16px,4vw,48px);background:rgba(6,7,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 18px/1 var(--display);letter-spacing:.04em}
+.brand img{width:36px;height:36px;border-radius:10px}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px;background:rgba(11,13,24,.7);backdrop-filter:blur(8px)}
+.pill a{color:var(--soft);text-decoration:none;font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border-radius:999px}
+.pill a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pill a.play{background:var(--gold);color:#14110a}
+.pill a.play:hover{background:#fff}
+@media (max-width:860px){.pill a:not(.play){display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;
+  text-align:center;padding:40px 0 24px;isolation:isolate}
+#pips{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.2s}
+#pips.on{opacity:1}
+/* "HiiPointe Games presents": small, spaced capitals between two hairlines, well under the title */
+.presents{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 clamp(10px,1.6vw,22px);
+  font:600 clamp(11px,1vw,13px)/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--dim);animation:rise .7s ease-out both}
+.presents::before,.presents::after{content:"";width:clamp(28px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45))}
+.presents::after{transform:scaleX(-1)}
+.presents a{color:var(--ink);text-decoration:none}
+.presents a:hover{color:var(--gold)}
+.hero h1{margin:0;padding-top:.06em;font:900 clamp(64px,17vw,250px)/1 var(--display);letter-spacing:-.02em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rise .7s ease-out both}
+.hero h1 .tag{display:block;margin-top:clamp(26px,calc(1.8vw + 18px),46px);font:500 clamp(18px,2.6vw,34px)/1.2 var(--display);letter-spacing:0;
+  color:var(--ink);background:none;-webkit-text-fill-color:var(--ink)}
+@keyframes rise{from{opacity:.1;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-lead{max-width:760px;margin:clamp(22px,2.6vw,34px) auto 0;color:var(--soft);font-size:clamp(17px,1.7vw,21px)}
+.hero-lead strong{color:var(--ink)}
+.rating{margin:clamp(26px,3vw,40px) 0 0;color:var(--soft);font-size:15px}
+.rating .stars{color:var(--gold);letter-spacing:2px}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px}
+.store-btn,.web-btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:10px 22px;border-radius:16px;text-decoration:none;
+  font-weight:700;transition:transform .2s,background .2s,border-color .2s}
+.store-btn{background:#000;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.store-btn:hover{transform:translateY(-2px);border-color:#fff;color:#fff}
+.store-btn svg{flex:none}
+.store-btn .sm{display:block;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.store-btn .lg{display:block;font:700 21px/1.15 var(--body)}
+.web-btn{background:var(--gold);color:#14110a;border:1px solid var(--gold);font-size:17px}
+.web-btn:hover{background:#fff;color:#14110a;transform:translateY(-2px)}
+.free-note{margin:14px 0 0;color:var(--dim);font-size:14px}
+/* Scroll cue, same as hiipointegames.com: a light runs down the word, then a thin white line draws downward (2.4 s loop) */
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:14px;width:fit-content;min-height:44px;margin:clamp(40px,5vw,64px) auto 0;text-decoration:none}
+.cue-label{font:700 clamp(14px,1.4vw,19px)/1 var(--body);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;
+  background:linear-gradient(180deg,var(--dim) 0%,var(--dim) 36%,#fff 50%,var(--dim) 64%,var(--dim) 100%) 0 100%/100% 300%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,255,255,.18));
+  animation:read-down 2.4s ease-in-out infinite}
+.scroll-cue i{width:1.5px;height:56px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes read-down{0%{background-position:0 100%}35%,100%{background-position:0 0}}
+@keyframes cue{0%,30%{transform:scaleY(0);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- dice ---------- */
+.die{--s:52px;position:relative;display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:var(--s);height:var(--s);
+  padding:calc(var(--s)*.14);border-radius:22%;background:#f6f3ec;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 6px 16px rgba(0,0,0,.35);flex:none}
+.die i{width:calc(var(--s)*.19);height:calc(var(--s)*.19);border-radius:50%;background:#1b1d2a;place-self:center}
+.die.green{background:#22c08a}.die.blue{background:#3b82f6}.die.red{background:#ef4444}
+.die.green i,.die.blue i,.die.red i{background:#fff}
+/* a Power Die used correctly: gold box, on the die and on its number in the equation (Bryce, 2026-12-07) */
+.die.ok{outline:3px solid var(--gold);outline-offset:3px}
+.die.sm{--s:40px}
+/* pip positions on the 3x3 grid: tl tr ml mc mr bl br */
+.die .tl{grid-area:1/1}.die .tr{grid-area:1/3}.die .ml{grid-area:2/1}.die .mc{grid-area:2/2}.die .mr{grid-area:2/3}.die .bl{grid-area:3/1}.die .br{grid-area:3/3}
+.dice{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* ---------- try-a-roll demo ---------- */
+.demo{max-width:760px;margin:46px auto 0;text-align:center;padding:26px;border:1px solid var(--line);border-radius:var(--r);background:rgba(11,13,24,.72);backdrop-filter:blur(6px)}
+.demo-head{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.demo-head p{margin:0;color:var(--soft);font-size:15px}
+.target{display:inline-flex;align-items:baseline;gap:10px;padding:8px 18px;border-radius:14px;background:rgba(245,200,76,.12);border:1px solid rgba(245,200,76,.45)}
+.target span{font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.target b{font:800 34px/1 var(--display);color:#fff}
+.demo-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:44px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px/1 var(--body);cursor:pointer}
+.btn:hover{border-color:#fff}
+.btn.primary{background:var(--gold);color:#14110a;border-color:var(--gold)}
+.demo-solution{margin:16px 0 0;font:600 18px/1.5 var(--body);color:var(--ink)}
+.demo-solution[hidden]{display:none}
+.demo-solution .eq{color:var(--gold)}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(70px,10vw,130px) 0 0}
+.eyebrow{margin:0 0 14px;color:var(--gold);font:700 12px/1 var(--body);letter-spacing:.3em;text-transform:uppercase}
+h2{margin:0 0 20px;font:800 clamp(30px,4.6vw,58px)/1.08 var(--display);letter-spacing:-.01em}
+h3{font:700 21px/1.3 var(--display);margin:0 0 10px}
+.answer{max-width:840px;font-size:clamp(18px,1.6vw,21px);color:var(--ink);margin:0 0 18px}
+.lead{max-width:840px;color:var(--soft);margin:0 0 18px}
+.grid{display:grid;gap:18px;margin-top:34px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.card p{margin:0 0 10px;color:var(--soft)}
+.card p:last-child{margin-bottom:0}
+.card .num{display:inline-block;margin-bottom:12px;font:800 13px/1 var(--display);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.card .win{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
+.card .win b{color:var(--gold)}
+/* Mode colours, matching the game: Easy green, Challenge bright blue, Expert metallic gold.
+   Expert's gold is a light-to-amber gradient so it never reads as the flat yellow of buttons and labels. */
+.m-easy{color:#3ee0a1}
+.m-challenge{color:#4aa8ff}
+.m-expert{background:linear-gradient(180deg,#fff4c9 0%,#ffd36b 38%,#f5a30b 72%,#c97a06 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.easy{border-top:3px solid #3ee0a1}.card.challenge{border-top:3px solid #4aa8ff}.card.expert{border-top:3px solid #f5a30b}
+.mode-title{margin:0;font:900 clamp(40px,5.5vw,72px)/1.05 var(--display);letter-spacing:-.01em}
+/* "Easy mode examples" box, inside Game modes under the three mode cards */
+.try{margin-top:clamp(40px,5vw,64px)}
+.try + .grid{margin-top:clamp(40px,5vw,64px)}
+.try-title{margin:0;text-align:center;font:800 clamp(26px,3.4vw,42px)/1.15 var(--display)}
+.try .demo{margin-top:22px}
+.card.green{border-top:3px solid var(--green)}.card.blue{border-top:3px solid var(--blue)}.card.red{border-top:3px solid var(--red)}
+.card .die{margin-bottom:16px}
+
+/* facts table */
+.facts{width:100%;margin-top:30px;border-collapse:collapse;font-size:16px}
+.facts th,.facts td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.facts th{width:30%;color:var(--gold);font-weight:700}
+.facts td{color:var(--soft)}
+@media (max-width:640px){.facts th,.facts td{display:block;width:auto;padding:8px 0}.facts th{padding-top:16px;border:0}}
+
+/* worked examples */
+.solve{margin-top:22px;}
+.solve{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.solve-top{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px}   /* mode name on its own line, target beneath */
+.solve-top h3{margin:0}
+.solve .dice{justify-content:flex-start}
+.eqline{margin:20px 0 6px;font:700 clamp(18px,2vw,23px)/1.5 var(--body);word-spacing:.12em}
+.eqline .g{color:var(--green)}.eqline .b{color:var(--blue)}.eqline .r{color:var(--red)}
+.eqline .ok,.ok-box{display:inline-block;padding:0 .22em;border:2px solid var(--gold);border-radius:6px;line-height:1.15}
+.eqline sup.ok{padding:0 .15em;border-radius:4px}
+.key{display:flex;align-items:center;gap:12px;margin:34px 0 0;color:var(--soft);font-size:15px}
+.ok-box{min-width:1.6em;text-align:center;font:700 18px/1.4 var(--body);color:var(--ink)}
+.steps{margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-variant-numeric:tabular-nums}
+.steps li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.steps li b{color:var(--ink);display:inline-block;min-width:150px}
+.solve .why{margin:14px 0 0;color:var(--soft)}
+
+/* podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:30px 0 10px}
+.pod{width:min(150px,28vw);text-align:center}
+.pod .step{display:flex;align-items:center;justify-content:center;border-radius:14px 14px 4px 4px;font:800 34px/1 var(--display);color:#14110a}
+.pod.p1 .step{height:150px;background:linear-gradient(var(--gold),#c79a24)}
+.pod.p2 .step{height:110px;background:linear-gradient(#e5e7eb,#9ca3af)}
+.pod.p3 .step{height:80px;background:linear-gradient(#f0a46b,#b8642c)}
+.pod p{margin:0 0 8px;color:var(--soft);font-size:14px}
+
+/* reviews */
+.review{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin:0}
+.review .stars{color:var(--gold);letter-spacing:2px}
+.review blockquote{margin:10px 0 12px;font-size:18px;color:var(--ink)}
+.review .t{display:block;font-weight:700;margin-top:6px}
+.review figcaption{color:var(--dim);font-size:14px}
+
+/* FAQ: every answer is visible, no clicking */
+.faq-nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 10px}
+.faq-nav a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft);text-decoration:none;font-size:14px}
+.faq-nav a:hover{color:#fff;border-color:#fff}
+.faq-group{margin:52px 0 6px;font:800 14px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.qa{padding:24px 0;border-bottom:1px solid var(--line)}
+.qa h4{margin:0 0 8px;font:700 19px/1.4 var(--body);color:#fff}
+.qa p{margin:0;color:var(--soft);max-width:900px}
+@media (min-width:980px){.qa-cols{columns:2;column-gap:56px}.qa{break-inside:avoid}}
+
+/* glossary */
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;margin:30px 0 0}
+.gloss div{padding:16px 0;border-bottom:1px solid var(--line)}
+.gloss dt{font-weight:700;color:#fff}
+.gloss dd{margin:4px 0 0;color:var(--soft)}
+
+/* read-more links */
+.links a{display:block;text-decoration:none;color:var(--ink)}
+.links a .card{height:100%;transition:border-color .2s,transform .2s}
+.links a:hover .card{border-color:var(--gold);transform:translateY(-2px)}
+.links b{display:block;font:700 18px/1.3 var(--display);margin-bottom:6px}
+
+/* final CTA */
+.final{margin-top:clamp(70px,10vw,130px);padding:clamp(50px,7vw,90px) 24px clamp(40px,5vw,64px);text-align:center;border-top:1px solid var(--line);
+  background:radial-gradient(60% 80% at 50% 100%,rgba(245,200,76,.12),transparent 70%)}
+.final h2{font-size:clamp(34px,6vw,80px)}
+
+#what{padding-top:clamp(40px,5vw,66px);padding-bottom:clamp(60px,8vw,100px)}   /* the facts section closes the page, so give it room above the footer */
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:18px}
+footer nav a{color:var(--soft);text-decoration:none}
+footer nav a:hover{color:#fff}
+.social{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.social a{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%}
+.social svg{width:18px;height:18px;fill:var(--soft)}
+.social a:hover svg{fill:#fff}

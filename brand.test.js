@@ -23,9 +23,8 @@ const pages = files.filter((f) => f.endsWith('.html') && !path.basename(f).start
 const textFiles = files.filter((f) => /\.(html|txt|xml|js|json)$/.test(f) && !f.endsWith('.test.js') && rel(f) !== 'brand.js');
 
 test('no page uses the old game name', () => {
-  const hits = textFiles.filter((f) => BRAND.OLD_NAME_PATTERN.test(fs.readFileSync(f, 'utf8')
-    // the old names stay listed as schema.org alternateName so searches for them still find us
-    .replace(/"alternateName": \[[\s\S]*?\]/, '')));
+  // No exemption: Bryce asked for the old name gone from every page, structured data included (2026-12-07).
+  const hits = textFiles.filter((f) => BRAND.OLD_NAME_PATTERN.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
 });
 
@@ -55,7 +54,7 @@ test('every page has the favicon and the apple-touch-icon, and the files exist',
 
 test('the home page leads with the one-liner, and its meta descriptions are the one-liner', () => {
   const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(t, new RegExp(`<h1 class="hero-title"><span class="hero-37">${BRAND.NAME}</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER}</p>`));
+  assert.match(t, new RegExp(`<h1 id="title">${BRAND.NAME}<span class="tag">[^<]+</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER} `));
   for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
     assert.ok(t.includes(`<meta ${tag} content="${BRAND.ONE_LINER}">`), tag);
   }
@@ -123,7 +122,7 @@ test('Wordle appears only as a comparison, never as if Pipdle were part of it', 
   const hits = textFiles.filter((f) => BRAND.WORDLE_CLAIM_PATTERN.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
   const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const names = t.match(/"alternateName": \[([\s\S]*?)\]/)[1];
+  const names = (t.match(/"alternateName": \[([\s\S]*?)\]/) || [, ''])[1];
   assert.ok(!/wordle/i.test(names), 'Wordle is not one of our names');
   assert.match(t, /not connected to Wordle or The New York Times/);
 });
@@ -140,4 +139,30 @@ test('the "Why 37?" naming story is gone everywhere, and its old address 301s to
     assert.strictEqual(r.destination, '/blog/');
     assert.strictEqual(r.statusCode, 301);
   }
+});
+
+test('no page, legal page or llms.txt mentions 37: the target is random now (Bryce, 2026-12-07)', () => {
+  // Identifiers that cannot change are removed before checking: the Google Play package id, the
+  // social handles, the AdSense publisher id, and decimals inside SVG paths and CSS. vercel.json
+  // names the old hosts to redirect them; ads.txt files carry the publisher id.
+  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt']);
+  const hits = [];
+  for (const f of textFiles) {
+    if (skip.has(rel(f)) || path.basename(f).startsWith('google')) continue;
+    const t = fs.readFileSync(f, 'utf8')
+      .replace(/com\.hiipointegames\.themathpuzzle37/g, '')
+      .replace(/@?37-?themathpuzzle/g, '')
+      .replace(/pub-6906001828646372/g, '')
+      .replace(/\d*\.\d+/g, '');
+    const m = t.match(/.{0,40}(\b37\b|15:37|the ?math ?puzzle).{0,40}/i);
+    if (m) hits.push(`${rel(f)}: ${m[0]}`);
+  }
+  assert.deepStrictEqual(hits, []);
+});
+
+test('no subpage offers a web or browser version: phone apps only (Bryce, 2026-12-07)', () => {
+  // terms.html and privacy.html are exempt: they must describe every service that exists.
+  const hits = textFiles.filter((f) => !['terms.html', 'privacy.html', 'vercel.json'].includes(rel(f)) && !rel(f).startsWith('api/')
+    && /pipdle\.app|class="web-btn"|class="jump-play"|Play in browser|browser version|desktop version/i.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(hits.map(rel), []);
 });

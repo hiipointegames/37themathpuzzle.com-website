@@ -51,7 +51,7 @@ test('a solved share: challenged headline, VS with the time, "Beat 0:31"', () =>
   assert.deepStrictEqual(v.vs, { name: '@dicegoblin42', value: '0:31' });
   assert.strictEqual(v.button, 'Beat 0:31');
   assert.deepStrictEqual(v.steps.map((s) => s[1]), [
-    'Use all 7 dice to make 37', "Beat @dicegoblin42's 0:31", "Add them as a friend and follow each other's times",
+    'Use all 7 dice to hit the target', "Beat @dicegoblin42's 0:31", "Add them as a friend and follow each other's times",
   ]);
   assert.strictEqual(v.dice, false);
 });
