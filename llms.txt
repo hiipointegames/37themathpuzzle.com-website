@@ -84,12 +84,12 @@ given the same target so it is fair.
 Rated 13+; younger kids play with a parent or teacher. Kids who are learning math can start in
 Easy, which has no Power Dice, and Practice has no timer. Also played by students, homeschoolers,
 teachers, adult puzzlers and older players who want daily mental arithmetic practice. Free to
-play with no subscription, no paywall and no credit card required. Often compared to Wordle,
+play with no subscription or credit card required (an optional Premium subscription removes ads). Often compared to Wordle,
 Nerdle and Mathler.
 
 ## Quick facts
 
-Price: Free, ad supported. No subscription, no paywall.
+Price: Free, ad supported. Every Daily stays free; an optional Pipdle Premium subscription removes ads and adds extras.
 Platforms: iPhone, iPad, and Android phones and tablets.
 Goal: Build one equation that hits the target number, which is new every puzzle.
 Dice per puzzle: Seven, each used exactly once.
