@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/game",
+      "destination": "https://37themathpuzzle-app.vercel.app/game"
+    },
+    {
+      "source": "/game/:path*",
+      "destination": "https://37themathpuzzle-app.vercel.app/game/:path*"
+    },
+    {
       "source": "/delete-account",
       "destination": "/delete-account.html"
     },
