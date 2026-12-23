@@ -61,6 +61,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/why-37/index.html",
+      "destination": "/guides/",
+      "statusCode": 301
+    },
+    {
       "source": "/drawing",
       "destination": "/",
       "statusCode": 301
@@ -101,12 +106,22 @@
       "permanent": false
     },
     {
+      "source": "/math-games-for-kids/index.html",
+      "destination": "/teaching-order-of-operations/",
+      "permanent": false
+    },
+    {
       "source": "/blog",
       "destination": "/guides/",
       "permanent": false
     },
     {
       "source": "/blog/",
+      "destination": "/guides/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/index.html",
       "destination": "/guides/",
       "permanent": false
     },
@@ -121,12 +136,22 @@
       "permanent": false
     },
     {
+      "source": "/blog/get-better-at-mental-math/index.html",
+      "destination": "/mental-math-practice/",
+      "permanent": false
+    },
+    {
       "source": "/blog/how-the-math-wordle-was-born",
       "destination": "/wordle-for-math/",
       "permanent": false
     },
     {
       "source": "/blog/how-the-math-wordle-was-born/",
+      "destination": "/wordle-for-math/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/how-the-math-wordle-was-born/index.html",
       "destination": "/wordle-for-math/",
       "permanent": false
     },
@@ -141,12 +166,22 @@
       "permanent": false
     },
     {
+      "source": "/blog/pemdas-bodmas-bidmas/index.html",
+      "destination": "/order-of-operations/",
+      "permanent": false
+    },
+    {
       "source": "/blog/summer-math-slide",
       "destination": "/teaching-order-of-operations/",
       "permanent": false
     },
     {
       "source": "/blog/summer-math-slide/",
+      "destination": "/teaching-order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/summer-math-slide/index.html",
       "destination": "/teaching-order-of-operations/",
       "permanent": false
     },
@@ -159,6 +194,26 @@
       "source": "/blog/why-daily-puzzles-stick/",
       "destination": "/daily-math-puzzle/",
       "permanent": false
+    },
+    {
+      "source": "/blog/why-daily-puzzles-stick/index.html",
+      "destination": "/daily-math-puzzle/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/delete-account.html",
+      "destination": "/delete-account",
+      "statusCode": 301
     }
   ]
 }

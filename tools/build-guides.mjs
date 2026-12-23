@@ -73,7 +73,7 @@ export function build(slug) {
   const step = `<figure class="panel step" aria-label="${g.stepLabel || 'An equation solved one step at a time'}"><p class="now" id="sname">${s0.name}</p><div class="eq" id="seq">${line(s0.eq, !G.plain, s0.hot)}</div><p class="say" id="ssay" aria-live="polite">${s0.say}</p><div class="row js"><button type="button" class="big" id="snext">Next step</button><button type="button" class="btn" id="sback" disabled>Back</button></div></figure>`;
   const parts = {
     toy: t0 && `<figure class="panel toy"><div class="ringed"><img src="/img/ring.webp" alt="" width="190" height="190" loading="lazy"><div>Total<b id="ptot">${t0.total}</b></div></div><div><div class="eq" id="peq">${line(t0.eq, !G.plain)}</div><p class="say" id="psay" aria-live="polite">${t0.say}</p><div class="picks js" role="group" aria-label="Choose an equation" id="ppick"></div></div></figure>`,
-    quiz: q0 && `<figure class="panel quiz js"><p class="now" id="qn">Question 1 of ${G.quiz.length}</p><div class="eq big-eq" id="qq">${line(q0.eq, !G.plain)}${q0.right ? '' : '<span>= ?</span>'}</div><p class="ask" id="qask"${q0.ask ? '' : ' hidden'}>${q0.ask || ''}</p><div class="answers" id="qa"></div><p class="say" id="qs" aria-live="polite"></p><button type="button" class="big" id="qnext" hidden>Next question</button></figure>`,
+    quiz: q0 && `<figure class="panel quiz js"><p class="now" id="qn">Question 1 of ${G.quiz.length}</p><div class="eq big-eq" id="qq">${line(q0.eq, !G.plain)}${q0.right ? '' : '<span>= ?</span>'}</div><p class="ask" id="qask"${q0.ask ? '' : ' hidden'}>${q0.ask || ''}</p><div class="answers" id="qa"></div><p class="say" id="qs" aria-live="polite"></p><button type="button" class="big" id="qnext" aria-describedby="qs" hidden>Next question</button></figure>`,
     cta: '<div class="cta"><h3>Try it on real dice</h3><p>The practice puzzle is open to everyone. No account needed.</p><div class="row"><a class="big" href="/#board">Play a practice puzzle</a><a class="btn" href="/game">Today’s puzzles</a></div></div>',
   };
   const body = g.body.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!parts[k]) throw new Error(`${slug}: nothing for {{${k}}}`); return parts[k]; }).replace(/<div class="table">/g, '<div class="table" tabindex="0">').replace(/ = (?=[\d−])/g, ' =\u00a0').replace(/(\d) \^ (?=\d)/g, '$1\u00a0^\u00a0').trim();
@@ -128,8 +128,8 @@ export const TERMS = [['puzzle', 'The puzzle', [
   ['battle-friends', 'Battle Friends', 'Head-to-head play against a friend you have added in the game.']]],
  ['score', 'Keeping score', [
   ['podium', 'Podium', 'The three fastest solves of the day for one Daily.'],
-  ['leaderboard', 'Global Leaderboard', 'The longer ranking on the Stats page, separate from the podium of the day.'],
-  ['streak', 'Streak', 'How many days in a row you have solved a mode’s Daily.'],
+  ['leaderboard', 'Global Leaderboard', 'The longer ranking on the Leaderboards page, separate from the podium of the day.'],
+  ['streak', 'Streak', 'How many days in a row you have solved at least one Daily. Each mode also keeps its own.'],
   ['puzzle-piece', 'Puzzle Piece', 'A reward you collect from the Dailies: one for a Perfect Solve on the Challenge Daily, two for a very fast Expert Daily.']]]];
 
 export function buildIndex() {

@@ -62,7 +62,7 @@ test('prices, renewal, cancelling and the welcome gift are stated, and match the
   assert.ok(!/<form|<input/.test(html), 'nothing can be bought or typed here');
 });
 
-test('without the script a visitor sees the visitor page, with nothing empty', () => {
+test('without the script a visitor sees the visitor page, and the script-only parts are hidden, not empty', () => {
   assert.match(html, /<body data-as="visitor">/);
   for (const [, attrs, who, rest] of html.matchAll(/<\w+([^>]*) data-for="([^"]+)"([^>]*)>/g)) assert.strictEqual(/ hidden/.test(attrs + rest), !who.split(' ').includes('visitor'), who);
   assert.ok(!/<tbody><\/tbody>|<ul><\/ul>|<\/figcaption>\s*<\/figure><figcaption>/.test(html));
@@ -84,4 +84,7 @@ test('ALERT: if the page script breaks, it is reported', () => {
   const src = read('js/premium.js'), sent = [];
   new Function('window', 'document', 'module', src)({ pipdleReport: (f, e) => sent.push([f, e.message]), get localStorage() { throw new Error('blocked'); } }, { body: { dataset: {} }, querySelectorAll: () => [], getElementById: () => null }, undefined);
   assert.strictEqual(sent.length, 1); assert.strictEqual(sent[0][0], 'premium-page');
+  // …and so is a press that breaks later: every handler goes through safe().
+  assert.ok((src.match(/\.onclick = /g) || []).length >= 4);
+  assert.doesNotMatch(src, /\.onclick = (?!safe\()/);
 });

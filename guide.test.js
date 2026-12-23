@@ -119,13 +119,54 @@ test('every merged page forwards, for now with a temporary forward, to a page th
   for (const old of ['math-games-for-kids', 'blog', 'blog/get-better-at-mental-math', 'blog/how-the-math-wordle-was-born', 'blog/pemdas-bodmas-bidmas', 'blog/summer-math-slide', 'blog/why-daily-puzzles-stick']) {
     assert.ok(!fs.existsSync(path.join(__dirname, old, 'index.html')), `${old} is gone`);
     assert.ok(!read('sitemap.xml').includes(`pipdle.com/${old}/<`), `${old} left the sitemap`);
-    for (const source of [`/${old}`, `/${old}/`]) {
+    for (const source of [`/${old}`, `/${old}/`, `/${old}/index.html`]) {
       const r = list.find((x) => x.source === source); assert.ok(r, source);
       assert.strictEqual(r.permanent, false, 'temporary until the new site has had a good week');
       assert.ok(fs.existsSync(path.join(__dirname, r.destination, 'index.html')), r.destination);
     }
   }
   for (const f of ['index.html', 'llms.txt', 'guides/index.html', 'glossary/index.html']) assert.ok(!/pipdle\.com\/blog|href="\/blog|math-games-for-kids/.test(read(f)), `${f} links to an old page`);
+});
+
+test('one address per legal page, dated the same on the page and for search engines', () => {
+  const v = JSON.parse(read('vercel.json'));
+  for (const p of ['privacy', 'terms', 'delete-account']) {
+    assert.ok(v.redirects.some((r) => r.source === `/${p}.html` && r.destination === `/${p}` && r.statusCode === 301), p);
+    assert.ok(v.rewrites.some((r) => r.source === `/${p}` && r.destination === `/${p}.html`), p);
+  }
+  for (const p of ['privacy', 'terms']) {
+    const shown = new Date(read(`${p}.html`).match(/Last Updated: ([^<]+)</)[1] + ' 12:00 UTC').toISOString().slice(0, 10);
+    assert.ok(read('sitemap.xml').includes(`/${p}</loc><lastmod>${shown}<`), p);
+  }
+});
+
+test('the privacy page names every outside service the pages use, and the ages agree', () => {
+  const privacy = text(read('privacy.html')), terms = text(read('terms.html'));
+  for (const s of ['Supabase', 'Vercel', 'Sentry', 'Capgo', 'RevenueCat', 'Firebase', 'AdMob', 'Google Fonts', 'jsDelivr', 'Flagcdn']) assert.ok(privacy.includes(s), s);
+  assert.match(privacy, /for players aged 13 and older/); assert.match(terms, /at least 13 years old/);
+  for (const t of [privacy, terms]) { assert.match(t, /websites (there are|show) no ads today/i); assert.match(t, /play as a guest/); assert.doesNotMatch(t, /username[^.]* is required to play/i); }
+  const known = { 'supabase.co': 'Supabase', 'jsdelivr.net': 'jsDelivr', 'googleapis.com': 'Google Fonts', 'gstatic.com': 'Google Fonts', 'sentry.io': 'Sentry' };
+  for (const f of ['play/index.html', 'js/report.js', 'js/home.js', 'js/premium.js', 'js/guide.js']) for (const [, host] of read(f).matchAll(/(?:src|href|SUPABASE_URL|TO)\s*=\s*['"]https:\/\/([^/'"]+)/g)) {
+    if (/apple\.com|play\.google\.com|pipdle\.com/.test(host)) continue; // links and our own site
+    assert.ok(Object.keys(known).some((k) => host.endsWith(k)), `${f} uses ${host}, which the privacy page does not name`);
+  }
+});
+
+test('delete-account: the menu is where it is, and both email links carry the subject the page asks for', () => {
+  const html = read('delete-account.html');
+  assert.match(html, /in the top-right corner/);
+  const subjects = [...html.matchAll(/subject=([^&"]+)/g)].map((m) => decodeURIComponent(m[1]));
+  assert.ok(subjects.length >= 2); assert.deepStrictEqual([...new Set(subjects)], ['Delete my Pipdle account']);
+  assert.ok(html.includes('<code>Delete my Pipdle account</code>'));
+});
+
+test('two dice make 36 powers with 28 different answers, as the guide says', () => {
+  const all = new Set(); for (let b = 1; b <= 6; b++) for (let p = 1; p <= 6; p++) all.add(b ** p);
+  assert.match(text(read('powers-worth-knowing/index.html')), new RegExp(`36 powers, with ${all.size} different answers`));
+});
+
+test('the quiz answer is read out: it is announced, and it describes the button that takes the focus', () => {
+  for (const g of GUIDES.filter((x) => data(x).quiz)) { const html = read(`${g}/index.html`); assert.match(html, /id="qs" aria-live="polite"/, g); assert.match(html, /id="qnext" aria-describedby="qs"/, g); }
 });
 
 test('legal pages and the "not found" page: the new look, our own fonts, shared menu and footer', async () => {

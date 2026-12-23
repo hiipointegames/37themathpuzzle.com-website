@@ -303,7 +303,7 @@
         {
           "@type": "DefinedTerm",
           "name": "Streak",
-          "description": "The number of days in a row you have solved a mode's Daily."
+          "description": "The number of days in a row you have solved at least one Daily. Each mode also keeps its own streak, for its own Daily."
         }
       ]
     }
@@ -513,7 +513,7 @@
     <div class="grid g3">
       <div class="card"><h3>Timed, once a day</h3><p>Each Daily is timed and cannot be paused, with a little over 15 minutes on the clock. Most players finish in a few minutes, and the fastest times are often under a minute.</p></div>
       <div class="card"><h3>Podium and leaderboards</h3><p>Each mode has its own daily podium of the three fastest solves and its own Global Leaderboard, which tracks how you compare over time.</p></div>
-      <div class="card"><h3>Streaks</h3><p>Solve a mode's Daily every day to keep that mode's streak alive. Three modes means three streaks to protect.</p></div>
+      <div class="card"><h3>Streaks</h3><p>Solve at least one Daily a day and your day streak keeps growing. Each mode also keeps a streak of its own.</p></div>
     </div>
   </div>
 </section>
@@ -583,10 +583,10 @@
     <h3 class="faq-group" id="faq-start">Getting started</h3>
     <div class="qa-cols">
       <div class="qa"><h4>What is Pipdle?</h4><p>Pipdle is a free math puzzle game you can play in your web browser, on iPhone and iPad, and on Android phones and tablets. You roll seven dice and build one equation that uses every die exactly once and equals a target number, and every puzzle has its own randomly generated target. There are three modes, Easy, Challenge and Expert, each with one timed Daily puzzle a day and unlimited untimed Practice, plus Blitz Colosseum for speed rounds and 1-v-1 battles, a friends list, podiums, Global Leaderboards, streaks, badges and collectable Puzzle Pieces.</p></div>
-      <div class="qa"><h4>Is Pipdle free?</h4><p>Yes. Pipdle is free to play in your browser and free to download on every platform, and every Daily stays free. It is supported by ads. An optional Pipdle Premium subscription, bought in the iPhone or Android app, removes ads and adds extras; Apple or Google handles that payment, so we never see card details.</p></div>
+      <div class="qa"><h4>Is Pipdle free?</h4><p>Yes. Pipdle is free to play in your browser and free to download on every platform, and every Daily stays free. The phone apps show ads. An optional Pipdle Premium subscription, bought in the iPhone or Android app, removes ads and adds extras; Apple or Google handles that payment, so we never see card details.</p></div>
       <div class="qa"><h4>What devices does Pipdle run on?</h4><p>Pipdle runs in any modern web browser on this website, on a computer, tablet or phone. It is also a free app: on iPhone and iPad through the App Store, and on Android phones and tablets through Google Play.</p></div>
-      <div class="qa"><h4>What age rating is Pipdle?</h4><p>Pipdle is rated 13+ on both the App Store and Google Play. It is made for teens and adults: it is supported by ads and shows player-chosen usernames on public leaderboards. The puzzle itself is dice and arithmetic, with nothing objectionable in it.</p></div>
-      <div class="qa"><h4>Does Pipdle have ads?</h4><p>Yes. Ads are what keep every mode free. Pipdle Premium, an optional subscription in the app, removes them.</p></div>
+      <div class="qa"><h4>What age rating is Pipdle?</h4><p>Pipdle is rated 13+ on both the App Store and Google Play. It is made for players aged 13 and up: the phone apps show ads, and there are player-chosen usernames on public leaderboards. The puzzle itself is dice and arithmetic, with nothing objectionable in it.</p></div>
+      <div class="qa"><h4>Does Pipdle have ads?</h4><p>The phone apps do. Ads are what keep every mode free, and Pipdle Premium, an optional subscription, removes them. There are no ads on this website today. If that changes, Premium will remove them here too.</p></div>
       <div class="qa"><h4>Who made Pipdle?</h4><p>Pipdle was made by HiiPointe Games LLC, an independent game studio in Kansas City.</p></div>
     </div>
     <h3 class="faq-group" id="faq-rules">How the game works</h3>
@@ -597,16 +597,16 @@
       <div class="qa"><h4>What are the Power Dice?</h4><p>Power Dice are the three colored dice in Challenge and Expert, and each carries a rule. Green must be in an addition or a subtraction, blue must be in a multiplication or a division, and red must be used in an exponent. In Challenge the red die can be the base or the power; in Expert it must be the power. Easy has no Power Dice.</p></div>
       <div class="qa"><h4>What is the difference between Easy, Challenge and Expert?</h4><p>The number of Power Dice you have to use correctly. Easy has seven white dice and no Power Dice, so any equation that uses all seven and hits the target wins. Challenge adds three Power Dice and needs at least one used correctly. Expert needs all three used correctly, with red as the power. Each mode has its own Daily puzzle, podium, Global Leaderboard and streak.</p></div>
       <div class="qa"><h4>What is a Perfect Solve?</h4><p>A Perfect Solve uses all three Power Dice correctly in one equation. It is the only way to win Expert, and in Challenge it is a bonus beyond the one Power Die you need, which earns a Puzzle Piece on the Challenge Daily.</p></div>
-      <div class="qa"><h4>How many Daily puzzles are there each day?</h4><p>Three, one for each mode. Easy, Challenge and Expert each get their own seven dice and their own target, so all three are different puzzles. Each one is timed, posts to its own Global Leaderboard and keeps its own streak. Leaving the screen forfeits only that Daily, not the other two.</p></div>
+      <div class="qa"><h4>How many Daily puzzles are there each day?</h4><p>Three, one for each mode. Easy, Challenge and Expert each get their own seven dice and their own target, so all three are different puzzles. Each one is timed, posts to its own Global Leaderboard and keeps its own streak. Giving up on one does not touch the other two.</p></div>
       <div class="qa"><h4>How do you earn a Puzzle Piece?</h4><p>Puzzle Pieces come from the Dailies. A Perfect Solve on the Challenge Daily earns one, and a very fast solve of the Expert Daily earns two. Practice and Blitz do not earn Puzzle Pieces.</p></div>
       <div class="qa"><h4>What is Practice mode?</h4><p>Practice is the untimed, unlimited version of each mode. Every Practice roll has new dice and a new target, and tapping Roll new dice gives you another one straight away. Practice solves do not post to the Global Leaderboards.</p></div>
       <div class="qa"><h4>What is Blitz Colosseum?</h4><p>Blitz Colosseum is the speed arena in Pipdle. Solo Blitz has you racing the clock and your own best times in rounds from one to ten minutes. A Blitz Battle is a 1-v-1 race against a friend, and both players get the same dice and the same target every round, so it is always fair.</p></div>
       <div class="qa"><h4>Is the Daily puzzle timed, and can I pause it?</h4><p>Yes, it is timed, and no, it cannot be paused. Each Daily gives you a little over 15 minutes, with a 10-second countdown before time runs out. If you would rather play without a clock, every mode has an untimed Practice version.</p></div>
       <div class="qa"><h4>How long does a Daily puzzle take?</h4><p>Usually a few minutes. The clock allows a little over 15 minutes, but that is a ceiling, not a target, and the fastest times on the daily podium are often under a minute.</p></div>
-      <div class="qa"><h4>What happens if I leave the screen during a Daily?</h4><p>Leaving the gameplay screen forfeits that mode's Daily for the day, and you are shown the solutions. A crash or a phone lock is treated differently: the clock keeps running and you go straight back into the puzzle when you return.</p></div>
-      <div class="qa"><h4>What if I cannot solve the Daily?</h4><p>Use Forfeit &amp; See Solves to reveal the answers. It ends your run for that Daily, but it shows you how the puzzle could have been solved, which is usually more useful than staring at it. New Dailies arrive tomorrow either way.</p></div>
-      <div class="qa"><h4>Is there a leaderboard in Pipdle?</h4><p>Yes. Each mode has a daily podium of the three fastest solves and a Global Leaderboard on the Stats page that tracks how you compare over time.</p></div>
-      <div class="qa"><h4>Does Pipdle have a daily streak?</h4><p>Yes. Solving a mode's Daily every day keeps that mode's streak alive, so there are three streaks to protect.</p></div>
+      <div class="qa"><h4>What happens if I leave the screen during a Daily?</h4><p>The clock keeps running, but your try is not lost. Come back before the time is up, open the same Daily and carry on. Only giving up, or running out of time, ends it for the day.</p></div>
+      <div class="qa"><h4>What if I cannot solve the Daily?</h4><p>Press Give up to see how it could be done (in the phone apps the button says Forfeit &amp; See Solves). It ends your run for that Daily, but it shows you how the puzzle could have been solved, which is usually more useful than staring at it. New Dailies arrive tomorrow either way.</p></div>
+      <div class="qa"><h4>Is there a leaderboard in Pipdle?</h4><p>Yes. Each mode has a daily podium of the three fastest solves and a Global Leaderboard on the Leaderboards page that tracks how you compare over time.</p></div>
+      <div class="qa"><h4>Does Pipdle have a daily streak?</h4><p>Yes. Your day streak grows every day you solve at least one Daily, whichever mode it is. Each mode also keeps its own streak, which grows when you solve that mode's Daily every day.</p></div>
       <div class="qa"><h4>Can you play Pipdle with friends?</h4><p>Yes. Add friends, challenge them head to head in Battle Friends, race them 1-v-1 in a Blitz Battle, and see each other on the leaderboards. The Dailies are shared too: everyone gets the same dice and target, so you can compare answers and times.</p></div>
     </div>
     <h3 class="faq-group" id="faq-compare">How Pipdle compares to other games</h3>
@@ -699,7 +699,7 @@
     <table class="facts">
       <caption class="sr-only">Pipdle at a glance</caption>
       <tbody>
-        <tr><th scope="row">Price</th><td>Free. Ad supported. An optional Pipdle Premium subscription removes ads.</td></tr>
+        <tr><th scope="row">Price</th><td>Free. The phone apps show ads. An optional Pipdle Premium subscription removes them.</td></tr>
         <tr><th scope="row">Platforms</th><td>Any modern web browser, iPhone and iPad (App Store), and Android phones and tablets (Google Play).</td></tr>
         <tr><th scope="row">Goal</th><td>Build one equation that equals the puzzle's target number. Every puzzle has its own randomly generated target.</td></tr>
         <tr><th scope="row">Dice</th><td>Seven per puzzle, and all seven must be used exactly once. Easy uses seven white dice; Challenge and Expert use four white dice plus three colored Power Dice.</td></tr>

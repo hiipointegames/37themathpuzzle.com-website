@@ -15,6 +15,8 @@
     '5,3,3,3,1,1,6,18': { first: 'Good first move: 6 + 5 makes 11.', hints: ['Adding is enough here. Start with 6 + 5.', 'Add all three 3s. That makes 20.', 'Two too many, and you have two 1s left.'], sol: '6 + 5 + 3 + 3 + 3 − 1 − 1 = 18' },
     '5,5,6,4,5,2,5,30': { first: 'Good first move: 5 × 6 makes 30.', hints: ['5 × 6 is already 30. The other dice must add nothing.', 'Make a zero: (5 − 5).', 'Multiply that zero by everything left: × (5 + 4 + 2).'], sol: '5 × 6 + (5 − 5) × (5 + 4 + 2) = 30' },
   };
+  // Two decimals, but never rounded onto the target: 27.999 must not read "That makes 28, but you need 28".
+  var say = function (v, target) { var r = Math.round(v * 100) / 100; return r === target && v !== target ? (v < target ? 'just under ' : 'just over ') + target : String(r); };
   var pretty = function (s) { return s.replace(/-/g, '−').replace(/([+−×÷])/g, ' $1 ').trim(); };
 
   // A roll's answer is "a×b" pairs, then dice to add, then dice to take away. Reveal it in three parts.
@@ -50,15 +52,16 @@
       return { result: v.valid ? v.result : null, solved: this.rules.isSubmittableSolution({ valid: v.valid, result: v.result, usedDiceIndices: used,
         challengeRulesMet: true, draftErrors: this.rules.collectDraftErrors(eq, used), target: this.target() }) };
     },
+    depth: function () { return this.toks.reduce(function (k, t) { return k + (t.o === '(' ? 1 : t.o === ')' ? -1 : 0); }, 0); },
     playing: function () { return !this.shown && !this.judge().solved; },
     add: function (tok) {
       if (!this.playing() || (tok.d !== undefined && this.used().indexOf(tok.d) >= 0)) return;
       var toks = this.toks, last = toks[toks.length - 1], closed = last && (last.d !== undefined || last.o === ')');
-      var depth = toks.reduce(function (k, t) { return k + (t.o === '(' ? 1 : t.o === ')' ? -1 : 0); }, 0);
+      var depth = this.depth();
       this.hints = 0; this.warn = '';
       // Like the game, 4( and )( and )4 mean ×. Only two dice side by side need a sign.
       if (tok.d !== undefined || tok.o === '(') { if (tok.d !== undefined && last && last.d !== undefined) this.warn = 'Put a sign like + or × in between first.'; }
-      else if (tok.o === ')') { if (!closed || depth < 1) this.warn = 'There is no open parenthesis to close yet.'; }
+      else if (tok.o === ')') { if (depth < 1) this.warn = 'There is no open parenthesis to close yet.'; else if (!closed) this.warn = 'Put a die before you close the parenthesis.'; }
       else if (!closed) { if (last && last.o !== '(') { this.toks = toks.slice(0, -1).concat([tok]); return; } this.warn = 'Start with a die.'; }
       if (!this.warn) this.toks = toks.concat([tok]);
     },
@@ -80,8 +83,12 @@
       if (this.shown) return 'One answer: ' + help.sol;
       if (this.hints) return help.hints[this.hints - 1];
       if (!this.toks.length) return help.first;
-      if (left) return j.result === null ? 'Keep going. ' + dice : 'That makes ' + Math.round(j.result * 100) / 100 + '. ' + dice;
-      return j.result === null ? 'All seven used. Close your parentheses to finish.' : 'That makes ' + Math.round(j.result * 100) / 100 + ', but you need ' + this.target() + '. Undo and try another way.';
+      if (left) return j.result === null ? 'Keep going. ' + dice : 'That makes ' + say(j.result, this.target()) + '. ' + dice;
+      if (j.result !== null) return 'That makes ' + say(j.result, this.target()) + ', but you need ' + this.target() + '. Undo and try another way.';
+      if (this.depth() > 0) return 'All seven used. Close your parentheses to finish.';
+      var last = this.toks[this.toks.length - 1];
+      if (last.d === undefined && last.o !== ')') return 'All seven used. Undo the sign at the end.';
+      return 'That has no answer, for example because it divides by zero. Undo and try another way.';
     },
   };
 

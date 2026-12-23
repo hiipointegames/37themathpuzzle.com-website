@@ -67,6 +67,26 @@ test('a wrong total, a missing die or an open parenthesis is not a win, and the 
   assert.strictEqual(g.message(), 'Keep going. 5 dice left.');
   play(g, ')^2');
   assert.strictEqual(g.message(), 'That makes 64. 4 dice left.');
+  g.clear(); play(g, '4+4+4+1+1+(3+2');
+  assert.strictEqual(g.message(), 'All seven used. Close your parentheses to finish.');
+  assert.strictEqual(g.playing(), true, 'an open parenthesis is not a win');
+});
+
+test('all seven used but no total: the message names the real reason', () => {
+  const g = new Game(rules, rolls);          // 4 4 4 1 1 3 2 → 28
+  play(g, '4+4+4+3+2+1/1+');
+  assert.strictEqual(g.message(), 'All seven used. Undo the sign at the end.');
+  g.clear(); play(g, '4+4+4+3+2/(1-1)');
+  assert.strictEqual(g.message(), 'That has no answer, for example because it divides by zero. Undo and try another way.');
+});
+
+test('a near miss is never rounded onto the target', () => {
+  const near = new Game({ ...rules, evaluateEquation: () => ({ valid: true, result: 27.999 }) }, rolls);
+  play(near, '4');
+  assert.strictEqual(near.message(), 'That makes just under 28. 6 dice left.');
+  const over = new Game({ ...rules, evaluateEquation: () => ({ valid: true, result: 28.001 }) }, rolls);
+  play(over, '4+4+4+1+1+3+2');
+  assert.strictEqual(over.message(), 'That makes just over 28, but you need 28. Undo and try another way.');
 });
 
 test('taps that make no sense are explained, a second sign replaces the first, a die works once', () => {
@@ -74,6 +94,9 @@ test('taps that make no sense are explained, a second sign replaces the first, a
   g.add({ o: '+' }); assert.strictEqual(g.message(), 'Start with a die.');
   g.add({ d: 0 }); g.add({ d: 1 }); assert.match(g.message(), /Put a sign/);
   g.add({ o: ')' }); assert.match(g.message(), /no open parenthesis/);
+  g.clear(); g.add({ o: '(' }); g.add({ o: ')' });
+  assert.strictEqual(g.message(), 'Put a die before you close the parenthesis.', 'there is one open');
+  g.clear(); g.add({ d: 0 });
   g.add({ o: '+' }); g.add({ o: '×' }); assert.strictEqual(g.text(), '4*');
   g.add({ d: 0 }); assert.strictEqual(g.text(), '4*');
   g.undo(); assert.strictEqual(g.text(), '4');
@@ -135,6 +158,22 @@ test('ALERT: when practice cannot start on the live site, it is reported once an
   const [head, item, event] = sent[0][1].body.split('\n').map((l) => JSON.parse(l));
   assert.match(head.event_id, /^[0-9a-f]{32}$/); assert.strictEqual(item.type, 'event'); assert.strictEqual(event.event_id, head.event_id);
   assert.strictEqual(event.exception.values[0].value, 'home-practice-puzzle: boom');
+});
+
+test('ALERT: a part of the home page that breaks is reported, and the parts after it still run', () => {
+  const { w, sent } = watchdog('www.pipdle.com', true);
+  const code = read('js/home.js');
+  vm.runInContext(code.slice(code.indexOf('function safe('), code.indexOf("part('home-demo'")), w);
+  vm.runInContext("part('home-demo', function () { throw new Error('a'); }); part('home-scrolling', function () { window.ran = true; }); safe('home-galaxy', function () { throw new Error('b'); })();", w);
+  assert.strictEqual(w.ran, true);
+  assert.deepStrictEqual(sent.map((s) => JSON.parse(s[1].body.split('\n')[2]).tags.feature), ['home-demo', 'home-galaxy']);
+  assert.deepStrictEqual([...code.matchAll(/^part\('([\w-]+)'/gm)].map((m) => m[1]), ['home-demo', 'home-scrolling', 'home-galaxy']);
+});
+
+test('a report says which page, but never a shared code or anything after a "?"', () => {
+  const url = (pathname) => { const { w, sent } = watchdog('www.pipdle.com', true); w.location.pathname = pathname; w.pipdleReport('x', 'y'); return JSON.parse(sent[0][1].body.split('\n')[2]).request.url; };
+  assert.strictEqual(url('/play/abc123xy'), 'https://www.pipdle.com/play/');
+  assert.strictEqual(url('/glossary/'), 'https://www.pipdle.com/glossary/');
 });
 
 test('no report when practice works, and none from a preview address', () => {

@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Today's puzzle is waiting. Open Pipdle or get it free.">
+<meta name="description" content="Today's puzzle is waiting. Play it in your browser or in the free app.">
 <!-- Share-link landing page (players' "your turn" links). Not content:
      keep it out of search, the sitemap and the site navigation. -->
 <meta name="robots" content="noindex">
@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="/js/report.js"></script>
 <style>
   :root{
     --bg:#050310;
@@ -106,6 +107,7 @@
     background:linear-gradient(160deg,#2b2b2f 0%,#0a0a0c 45%,#000 62%,#1c1c20 100%);
     border:1px solid rgba(255,255,255,.3);
   }
+  .btn-web{min-height:52px;font-size:1.08rem;color:var(--ink);background:rgba(177,59,255,.22);border:2px solid var(--violet)}
   .btn-store svg{flex-shrink:0}
   .caption,.note{font-size:.92rem;color:var(--muted);line-height:1.4}
   .caption{margin-top:-4px}
@@ -213,6 +215,10 @@
       <div class="side you"><div class="n">You</div><div class="t">?:??</div></div>
     </div>
 
+    <!-- Everyone can play in the browser (David, 2026-12-23). It opens TODAY's Daily of the same level: the shared puzzle
+         itself still opens only in the app. On a phone it moves below the app button (see the script). -->
+    <a class="btn btn-primary" id="web-play" href="/game" style="margin-bottom:14px">Play today's Daily in your browser</a>
+
     <!-- iPhone / iPad -->
     <div class="actions" id="ios" hidden>
       <!-- Bare scheme, NO path/query: the app ignores unknown links and just
@@ -238,9 +244,9 @@
       </a>
     </div>
 
-    <!-- Desktop: no open button, the game is phone-only -->
+    <!-- Desktop: the browser button above, or the phone apps -->
     <div id="desktop" hidden>
-      <p class="desk-lead">Pipdle is a phone game.</p>
+      <p class="desk-lead">Or play on your phone</p>
       <div class="qr" id="qr" role="img" aria-label="QR code that opens this page on your phone"></div>
       <p class="qr-cap">Scan with your phone's camera</p>
       <div class="store-row">
@@ -315,6 +321,12 @@
   var platform = (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios'
                : /Android/i.test(ua) ? 'android' : 'desktop';
 
+  // ---- alerts (js/report.js, one per part and visit). A visitor who is offline or blocks a request is not our bug, so
+  // only an answer that says "error", or our own code breaking, is reported. The page always keeps its generic copy. ----
+  function report(part, err){ if (window.pipdleReport) window.pipdleReport(part, err); }
+  function answered(part, r){ if (!r.ok) report(part, 'status ' + r.status); return r; }
+  if (new URLSearchParams(location.search).get('fallback')) report('play-function', 'api/play.js could not read the page');
+
   // ---- fire-and-forget logging: never blocks navigation ----
   function logEvent(ev){
     try {
@@ -322,8 +334,8 @@
         method: 'POST', keepalive: true,
         headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({ p_code: code, p_event: ev, p_platform: platform })
-      }).catch(function(){});
-    } catch (e) {}
+      }).then(function(r){ answered('play-log', r); }).catch(function(){});
+    } catch (e) { report('play-log', e); }
   }
 
   // ---- store / open links (campaign = closing_line, or 'play') ----
@@ -351,6 +363,11 @@
   });
 
   document.getElementById(platform).hidden = false;
+  var webPlay = document.getElementById('web-play');
+  if (platform !== 'desktop'){
+    webPlay.className = 'btn btn-web'; webPlay.style.margin = '12px 0 0';
+    document.getElementById(platform).after(webPlay);
+  }
 
   // ---- desktop QR of this page, so the phone lands here with the same code ----
   if (platform === 'desktop'){
@@ -364,7 +381,7 @@
         qr.addData(location.href.split('#')[0]);
         qr.make();
         document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-      } catch (e) {}
+      } catch (e) { report('play-qr', e); document.getElementById('qr').hidden = true; }
     };
     s.onerror = function(){ document.getElementById('qr').hidden = true; };
     document.head.appendChild(s);
@@ -384,6 +401,7 @@
     daily:        { accent: '#1ff0ff', rgb: '31, 240, 255', ink: '#00262a' },
     daily_expert: { accent: '#ffcf3a', rgb: '255, 207, 58', ink: '#231800' }
   };
+  var PLAY_LEVELS = { daily: 'challenge', daily_easy: 'easy', daily_expert: 'expert' };   // /game?daily=…
   var PLAY_MODE_NAMES = { daily: 'Challenge Daily', daily_easy: 'Easy Daily', daily_expert: 'Expert Daily' };
   var STEP_RULE = ['🎲', 'Use all 7 dice to hit the target'];
   var STEP_FRIEND = ['😎', "Add them as a friend and follow each other's times"];
@@ -395,17 +413,17 @@
     return m + ':' + (r < 10 ? '0' : '') + r;
   }
 
-  /** @returns {{theme, chip, headline, vs, button, steps, dice}} */
+  /** @returns {{theme, chip, headline, vs, button, steps, dice, web}} */
   function playView(row){
     var generic = {
       theme: null, chip: null,
       headline: [["Today's Pipdle is waiting. "], ['Your turn?', 'turn']],
-      vs: null, button: null, steps: GENERIC_STEPS, dice: true
+      vs: null, button: null, steps: GENERIC_STEPS, dice: true, web: '/game'
     };
     var mode = row && PLAY_MODE_NAMES[row.mode];
     if (!mode) return generic;                  // unknown mode: the generic page
     var label = mode + (row.puzzle_number != null ? ' #' + row.puzzle_number : '');
-    var view = { theme: PLAY_THEMES[row.mode], chip: label.toUpperCase(), vs: null, button: null, dice: false };
+    var view = { theme: PLAY_THEMES[row.mode], chip: label.toUpperCase(), vs: null, button: null, dice: false, web: '/game?daily=' + PLAY_LEVELS[row.mode] };
     var who = row.username ? '@' + row.username : null;
 
     if (who && row.result === 'forfeit'){
@@ -428,6 +446,8 @@
     return view;
   }
   /* </playView> --------------------------------------------------------------- */
+
+  var PLAY_NAMES_BY_LINK = { '/game?daily=challenge': 'Challenge Daily', '/game?daily=easy': 'Easy Daily', '/game?daily=expert': 'Expert Daily' };
 
   // ---- paint a view (username via textContent only, never innerHTML) ----
   function render(view){
@@ -461,6 +481,8 @@
       document.getElementById('ios-open').textContent = view.button;
       document.getElementById('and-open').textContent = view.button;
     }
+    webPlay.href = view.web;
+    webPlay.textContent = view.chip ? "Play today's " + PLAY_NAMES_BY_LINK[view.web] + ' in your browser' : "Play today's Daily in your browser";
     var steps = document.getElementById('steps');
     steps.textContent = '';
     view.steps.forEach(function(s){
@@ -479,7 +501,7 @@
       method: 'POST',
       headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_code: code })
-    }).then(function(r){ return r.ok ? r.json() : false; })
+    }).then(function(r){ return answered('play-card', r).ok ? r.json() : false; })
       .then(function(ok){
         if (ok !== true) return;
         var img = document.getElementById('friend-card');
@@ -500,14 +522,16 @@
       headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_code: code }),
       signal: ctrl ? ctrl.signal : undefined
-    }).then(function(r){ return r.ok ? r.json() : []; })
+    }).then(function(r){ return answered('play-link', r).ok ? r.json() : []; })
       .then(function(rows){
         var row = Array.isArray(rows) ? rows[0] : null;
         if (!row) return;
-        if (row.closing_line) setLinks(String(row.closing_line));
-        var view = playView(row);
-        render(view);
-        if (view.vs) showCard();
+        try {
+          if (row.closing_line) setLinks(String(row.closing_line));
+          var view = playView(row);
+          render(view);
+          if (view.vs) showCard();
+        } catch (e) { report('play-link', e); }
       })
       .catch(function(){});                     // generic copy stays; page still works
   }

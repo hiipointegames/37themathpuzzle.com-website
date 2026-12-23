@@ -36,6 +36,8 @@ test('the game can be played on this website: every Play link goes to /game, and
   assert.doesNotMatch(html, /pipdle\.app/, 'never the old game address');
   const plays = [...html.matchAll(/<a [^>]*href="(\/game[^"]*)"/g)].map((m) => m[1]);
   assert.deepStrictEqual([...new Set(plays)].sort(), ['/game', '/game?daily=challenge', '/game?daily=easy', '/game?daily=expert']);
+  // Every link that says Play goes to the game, not only the ones that already point there.
+  for (const [, href, words] of html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g)) if (/^Play\b/.test(words)) assert.match(href, /^\/game(\?|$)/, words);
   assert.match(visible, /play in your web browser/);
   assert.match(visible, /Any modern web browser, iPhone and iPad \(App Store\)/);
   const game = jsonld['@graph'].find((n) => [].concat(n['@type']).includes('VideoGame'));
@@ -45,6 +47,18 @@ test('the game can be played on this website: every Play link goes to /game, and
 test('the company and both founders are named (David, 2026-12-23)', () => {
   assert.match(visible, /Founded by Bryce Casper and David Kearney\./);
   assert.match(visible, /HiiPointe Games LLC/);
+});
+
+test('what the page says about Dailies, streaks and ads is what the game does (blind review, 2026-12-23)', () => {
+  assert.match(visible, /Come back before the time is up, open the same Daily and carry on\. Only giving up, or running out of time, ends it/);
+  assert.doesNotMatch(visible, /leav\w+ the (gameplay )?screen forfeits|straight back into the puzzle|on the Stats page that/i);
+  assert.match(visible, /day streak grows every day you solve at least one Daily/);
+  assert.match(visible, /Press Give up to see how it could be done/);
+  assert.match(visible, /There are no ads on this website today/);
+  // …and that stays true: nothing on this site loads an ad.
+  const pages = fs.readdirSync(ROOT, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && !/node_modules/.test(f));
+  assert.ok(pages.length > 15);
+  for (const f of pages) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /googlesyndication|adsbygoogle/, f);
 });
 
 test('the order of operations is named every common way: PEMDAS, BODMAS, BIDMAS and GEMDAS', () => {

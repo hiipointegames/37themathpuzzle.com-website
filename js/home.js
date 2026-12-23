@@ -22,7 +22,14 @@
   });
 })();
 
-(function demo() {
+// Each part below runs on its own: if one breaks, we hear about it (js/report.js) and the others still work.
+// `safe` does the same for what happens later, on a press or a scroll.
+function safe(name, fn) {
+  return function () { try { return fn.apply(this, arguments); } catch (e) { window.pipdleReport(name, e); } };
+}
+function part(name, fn) { safe(name, fn)(); }
+
+part('home-demo', function () {
   var box = document.getElementById('demo');
   var data = document.getElementById('demo-rolls');
   if (!box || !data) return;
@@ -54,16 +61,16 @@
     showBtn.textContent = show ? 'Hide solution' : 'Show a solution';
     showBtn.setAttribute('aria-expanded', String(show));
   }
-  box.querySelector('[data-act="roll"]').addEventListener('click', function () {
+  box.querySelector('[data-act="roll"]').addEventListener('click', safe('home-demo', function () {
     i = (i + 1) % rolls.length;
     render();
-  });
+  }));
   showBtn.addEventListener('click', function () {
     setSolution(sol.hidden);
   });
-})();
+});
 
-(function scrolling() {
+part('home-scrolling', function () {
   var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
   // Pictures in sections far below wait: .far hides them until the section is near.
   var near = new IntersectionObserver(function (list) {
@@ -93,12 +100,13 @@
       f.style.transform = 'translate3d(0,' + (-m * f.dataset.s).toFixed(1) + 'px,0) rotate(' + (m / H * f.dataset.r).toFixed(1) + 'deg)';
     });
   }
-  addEventListener('scroll', function () { tick = tick || requestAnimationFrame(update); }, { passive: true });
-  addEventListener('resize', update);
+  var draw = safe('home-scrolling', update);
+  addEventListener('scroll', function () { tick = tick || requestAnimationFrame(draw); }, { passive: true });
+  addEventListener('resize', draw);
   update();
-})();
+});
 
-(function galaxy() {
+part('home-galaxy', function () {
   const cv = document.getElementById('pips'), gal = document.getElementById('galaxy');
   if (!cv || !cv.getContext) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)'), saver = navigator.connection && navigator.connection.saveData;
@@ -118,7 +126,7 @@
     const L = orb.map((o) => { const a = o.a + tw * (.9 - o.r * .45), z = Math.sin(a); return { z, im: pic[o.k], px: cx + Math.cos(a) * o.r * R, py: cy + z * o.r * R * tilt, s: R * o.s * 1.7 * (1 + z * .32), r: a * .25 + tw * o.v }; }).sort((p, q) => p.z - q.z);
     L.filter((o) => o.z < 0).forEach((o) => put(o.im, o.px, o.py, o.s, o.r)); put(pic[0], cx, cy - R * .02, R * (.52 + e * .08), Math.sin(t * .8) * .06); L.filter((o) => o.z >= 0).forEach((o) => put(o.im, o.px, o.py, o.s, o.r)); };
   const place = () => { const r = gal.getBoundingClientRect(); sp = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)); };
-  const loop = (n) => { if (!run) return; requestAnimationFrame(loop); if (n - last < 24) return; t += Math.min(n - last, 60) * .00011; last = n; place(); paint(); };
+  const loop = (n) => { if (!run) return; requestAnimationFrame(loop); if (n - last < 24) return; t += Math.min(n - last, 60) * .00011; last = n; try { place(); paint(); } catch (e) { run = 0; window.pipdleReport('home-galaxy', e); } };
   const io = new IntersectionObserver((e) => {
     const seen = e[e.length - 1].isIntersecting && !document.hidden;
     if (seen && !loaded) { loaded = true; size(); pic.forEach((p, i) => { p.onload = paint; p.src = '/img/' + names[i] + '.webp'; }); }
@@ -128,4 +136,4 @@
   io.observe(cv);
   addEventListener('resize', () => { if (loaded) { size(); paint(); } });
   document.addEventListener('visibilitychange', () => { io.unobserve(cv); io.observe(cv); });
-})();
+});

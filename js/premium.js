@@ -30,6 +30,9 @@ const PremiumPage = (function () {
   const levels = (day, today) => (day >= today ? [] : ['Easy', 'Challenge', 'Expert'].filter((l) => day >= FIRST[l]));
   const fmt = (t, o) => new Date(t).toLocaleDateString('en-US', o);
 
+  // A press that breaks is reported too, not only a page that does not start.
+  const safe = (fn) => (e) => { try { fn(e); } catch (err) { if (window.pipdleReport) window.pipdleReport('premium-page', err); } };
+
   function start() {
     const $ = (i) => document.getElementById(i), $$ = (s) => [...document.querySelectorAll(s)];
     let store = null; try { store = window.localStorage; } catch (e) { /* blocked: a visitor */ }
@@ -39,11 +42,11 @@ const PremiumPage = (function () {
     if (me.as === 'premium') $('plan').textContent = `${me.yearly ? 'Yearly' : 'Monthly'} plan, ${me.ends ? 'ends' : 'renews'} ${fmt(me.date, { month: 'long', day: 'numeric', year: 'numeric' })}.`;
 
     const pics = $$('#dice img');
-    $$('#themes button').forEach((b) => { b.onclick = () => {
+    $$('#themes button').forEach((b) => { b.onclick = safe(() => {
       $('board').dataset.theme = b.dataset.theme; $('bname').textContent = `${b.textContent} theme`;
       pics.forEach((p) => { p.src = p.getAttribute('src').replace(/[aen](?=[WBRG]\d\.webp$)/, b.dataset.theme); });
       $$('#themes button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    }; });
+    }); });
 
     const today = centralDay(Date.now()), month = (t, add) => { const d = new Date(t); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + add, 1); };
     let shown, picked;
@@ -57,8 +60,8 @@ const PremiumPage = (function () {
       picked = t; shown = month(t, 0); draw(); const l = levels(t, today), last = l.pop();
       $('csay').textContent = `${l.length ? l.join(', ') + ' or ' : ''}${last}: play ${fmt(t, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })} again.`;
     };
-    $('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; pick(+b.dataset.t); document.querySelector(`#days [data-t="${picked}"]`).focus({ preventScroll: true }); };
-    $('cprev').onclick = () => { shown = month(shown, -1); draw(); }; $('cnext').onclick = () => { shown = month(shown, 1); draw(); };
+    $('days').onclick = safe((e) => { const b = e.target.closest('button'); if (!b) return; pick(+b.dataset.t); document.querySelector(`#days [data-t="${picked}"]`).focus({ preventScroll: true }); });
+    $('cprev').onclick = safe(() => { shown = month(shown, -1); draw(); }); $('cnext').onclick = safe(() => { shown = month(shown, 1); draw(); });
     pick(today - DAY);
   }
   return { who, centralDay, levels, start };

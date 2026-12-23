@@ -76,7 +76,8 @@ puzzles; in Practice every roll of new dice brings a new target.
 
 Each day the game rolls three separate puzzles, one per mode, so the Easy Daily, Challenge Daily
 and Expert Daily are three different puzzles. Each Daily is timed, cannot be paused, and posts to
-that mode's own podium and Global Leaderboard. Each mode keeps its own daily streak.
+that mode's own podium and Global Leaderboard. A day streak grows with at least one
+Daily a day, and each mode also keeps a streak of its own.
 
 Blitz Colosseum sits alongside the three modes: Solo Blitz races your own previous best times in
 rounds from one to ten minutes, and Blitz Battle is 1-v-1 against a friend, with both players

@@ -1,6 +1,6 @@
 // Tells us when something on a page breaks. window.pipdleReport(feature, error) sends one report per
-// feature and visit, from the live site only. It never sends anything about the visitor except the
-// browser's name.
+// feature and visit, from the live site only. It sends what broke, the address of the page without anything
+// after a "?", and the browser's name. On a shared-challenge page the code is left out. Nothing else about the visitor.
 // The address below is Sentry's inbox for browser errors: public by design (it can only receive
 // reports), and the same one the game uses.
 'use strict';
@@ -14,7 +14,7 @@
     if (location.hostname !== LIVE) { console.error(feature + ' failed (not reported from here):', what); return; }
     var id = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
     var event = { event_id: id, timestamp: Date.now() / 1000, platform: 'javascript', level: 'error', environment: 'website',
-      tags: { feature: feature }, fingerprint: [feature], request: { url: 'https://' + LIVE + location.pathname, headers: { 'User-Agent': navigator.userAgent } },
+      tags: { feature: feature }, fingerprint: [feature], request: { url: 'https://' + LIVE + String(location.pathname).replace(/^(\/play\/).+/, '$1'), headers: { 'User-Agent': navigator.userAgent } },
       exception: { values: [{ type: 'WebsiteFeatureFailed', value: feature + ': ' + what }] } };
     fetch(TO, { method: 'POST', keepalive: true, body: [{ event_id: id }, { type: 'event' }, event].map(JSON.stringify).join('\n') }).catch(function () {});
   };
