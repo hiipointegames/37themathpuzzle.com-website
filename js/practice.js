@@ -56,7 +56,8 @@
       var toks = this.toks, last = toks[toks.length - 1], closed = last && (last.d !== undefined || last.o === ')');
       var depth = toks.reduce(function (k, t) { return k + (t.o === '(' ? 1 : t.o === ')' ? -1 : 0); }, 0);
       this.hints = 0; this.warn = '';
-      if (tok.d !== undefined || tok.o === '(') { if (closed) this.warn = 'Put a sign like + or × in between first.'; }
+      // Like the game, 4( and )( and )4 mean ×. Only two dice side by side need a sign.
+      if (tok.d !== undefined || tok.o === '(') { if (tok.d !== undefined && last && last.d !== undefined) this.warn = 'Put a sign like + or × in between first.'; }
       else if (tok.o === ')') { if (!closed || depth < 1) this.warn = 'There is no open parenthesis to close yet.'; }
       else if (!closed) { if (last && last.o !== '(') { this.toks = toks.slice(0, -1).concat([tok]); return; } this.warn = 'Start with a die.'; }
       if (!this.warn) this.toks = toks.concat([tok]);

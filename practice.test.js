@@ -79,6 +79,14 @@ test('taps that make no sense are explained, a second sign replaces the first, a
   g.undo(); assert.strictEqual(g.text(), '4');
 });
 
+test('a number against parentheses multiplies, as in the game: 4(4 − 1) is 12', () => {
+  const g = new Game(rules, rolls);
+  play(g, '4(4-1)');
+  assert.strictEqual(g.message(), 'That makes 12. 4 dice left.');
+  play(g, '(1+2)');
+  assert.strictEqual(g.message(), 'That makes 36. 2 dice left.');
+});
+
 test('hints come one at a time, Skip shows an answer, and rolls do not repeat until all were seen', () => {
   const g = new Game(rules, rolls), said = [];
   for (let i = 0; i < 4; i++) { g.hint(); said.push(g.message()); }
