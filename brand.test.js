@@ -52,9 +52,9 @@ test('every page has the favicon and the apple-touch-icon, and the files exist',
   }
 });
 
-test('the home page leads with the one-liner, and its meta descriptions are the one-liner', () => {
+test('the home page states the one-liner under its name, and its meta descriptions are the one-liner', () => {
   const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(t, new RegExp(`<h1 id="title">${BRAND.NAME}<span class="tag">[^<]+</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER} `));
+  assert.match(t, new RegExp(`<p class="nm">${BRAND.NAME}</p>\\s*<p class="tg">[^<]+</p>\\s*<p class="hero-lead">${BRAND.ONE_LINER} `));
   for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
     assert.ok(t.includes(`<meta ${tag} content="${BRAND.ONE_LINER}">`), tag);
   }
@@ -145,7 +145,8 @@ test('no page, legal page or llms.txt mentions 37: the target is random now (Bry
   // Identifiers that cannot change are removed before checking: the Google Play package id, the
   // social handles, the AdSense publisher id, and decimals inside SVG paths and CSS. vercel.json
   // names the old hosts to redirect them; ads.txt files carry the publisher id.
-  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt']);
+  // js/practice-rules.js is the game's own code and rolls: a random target can be any number.
+  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt', 'js/practice-rules.js']);
   const hits = [];
   for (const f of textFiles) {
     if (skip.has(rel(f)) || path.basename(f).startsWith('google')) continue;
@@ -160,9 +161,9 @@ test('no page, legal page or llms.txt mentions 37: the target is random now (Bry
   assert.deepStrictEqual(hits, []);
 });
 
-test('no subpage offers a web or browser version: phone apps only (Bryce, 2026-12-07)', () => {
-  // terms.html and privacy.html are exempt: they must describe every service that exists.
+test('no page sends players to the old game address: the game is at /game on this site (David, 2026-12-23)', () => {
+  // terms.html and privacy.html are exempt until the switch: they must describe every service that exists.
   const hits = textFiles.filter((f) => !['terms.html', 'privacy.html', 'vercel.json'].includes(rel(f)) && !rel(f).startsWith('api/')
-    && /pipdle\.app|class="web-btn"|class="jump-play"|Play in browser|browser version|desktop version/i.test(fs.readFileSync(f, 'utf8')));
+    && /pipdle\.app|class="web-btn"|class="jump-play"/i.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
 });

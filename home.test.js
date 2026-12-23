@@ -31,12 +31,20 @@ test('no visible text mentions 37: the target is random now', () => {
   assert.doesNotMatch(visible, /15:37|exactly 37/);
 });
 
-test('phone apps only: no link to, button for or mention of a web version (Bryce, 2026-12-07)', () => {
-  assert.doesNotMatch(html, /pipdle\.app|class="web-btn"/);
-  assert.doesNotMatch(visible, /browser|Chromebook|desktop|play (it )?online/i);
+test('the game can be played on this website: every Play link goes to /game, and the page says so (David, 2026-12-23)', () => {
+  // This replaced "phone apps only" (Bryce, 2026-12-07; Bryce agreed to the change, 2026-12-23).
+  assert.doesNotMatch(html, /pipdle\.app/, 'never the old game address');
+  const plays = [...html.matchAll(/<a [^>]*href="(\/game[^"]*)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual([...new Set(plays)].sort(), ['/game', '/game?daily=challenge', '/game?daily=easy', '/game?daily=expert']);
+  assert.match(visible, /play in your web browser/);
+  assert.match(visible, /Any modern web browser, iPhone and iPad \(App Store\)/);
   const game = jsonld['@graph'].find((n) => [].concat(n['@type']).includes('VideoGame'));
-  assert.deepStrictEqual(game.gamePlatform, ['iOS', 'Android']);
-  assert.strictEqual(game.potentialAction, undefined);
+  assert.deepStrictEqual(game.gamePlatform, ['Web browser', 'iOS', 'Android']);
+});
+
+test('the company and both founders are named (David, 2026-12-23)', () => {
+  assert.match(visible, /Founded by Bryce Casper and David Kearney\./);
+  assert.match(visible, /HiiPointe Games LLC/);
 });
 
 test('the order of operations is named every common way: PEMDAS, BODMAS, BIDMAS and GEMDAS', () => {
@@ -92,19 +100,18 @@ test('everything is on one page: no carousel, no tabs, no collapsed FAQ answers'
   }
 });
 
-test('"HiiPointe Games presents" sits right above the title, outside the h1', () => {
-  assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<h1 id="title">Pipdle/);
+test('"HiiPointe Games presents" sits right above the big Pipdle name, outside the h1', () => {
+  assert.match(html, /<p class="presents"><a href="https:\/\/www\.hiipointegames\.com">HiiPointe Games<\/a> presents<\/p>\s*<p class="nm">Pipdle<\/p>/);
 });
 
-test('section order: how, modes (with the "Easy mode examples" box), Power Dice, worked solves ... and "What is Pipdle?" last (Bryce, 2026-12-07)', () => {
+test('section order: how, modes (with the "Easy mode examples" box), Power Dice, worked solves ... then "What is Pipdle?" and the final Play panel (Bryce, 2026-12-07; David, 2026-12-23)', () => {
   const order = [...html.matchAll(/<section[^>]* id="([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepStrictEqual(order.slice(0, 4), ['how', 'modes', 'power', 'examples']);
   const modes = html.slice(html.indexOf('id="modes"'), html.indexOf('id="power"'));
   // inside Game modes: the three mode cards, then the try box, then Daily/Practice and Blitz
   const iCards = modes.indexOf('class="card expert"'), iTry = modes.indexOf('<h3 class="try-title"><span class="m-easy">Easy</span> mode examples</h3>'), iDaily = modes.indexOf('Daily puzzles and Practice');
   assert.ok(iCards > 0 && iCards < iTry && iTry < iDaily, 'mode cards, then Easy mode examples, then Daily/Practice');
-  assert.strictEqual(order[order.length - 1], 'what', 'the facts section is the last thing before the footer');
-  assert.match(html, /<a class="scroll-cue" href="#how">/);
+  assert.deepStrictEqual(order.slice(-3), ['premium', 'what', 'download'], 'premium, the facts, then the final Play panel');
   assert.ok(html.indexOf('id="demo"') > html.indexOf('id="modes"') && html.indexOf('id="demo"') < html.indexOf('id="power"'), 'the demo box is in Game modes');
 });
 
@@ -126,7 +133,7 @@ test('every section heading is unique and the page has exactly one h1', () => {
 
 test('structured data: a free mobile game with the real rating shown on the page', () => {
   const game = jsonld['@graph'].find((n) => [].concat(n['@type']).includes('VideoGame'));
-  assert.deepStrictEqual(game['@type'], ['VideoGame', 'MobileApplication']);
+  assert.deepStrictEqual(game['@type'], ['VideoGame', 'MobileApplication', 'WebApplication']);
   assert.strictEqual(game.offers.price, '0');
   // Only claim a rating the page itself shows.
   assert.match(visible, new RegExp(`${game.aggregateRating.ratingValue}\\s+from ${game.aggregateRating.ratingCount} ratings`));
@@ -135,14 +142,14 @@ test('structured data: a free mobile game with the real rating shown on the page
 });
 
 test('fonts, stylesheet and script are self-hosted and exist', () => {
-  for (const f of ['fonts/unbounded.woff2', 'fonts/inter.woff2', 'fonts/OFL-LICENSE.txt', 'css/home.css', 'js/home.js']) {
+  for (const f of ['fonts/unbounded.woff2', 'fonts/inter.woff2', 'fonts/OFL-LICENSE.txt', 'css/home.css', 'js/home.js', 'js/practice.js', 'js/practice-rules.js']) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), f);
   }
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
 });
 
-test('the scroll cue links to the first section, and there is no Pause button (Bryce, 2026-12-07)', () => {
-  assert.match(html, /<a class="scroll-cue" href="#how"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
+test('the scroll cue links to the dice galaxy, and there is no Pause button (Bryce, 2026-12-07)', () => {
+  assert.match(html, /<a class="scroll-cue" href="#galaxy"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
   assert.doesNotMatch(html, /motion-btn|Pause animation/);
 });
 
@@ -167,4 +174,13 @@ test('a gold box marks each Power Die used correctly, and a key explains it (Bry
   const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8');
   assert.match(css, /\.die\.ok\{outline:3px solid var\(--gold\)/);
   assert.match(css, /\.eqline \.ok,\.ok-box\{[^}]*border:2px solid var\(--gold\)/);
+});
+
+test('every picture, script and section link on the home page exists', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8');
+  const files = [...html.matchAll(/(?:src|href)="(\/(?:img|js|css|fonts)\/[^"]+)"/g), ...css.matchAll(/url\((\/[^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(files.length > 40);
+  for (const f of files) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), '#' + id);
 });

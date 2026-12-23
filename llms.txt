@@ -1,6 +1,6 @@
 # Pipdle
 
-> Pipdle is a free daily math puzzle for iPhone and Android: roll 7 dice and combine them to hit
+> Pipdle is a free daily math puzzle for web browsers, iPhone and Android: roll 7 dice and combine them to hit
 > the target number. Every puzzle rolls a brand-new target. You must use all seven dice exactly
 > once, with the order of operations. Each of the three game modes - Easy, Challenge and Expert -
 > has its own timed Daily, so there are three shared puzzles each day, the way Wordle works.
@@ -90,7 +90,7 @@ Nerdle and Mathler.
 ## Quick facts
 
 Price: Free, ad supported. Every Daily stays free; an optional Pipdle Premium subscription removes ads and adds extras.
-Platforms: iPhone, iPad, and Android phones and tablets.
+Platforms: any modern web browser at https://www.pipdle.com/game, iPhone, iPad, and Android phones and tablets.
 Goal: Build one equation that hits the target number, which is new every puzzle.
 Dice per puzzle: Seven, each used exactly once.
 Operations: addition, subtraction, multiplication, division, exponents, parentheses.
