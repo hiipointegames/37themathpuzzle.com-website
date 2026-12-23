@@ -112,13 +112,14 @@ test('the practice puzzle never talks to a server', () => {
   assert.doesNotMatch(code, /fetch|XMLHttpRequest|sendBeacon|WebSocket|https?:|supabase|localStorage|cookie|import\(/i);
 });
 
-// Runs js/home.js's watchdog alone, with a pretend page.
+// Runs js/report.js and js/home.js's watchdog alone, with a pretend page.
 function watchdog(host, ready, error) {
   const el = () => ({ hidden: false, dataset: {} }), els = { board: el(), off: { ...el(), hidden: true }, on: el(), msg: el() }, sent = [], onload = [];
   if (ready) els.board.dataset.ready = '1';
   const w = { location: { hostname: host }, document: { getElementById: (i) => els[i] }, navigator: { userAgent: 'test' }, console: { error() {} }, crypto: globalThis.crypto,
     Uint8Array, fetch: (u, o) => { sent.push([u, o]); return Promise.resolve(); }, addEventListener: (_, f) => onload.push(f), pipdlePracticeError: error };
   w.window = w; vm.createContext(w);
+  vm.runInContext(read('js/report.js'), w);
   vm.runInContext(read('js/home.js').match(/\(function watchdog\(\)[\s\S]*?\n\}\)\(\);/)[0], w);
   onload.forEach((f) => f());
   return { els, sent, w };
@@ -133,7 +134,7 @@ test('ALERT: when practice cannot start on the live site, it is reported once an
   assert.match(sent[0][0], /^https:\/\/[^/]+\.sentry\.io\/api\/\d+\/envelope\//);
   const [head, item, event] = sent[0][1].body.split('\n').map((l) => JSON.parse(l));
   assert.match(head.event_id, /^[0-9a-f]{32}$/); assert.strictEqual(item.type, 'event'); assert.strictEqual(event.event_id, head.event_id);
-  assert.strictEqual(event.exception.values[0].value, 'boom');
+  assert.strictEqual(event.exception.values[0].value, 'home-practice-puzzle: boom');
 });
 
 test('no report when practice works, and none from a preview address', () => {

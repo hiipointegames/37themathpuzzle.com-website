@@ -1,6 +1,6 @@
 // pipdle.com home page behavior. Everything here is an extra on top of plain HTML:
 // with JavaScript off, every fact, rule and answer is still on the page.
-//   1. Practice puzzle watchdog: if js/practice.js did not start, or crashed, report it to us and
+//   1. Practice puzzle watchdog: if js/practice.js did not start, or crashed, report it to us (js/report.js) and
 //      show a link to the Daily.
 //   2. "Try a roll": swaps between the solved example rolls in #demo-rolls.
 //   3. Scrolling: progress line, the highlighted section in the menu, the sky, the floating dice,
@@ -11,21 +11,10 @@
 'use strict';
 
 (function watchdog() {
-  // Sentry's address for browser errors. It is public by design (it can only receive reports) and
-  // is the same one the game uses. Reports go out from the live site only, once per visit.
-  var TO = 'https://o4511536553066496.ingest.us.sentry.io/api/4511536602808320/envelope/?sentry_version=7&sentry_key=1a5b9d2e0ccc95b931a70d9aed74dd1b';
-  var LIVE = 'www.pipdle.com', sent = false;
   window.pipdlePracticeFailed = function (err) {
     var off = document.getElementById('off');
     if (off) { off.hidden = false; document.getElementById('on').hidden = true; document.getElementById('msg').hidden = true; }
-    if (sent) return; sent = true;
-    var what = String((err && err.message) || err).slice(0, 300);
-    if (location.hostname !== LIVE) { console.error('Practice puzzle failed (not reported from here):', what); return; }
-    var id = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-    var event = { event_id: id, timestamp: Date.now() / 1000, platform: 'javascript', level: 'error', environment: 'website',
-      tags: { feature: 'home-practice-puzzle' }, fingerprint: ['home-practice-puzzle'], request: { url: 'https://' + LIVE + '/', headers: { 'User-Agent': navigator.userAgent } },
-      exception: { values: [{ type: 'PracticePuzzleFailed', value: what }] } };
-    fetch(TO, { method: 'POST', keepalive: true, body: [{ event_id: id }, { type: 'event' }, event].map(JSON.stringify).join('\n') }).catch(function () {});
+    window.pipdleReport('home-practice-puzzle', err);
   };
   addEventListener('load', function () {
     var board = document.getElementById('board');

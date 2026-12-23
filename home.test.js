@@ -142,7 +142,7 @@ test('structured data: a free mobile game with the real rating shown on the page
 });
 
 test('fonts, stylesheet and script are self-hosted and exist', () => {
-  for (const f of ['fonts/unbounded.woff2', 'fonts/inter.woff2', 'fonts/OFL-LICENSE.txt', 'css/home.css', 'js/home.js', 'js/practice.js', 'js/practice-rules.js']) {
+  for (const f of ['fonts/unbounded.woff2', 'fonts/inter.woff2', 'fonts/OFL-LICENSE.txt', 'css/home.css', 'js/home.js', 'js/report.js', 'js/practice.js', 'js/practice-rules.js']) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), f);
   }
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);

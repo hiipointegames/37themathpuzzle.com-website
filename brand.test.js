@@ -8,7 +8,7 @@ const path = require('path');
 const BRAND = require('./brand');
 
 const ROOT = __dirname;
-const SKIP_DIRS = new Set(['.git', 'node_modules']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools']); // tools: not deployed; its guides are checked as built pages
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
