@@ -10,154 +10,17 @@
 <meta name="description" content="The terms governing use of Pipdle, on the web and in the iOS and Android apps.">
 <link rel="canonical" href="https://www.pipdle.com/terms">
 <meta name="robots" content="index, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --black:#070510;
-    --deep:#0d0a1f;
-    --gold:#f5c84b;
-    --gold-bright:#ffe07a;
-    --red:#ff4d4d;
-    --blue:#4d7dff;
-    --green:#3ecf6a;
-    --ink:#eae6ff;
-    --muted:#a39fc4;
-    --card:rgba(255,255,255,.04);
-    --line:rgba(255,255,255,.10);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--black);
-    color:var(--ink);
-    font-family:'Outfit',sans-serif;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-  }
-  a{color:var(--gold-bright);text-decoration:none}
-  a:hover{text-decoration:underline}
-
-  /* cosmic backdrop (self-contained, no external assets) */
-  .cosmos{
-    position:fixed;inset:0;z-index:-2;
-    background:
-      radial-gradient(ellipse 55% 45% at 72% 8%, rgba(166,77,255,.28), transparent 68%),
-      radial-gradient(ellipse 50% 42% at 15% 26%, rgba(77,125,255,.22), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 88% 62%, rgba(255,77,160,.15), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 50% 98%, rgba(245,200,75,.10), transparent 72%),
-      var(--black);
-  }
-  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 22px}
-
-  /* nav */
-  nav{border-bottom:1px solid var(--line);position:sticky;top:0;
-      background:rgba(7,5,16,.72);backdrop-filter:blur(10px);z-index:10}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;
-          padding:14px 22px;max-width:760px;margin:0 auto}
-  .brand{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.25rem;
-         display:flex;align-items:center;gap:2px}
-  .brand .n{color:var(--gold)}
-  .brand .rest{color:var(--ink);font-weight:600;font-size:.95rem;margin-left:6px}
-  .nav-in a.home{font-size:.9rem;color:var(--muted);font-weight:500}
-  .nav-in a.home:hover{color:var(--gold-bright);text-decoration:none}
-
-  /* main */
-  main{flex:1 0 auto;padding:48px 0 64px}
-  .badge{display:inline-flex;align-items:center;gap:8px;
-         background:rgba(255,77,77,.10);border:1px solid rgba(255,77,77,.32);
-         color:#ff9d9d;font-size:.8rem;font-weight:600;letter-spacing:.4px;
-         text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:20px}
-  h1{font-family:'Fredoka',sans-serif;font-weight:700;
-     font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;color:#fff;margin-bottom:14px}
-  .lede{color:var(--muted);font-size:1.08rem;max-width:60ch;margin-bottom:8px}
-
-  h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.4rem;color:#fff;
-     margin:44px 0 6px;display:flex;align-items:center;gap:10px}
-  h2 .num{display:inline-flex;align-items:center;justify-content:center;
-          width:32px;height:32px;border-radius:9px;font-size:1rem;
-          background:linear-gradient(180deg,var(--gold),#e0a92f);color:#1a1206;flex-shrink:0}
-  h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.08rem;color:#fff;margin-bottom:6px}
-  .sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-        padding:24px 26px;margin-top:14px}
-  .card.recommended{border-color:rgba(62,207,106,.30);
-                    background:linear-gradient(180deg,rgba(62,207,106,.06),rgba(255,255,255,.03))}
-  .tag-rec{display:inline-block;background:rgba(62,207,106,.14);
-           border:1px solid rgba(62,207,106,.34);color:#8ef0b0;
-           font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
-           padding:3px 10px;border-radius:999px;margin-bottom:12px}
-
-  ol.steps{list-style:none;counter-reset:step;margin:6px 0 0}
-  ol.steps li{counter-increment:step;position:relative;padding:10px 0 10px 44px;
-              border-top:1px solid var(--line)}
-  ol.steps li:first-child{border-top:none}
-  ol.steps li::before{content:counter(step);position:absolute;left:0;top:11px;
-              width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);
-              border:1px solid var(--line);color:var(--gold-bright);
-              font-family:'Fredoka',sans-serif;font-weight:600;font-size:.9rem;
-              display:flex;align-items:center;justify-content:center}
-  ol.steps b{color:#fff;font-weight:600}
-
-  ul.plain{list-style:none;margin:6px 0 0}
-  ul.plain li{position:relative;padding:6px 0 6px 24px;color:var(--ink)}
-  ul.plain li::before{content:"";position:absolute;left:4px;top:15px;
-              width:6px;height:6px;border-radius:50%;background:var(--gold)}
-
-  .btn-email{display:inline-flex;align-items:center;gap:9px;margin-top:16px;
-             background:linear-gradient(180deg,var(--gold),#e0a92f);color:#1a1206;
-             font-family:'Fredoka',sans-serif;font-weight:600;font-size:.98rem;
-             padding:12px 22px;border-radius:12px}
-  .btn-email:hover{transform:translateY(-2px);text-decoration:none;
-             box-shadow:0 8px 24px rgba(245,200,75,.22);transition:.2s}
-
-  .note{display:flex;gap:12px;align-items:flex-start;
-        background:rgba(255,77,77,.07);border:1px solid rgba(255,77,77,.26);
-        border-radius:14px;padding:16px 18px;margin-top:28px}
-  .note svg{flex-shrink:0;margin-top:2px}
-  .note p{font-size:.95rem;color:#ffc9c9}
-  .note b{color:#fff}
-
-  code{background:rgba(255,255,255,.08);border:1px solid var(--line);
-       border-radius:6px;padding:2px 7px;font-size:.9em;color:var(--gold-bright);
-       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
-  .help{margin-top:36px;color:var(--muted);font-size:.95rem}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;margin-top:8px}
-  footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}
-  footer .links a{color:var(--muted);font-size:.9rem}
-  footer .links a:hover{color:var(--gold-bright);text-decoration:none}
-  footer .copy{color:var(--muted);font-size:.85rem;opacity:.8}
-
-  @media (max-width:520px){
-    main{padding:32px 0 48px}
-    .card{padding:20px 18px}
-    h2{font-size:1.25rem}
-  }
-</style>
+<link rel="stylesheet" href="/css/guide.css">
+<link rel="stylesheet" href="/css/legal.css">
+<meta name="theme-color" content="#0a0620">
 <meta name="google-adsense-account" content="ca-pub-6906001828646372">
 </head>
 <body>
-<div class="cosmos" aria-hidden="true"></div>
-
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Pipdle home">
-      <span class="n">Pipdle</span>
-    </a>
-    <a class="home" href="/">← Back to home</a>
-  </div>
-</nav>
-
-<main>
-  <div class="wrap prose">
-<nav class="top"><a href="/">&larr; Back to Pipdle</a></nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="top"><a href="/"><img src="/img/logo.svg" alt="Pipdle home" width="112" height="46"></a><a class="big" href="/game">Play today</a></div>
+</header>
+<main id="main">
+  <div class="doc">
     <h1>Terms and Conditions</h1>
     <p class="meta">Last Updated: December 9, 2026</p>
 
@@ -315,17 +178,6 @@
       these Terms and Conditions.</p>
   </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="/">Home</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms &amp; Conditions</a>
-      <a href="mailto:contactus@hiipointegames.com">Contact Us</a>
-    </div>
-    <p class="copy">© 2026 HiiPointe Games LLC · Smart games for smart people.</p>
-  </div>
-</footer>
+<footer><nav aria-label="Site"><a href="/">Home</a><a href="/game">Play</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/premium/">Premium</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:contactus@hiipointegames.com">Contact</a></nav><p>HiiPointe Games LLC, Kansas City. Founded by Bryce Casper and David Kearney.</p></footer>
 </body>
 </html>

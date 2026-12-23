@@ -127,3 +127,15 @@ test('every merged page forwards, for now with a temporary forward, to a page th
   }
   for (const f of ['index.html', 'llms.txt', 'guides/index.html', 'glossary/index.html']) assert.ok(!/pipdle\.com\/blog|href="\/blog|math-games-for-kids/.test(read(f)), `${f} links to an old page`);
 });
+
+test('legal pages and the "not found" page: the new look, our own fonts, shared menu and footer', async () => {
+  const { build404, footer } = await import('./tools/build-guides.mjs');
+  assert.strictEqual(read('404.html'), build404(), 'run node tools/build-guides.mjs');
+  assert.match(read('404.html'), /content="noindex"/);
+  for (const f of ['privacy.html', 'terms.html', 'delete-account.html', '404.html']) {
+    const html = read(f);
+    assert.ok(html.endsWith(footer), f + ' footer'); assert.ok(!/googleapis\.com\/css|<style>/.test(html), f);
+    assert.strictEqual((html.match(/<h1/g) || []).length, 1, f); assert.match(html, /class="skip" href="#main"[\s\S]*<main id="main">/);
+    for (const [, u] of html.matchAll(/(?:src|href)="(\/(?:img|css)\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(__dirname, u)), u);
+  }
+});

@@ -159,8 +159,12 @@ export function buildPremium() {
     + `<body data-as="visitor">\n${bar([], 'page')}<main id="main">\n${read('tools/premium.html').replace(/^<!--[\s\S]*?-->\n/, '')}</main>\n${footer}`;
 }
 
+export const build404 = () => head({ title: 'Page not found | Pipdle', description: 'This page does not exist.', url: SITE + '/', type: 'website', ld: [] })
+  .replace('index,follow,max-image-preview:large,max-snippet:-1', 'noindex').replace(/<link rel="canonical"[^>]*>\n/, '').replace(/<meta property="og:url"[^>]*>\n/, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/, '').replace('</head>', '<link rel="stylesheet" href="/css/legal.css">\n</head>')
+  + `<body>\n${bar([], 'page')}<main id="main"><div class="doc lost"><img src="/img/h-white.webp" alt="" width="140" height="140"><h1>This roll missed</h1><p>There’s no page at this address. It may have moved, or the link has a typo.</p><div class="row"><a class="big" href="/#board">Play a practice puzzle</a><a class="btn" href="/">Go to the home page</a><a class="btn" href="/guides/">Read the guides</a></div></div></main>\n${footer}`;
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   for (const s of slugs) fs.writeFileSync(path.join(ROOT, s, 'index.html'), build(s));
-  fs.writeFileSync(path.join(ROOT, 'guides/index.html'), buildIndex()); fs.writeFileSync(path.join(ROOT, 'glossary/index.html'), buildGlossary()); fs.writeFileSync(path.join(ROOT, 'premium/index.html'), buildPremium());
+  fs.writeFileSync(path.join(ROOT, 'guides/index.html'), buildIndex()); fs.writeFileSync(path.join(ROOT, 'glossary/index.html'), buildGlossary()); fs.writeFileSync(path.join(ROOT, 'premium/index.html'), buildPremium()); fs.writeFileSync(path.join(ROOT, '404.html'), build404());
   console.log('built', slugs.length, 'guides, the list of guides, the glossary and the Premium page');
 }
