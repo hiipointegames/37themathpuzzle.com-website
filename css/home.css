@@ -177,7 +177,7 @@ footer nav a:hover{color:#fff}
 .social a:hover svg{fill:#fff}
 
 /* ==================== the look ==================== */
-html{scroll-padding-top:118px}[id]{scroll-margin-top:0}
+html{scroll-padding-top:118px;overflow-x:clip}[id]{scroll-margin-top:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip}
 img{display:block}h1,h2,h3{text-wrap:balance}
 .sky{position:fixed;inset:-12vh 0;z-index:-2;background:url(/img/sky-wide.webp) center/cover;will-change:transform}

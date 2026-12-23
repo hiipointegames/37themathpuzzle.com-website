@@ -198,3 +198,12 @@ test('every picture, script and section link on the home page exists', () => {
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), '#' + id);
 });
+
+test('nothing can be scrolled sideways: the floating dice reach past the edge', () => {
+  // On body alone the browser hands the rule to the window, where it is weaker: the page was 50px too wide.
+  for (const f of ['css/home.css', 'css/guide.css']) {
+    const css = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.match(css, /(^|\})html\{[^}]*overflow-x:clip/m, f);
+    assert.match(css, /(^|\})body\{[^}]*overflow-x:clip/m, f);
+  }
+});
