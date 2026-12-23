@@ -28,6 +28,7 @@ Content rating: Rated 13+ on the App Store and Google Play. Made for teens and a
 - [https://www.pipdle.com/wordle-for-math/](https://www.pipdle.com/wordle-for-math/): Nerdle, Mathler and Pipdle compared
 - [https://www.pipdle.com/daily-math-puzzle/](https://www.pipdle.com/daily-math-puzzle/): the Dailies and the daily habit
 - [https://www.pipdle.com/teaching-order-of-operations/](https://www.pipdle.com/teaching-order-of-operations/): a dice activity for teachers and parents
+- [https://www.pipdle.com/premium/](https://www.pipdle.com/premium/): what the optional subscription adds and costs
 - [https://www.pipdle.com/glossary/](https://www.pipdle.com/glossary/): all terms defined
 
 ## How the puzzle works

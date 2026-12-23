@@ -18,7 +18,7 @@ const die = (t) => `<i class="die${COLOR[t[1]] ? ' ' + COLOR[t[1]] : ''}" role="
 export const line = (eq, asDie, hot = []) => eq.match(/\d+[gbr]?|./g).map((t, i) => (hot.some((r) => r[0] === i) ? '<span class="hot">' : '')
   + (/\d/.test(t) ? (/[gbr]/.test(t) || (asDie && /^[1-6]$/.test(t)) ? die(t) : `<b class="num">${t}</b>`) : `<span>${show(t)}</span>`) + (hot.some((r) => r[1] === i) ? '</span>' : '')).join('');
 
-const NAV = [['/', 'Home'], ['/game', 'Play'], ['/guides/', 'Guides'], ['/glossary/', 'Glossary'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['mailto:contactus@hiipointegames.com', 'Contact']];
+const NAV = [['/', 'Home'], ['/game', 'Play'], ['/guides/', 'Guides'], ['/glossary/', 'Glossary'], ['/premium/', 'Premium'], ['/privacy', 'Privacy'], ['/terms', 'Terms'], ['mailto:contactus@hiipointegames.com', 'Contact']];
 export const head = ({ title, description, url, type = 'article', scripts = '', ld }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,9 +56,9 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': [...ld,
 export const crumbs = (url, trail) => ({ '@type': 'BreadcrumbList', '@id': url + '#crumb', itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 export const bar = (chips, label) => `<a class="skip" href="#main">Skip to the ${label}</a>
 <header class="bar"><div class="top"><a href="/"><img src="/img/logo.svg" alt="Pipdle home" width="112" height="46"></a><a class="big" href="/game">Play today</a></div>
-<nav class="chips" aria-label="In this ${label}"><ul>
+${chips.length ? `<nav class="chips" aria-label="In this ${label}"><ul>
 ${chips.map(([id, t]) => `  <li><a href="#${id}">${t}</a></li>`).join('\n')}
-</ul></nav><div class="prog" aria-hidden="true"></div></header>
+</ul></nav><div class="prog" aria-hidden="true"></div>` : ''}</header>
 `;
 export const footer = `<footer><nav aria-label="Site">${NAV.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</nav><p>HiiPointe Games LLC, Kansas City. Founded by Bryce Casper and David Kearney.</p></footer>
 </body>
@@ -151,8 +151,16 @@ ${TERMS.map(([id, t, list]) => `<section id="g-${id}"><h2>${t}</h2><dl class="te
 ${footer}`;
 }
 
+export function buildPremium() {
+  const url = SITE + '/premium/', title = 'Pipdle Premium: No Ads, Past Dailies and Deep Stats', description = 'What Pipdle Premium adds to the free daily dice puzzle: no ads, every past Daily, Deep Stats, themes and ships. $3.99 a month or $24.99 a year in the US.';
+  const ld = [{ '@type': 'WebPage', '@id': url + '#page', name: title, description, url, inLanguage: 'en-US', isPartOf: { '@id': SITE + '/#site' } }, crumbs(url, [['Home', SITE + '/'], ['Pipdle Premium', url]])];
+  return head({ title, description, url, type: 'website', ld, scripts: '<link rel="stylesheet" href="/css/premium.css">\n<script src="/js/report.js" defer></script>\n<script src="/js/premium.js" defer></script>\n' })
+    .replace('</head>', '<noscript><style>.js{display:none!important}</style></noscript>\n</head>')
+    + `<body data-as="visitor">\n${bar([], 'page')}<main id="main">\n${read('tools/premium.html').replace(/^<!--[\s\S]*?-->\n/, '')}</main>\n${footer}`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   for (const s of slugs) fs.writeFileSync(path.join(ROOT, s, 'index.html'), build(s));
-  fs.writeFileSync(path.join(ROOT, 'guides/index.html'), buildIndex()); fs.writeFileSync(path.join(ROOT, 'glossary/index.html'), buildGlossary());
-  console.log('built', slugs.length, 'guides, the list of guides and the glossary');
+  fs.writeFileSync(path.join(ROOT, 'guides/index.html'), buildIndex()); fs.writeFileSync(path.join(ROOT, 'glossary/index.html'), buildGlossary()); fs.writeFileSync(path.join(ROOT, 'premium/index.html'), buildPremium());
+  console.log('built', slugs.length, 'guides, the list of guides, the glossary and the Premium page');
 }
