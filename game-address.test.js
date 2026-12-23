@@ -12,6 +12,8 @@ test('/game and everything under it goes to the game project, and nothing else d
   const out = v.rewrites.filter((r) => /^https?:/.test(r.destination));
   assert.deepEqual(out, [
     { source: '/game', destination: `${GAME}/game` },
+    // Needed on its own: ':path*' does not match an empty rest, and the installed web app opens at /game/.
+    { source: '/game/', destination: `${GAME}/game/` },
     { source: '/game/:path*', destination: `${GAME}/game/:path*` },
   ]);
 });
