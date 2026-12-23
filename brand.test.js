@@ -127,7 +127,7 @@ test('Wordle appears only as a comparison, never as if Pipdle were part of it', 
   assert.match(t, /not connected to Wordle or The New York Times/);
 });
 
-test('the "Why 37?" naming story is gone everywhere, and its old address 301s to the blog', () => {
+test('the "Why 37?" naming story is gone everywhere, and its old address 301s to the guides', () => {
   // vercel.json is exempt: it names the old address in order to redirect it.
   const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && /why-37|why 37|started as 37/i.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
@@ -136,7 +136,7 @@ test('the "Why 37?" naming story is gone everywhere, and its old address 301s to
   for (const src of ['/blog/why-37', '/blog/why-37/']) {
     const r = v.redirects.find((x) => x.source === src);
     assert.ok(r, src);
-    assert.strictEqual(r.destination, '/blog/');
+    assert.strictEqual(r.destination, '/guides/');
     assert.strictEqual(r.statusCode, 301);
   }
 });

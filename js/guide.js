@@ -11,7 +11,7 @@
   // "5g" is a green die. A plain 1 to 6 is a white die when asDie is set. Anything else is a written number.
   const COLOR = { g: 'green', b: 'blue', r: 'red' };
   const die = (t) => { const c = COLOR[t[1]]; return `<i class="die${c ? ' ' + c : ''}" role="img" aria-label="${c ? c + ' ' : ''}${t[0]}" data-n="${t[0]}"></i>`; };
-  const tok = (t, asDie) => (!/\d/.test(t) ? `<span>${show(t)}</span>` : /[gbr]/.test(t) || (asDie && /^[1-6]$/.test(t)) ? die(t) : `<b class="num">${t}</b>`);
+  const tok = (t, asDie) => (!/\d/.test(t) ? `<span>${show(t)}</span>` : /[gbr]/.test(t) || (asDie && !GUIDE.plain && /^[1-6]$/.test(t)) ? die(t) : `<b class="num">${t}</b>`);
   const line = (eq, asDie, hot = []) => { const a = split(eq); let h = ''; a.forEach((t, i) => { if (hot.some((r) => r[0] === i)) h += '<span class="hot">'; h += tok(t, asDie); if (hot.some((r) => r[1] === i)) h += '</span>'; }); return h; };
 
   /* 1. step through a sum */

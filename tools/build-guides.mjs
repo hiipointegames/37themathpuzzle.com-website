@@ -70,13 +70,13 @@ const person = (name, id) => ({ '@type': 'Person', '@id': `${SITE}/#${id}`, name
 export function build(slug) {
   const g = load(slug), url = `${SITE}/${slug}/`, dataFile = `${slug}/data.js`;
   const G = new Function(read(dataFile) + ';return GUIDE')(), s0 = G.steps[0], t0 = G.toy?.[0], q0 = G.quiz?.[0];
-  const step = `<figure class="panel step" aria-label="${g.stepLabel || 'An equation solved one step at a time'}"><p class="now" id="sname">${s0.name}</p><div class="eq" id="seq">${line(s0.eq, true, s0.hot)}</div><p class="say" id="ssay" aria-live="polite">${s0.say}</p><div class="row js"><button type="button" class="big" id="snext">Next step</button><button type="button" class="btn" id="sback" disabled>Back</button></div></figure>`;
+  const step = `<figure class="panel step" aria-label="${g.stepLabel || 'An equation solved one step at a time'}"><p class="now" id="sname">${s0.name}</p><div class="eq" id="seq">${line(s0.eq, !G.plain, s0.hot)}</div><p class="say" id="ssay" aria-live="polite">${s0.say}</p><div class="row js"><button type="button" class="big" id="snext">Next step</button><button type="button" class="btn" id="sback" disabled>Back</button></div></figure>`;
   const parts = {
-    toy: t0 && `<figure class="panel toy"><div class="ringed"><img src="/img/ring.webp" alt="" width="190" height="190" loading="lazy"><div>Total<b id="ptot">${t0.total}</b></div></div><div><div class="eq" id="peq">${line(t0.eq, true)}</div><p class="say" id="psay" aria-live="polite">${t0.say}</p><div class="picks js" role="group" aria-label="Choose an equation" id="ppick"></div></div></figure>`,
-    quiz: q0 && `<figure class="panel quiz js"><p class="now" id="qn">Question 1 of ${G.quiz.length}</p><div class="eq big-eq" id="qq">${line(q0.eq, true)}${q0.right ? '' : '<span>= ?</span>'}</div><p class="ask" id="qask"${q0.ask ? '' : ' hidden'}>${q0.ask || ''}</p><div class="answers" id="qa"></div><p class="say" id="qs" aria-live="polite"></p><button type="button" class="big" id="qnext" hidden>Next question</button></figure>`,
+    toy: t0 && `<figure class="panel toy"><div class="ringed"><img src="/img/ring.webp" alt="" width="190" height="190" loading="lazy"><div>Total<b id="ptot">${t0.total}</b></div></div><div><div class="eq" id="peq">${line(t0.eq, !G.plain)}</div><p class="say" id="psay" aria-live="polite">${t0.say}</p><div class="picks js" role="group" aria-label="Choose an equation" id="ppick"></div></div></figure>`,
+    quiz: q0 && `<figure class="panel quiz js"><p class="now" id="qn">Question 1 of ${G.quiz.length}</p><div class="eq big-eq" id="qq">${line(q0.eq, !G.plain)}${q0.right ? '' : '<span>= ?</span>'}</div><p class="ask" id="qask"${q0.ask ? '' : ' hidden'}>${q0.ask || ''}</p><div class="answers" id="qa"></div><p class="say" id="qs" aria-live="polite"></p><button type="button" class="big" id="qnext" hidden>Next question</button></figure>`,
     cta: '<div class="cta"><h3>Try it on real dice</h3><p>The practice puzzle is open to everyone. No account needed.</p><div class="row"><a class="big" href="/#board">Play a practice puzzle</a><a class="btn" href="/game">Today’s puzzles</a></div></div>',
   };
-  const body = g.body.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!parts[k]) throw new Error(`${slug}: nothing for {{${k}}}`); return parts[k]; }).trim();
+  const body = g.body.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!parts[k]) throw new Error(`${slug}: nothing for {{${k}}}`); return parts[k]; }).replace(/<div class="table">/g, '<div class="table" tabindex="0">').replace(/ = (?=[\d−])/g, ' =\u00a0').replace(/(\d) \^ (?=\d)/g, '$1\u00a0^\u00a0').trim();
   const minutes = Math.max(3, Math.round(g.body.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 210));
   const ld = [{ '@type': 'Article', '@id': url + '#article', headline: g.h1, description: g.description, image: SITE + '/og-card.jpg', inLanguage: 'en-US', datePublished: g.published, dateModified: g.updated, isAccessibleForFree: true,
     author: [person('Bryce Casper', 'bryce-casper'), person('David Kearney', 'david-kearney')], publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: url, isPartOf: { '@id': SITE + '/#site' } },
@@ -98,7 +98,61 @@ ${body}
 ${footer}`;
 }
 
+// The list of guides (/guides/) and the glossary (/glossary/) use the same head, bar and footer.
+const GROUPS = [['play', 'Play better', 'How the puzzle works, and how to get quicker at it.', ['how-to-solve-pipdle', 'power-dice', 'powers-worth-knowing']],
+  ['math', 'The math behind it', 'The rules of arithmetic, explained without the school voice.', ['order-of-operations', 'mental-math-practice', 'teaching-order-of-operations']],
+  ['daily', 'Daily puzzles', 'Where the idea came from, and why one a day is enough.', ['wordle-for-math', 'daily-math-puzzle']]];
+export const TERMS = [['puzzle', 'The puzzle', [
+  ['target', 'Target', 'The number your equation has to equal. Every puzzle gets a new one.'],
+  ['roll', 'Roll', 'The seven dice you are given. You use every one of them exactly once.'],
+  ['solve', 'Solve', 'An equation that uses all seven dice and equals the target. In Challenge and Expert it must follow the Power Dice rule of the mode as well. Most puzzles have many solves.'],
+  ['order', 'Order of operations', 'The order in which an equation is worked out: parentheses, exponents, then times and divide, then plus and minus. Our guide explains it <a href="/order-of-operations/">step by step</a>.'],
+  ['caret', 'Caret (^)', 'The sign for an exponent. 2 ^ 5 means 2 × 2 × 2 × 2 × 2, which is 32.'],
+  ['hint', 'Hint', 'A nudge toward a solve when you are stuck.']]],
+ ['dice', 'Power Dice', [
+  ['power-dice', 'Power Dice', 'The three colored dice in Challenge and Expert. Each has its own rule. There is a <a href="/power-dice/">full guide with examples</a>.'],
+  ['green-die', 'Green die', 'Has to be in an addition or a subtraction.'],
+  ['blue-die', 'Blue die', 'Has to be in a multiplication or a division.'],
+  ['red-die', 'Red die', 'Has to be part of an exponent. In Challenge it can be the base or the power. In Expert it has to be the power.'],
+  ['perfect-solve', 'Perfect Solve', 'A solve in which all three Power Dice follow their rules. Expert requires it. In Challenge it is a bonus.']]],
+ ['modes', 'Modes', [
+  ['easy', 'Easy', 'Seven white dice and no extra rules.'],
+  ['challenge', 'Challenge', 'Four white dice and three Power Dice. At least one Power Die has to follow its rule.'],
+  ['expert', 'Expert', 'The same dice as Challenge, but all three Power Dice have to follow their rules.'],
+  ['daily', 'Daily', 'The timed puzzle of the day, the same for every player. There is one for each mode, and new ones arrive at midnight US Central time.'],
+  ['practice', 'Practice', 'Puzzles without a clock, as many as you like. They do not count toward the leaderboards.']]],
+ ['blitz', 'Blitz and friends', [
+  ['blitz-colosseum', 'Blitz Colosseum', 'The speed area of the game. It holds Solo Blitz and Blitz Battle.'],
+  ['solo-blitz', 'Solo Blitz', 'Speed rounds from one to ten minutes, raced against your own best.'],
+  ['blitz-battle', 'Blitz Battle', 'A one against one speed race with a friend. Both players get the same dice and the same target.'],
+  ['battle-friends', 'Battle Friends', 'Head-to-head play against a friend you have added in the game.']]],
+ ['score', 'Keeping score', [
+  ['podium', 'Podium', 'The three fastest solves of the day for one Daily.'],
+  ['leaderboard', 'Global Leaderboard', 'The longer ranking on the Stats page, separate from the podium of the day.'],
+  ['streak', 'Streak', 'How many days in a row you have solved a mode’s Daily.'],
+  ['puzzle-piece', 'Puzzle Piece', 'A reward you collect from the Dailies: one for a Perfect Solve on the Challenge Daily, two for a very fast Expert Daily.']]]];
+
+export function buildIndex() {
+  const url = SITE + '/guides/', title = 'Pipdle Guides: Solve Better, Understand the Math', description = 'Eight short guides by the makers of Pipdle: how to solve any puzzle, Power Dice, the order of operations, powers, mental math and daily puzzles.';
+  const ld = [{ '@type': 'CollectionPage', '@id': url + '#page', name: title, description, url, inLanguage: 'en-US', hasPart: GROUPS.flatMap((g) => g[3]).map((s) => ({ '@id': `${SITE}/${s}/#article` })), isPartOf: { '@id': SITE + '/#site' } }, crumbs(url, [['Home', SITE + '/'], ['Guides', url]])];
+  return head({ title, description, url, type: 'website', ld }) + `<body class="index">
+${bar(GROUPS.map(([id, t]) => [id, t]), 'page')}<main id="main"><div class="hero"><div class="in"><h1>Guides</h1><p class="lede">Short, honest guides by the two people who make Pipdle. Most have something to try along the way, and none of them needs an account.</p></div></div>
+${GROUPS.map(([id, t, say, list]) => `<section class="all" id="${id}"><h2>${t}</h2><p>${say}</p>${cards(list.map(load))}</section>`).join('\n')}
+<section class="all"><p>Looking for the meaning of a word? Every Pipdle term is in the <a href="/glossary/">glossary</a>.</p></section></main>
+${footer}`;
+}
+export function buildGlossary() {
+  const url = SITE + '/glossary/', title = 'Pipdle Glossary: Every Term Explained', description = 'What every word in Pipdle means, from target and Power Dice to Perfect Solve, Puzzle Piece, Blitz Colosseum and podium.', plain = (s) => s.replace(/<[^>]+>/g, '');
+  const ld = [{ '@type': 'DefinedTermSet', '@id': url + '#terms', name: 'Pipdle glossary', url, inLanguage: 'en-US', hasDefinedTerm: TERMS.flatMap((g) => g[2]).map(([id, name, d]) => ({ '@type': 'DefinedTerm', '@id': `${url}#${id}`, name, description: plain(d) })) }, crumbs(url, [['Home', SITE + '/'], ['Glossary', url]])];
+  return head({ title, description, url, type: 'website', ld }) + `<body class="index">
+${bar(TERMS.map(([id, t]) => ['g-' + id, t]), 'page')}<main id="main"><article><div class="hero"><div class="in"><h1>Glossary</h1><p class="lede">Every word you will meet in Pipdle, in plain English.</p></div></div>
+${TERMS.map(([id, t, list]) => `<section id="g-${id}"><h2>${t}</h2><dl class="terms">${list.map(([i, name, d]) => `<div id="${i}"><dt>${name}</dt><dd>${d}</dd></div>`).join('')}</dl></section>`).join('\n')}
+<section><div class="cta"><h3>See it in action</h3><p>The practice puzzle is open to everyone. No account needed.</p><div class="row"><a class="big" href="/#board">Play a practice puzzle</a><a class="btn" href="/guides/">All guides</a></div></div></section></article></main>
+${footer}`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   for (const s of slugs) fs.writeFileSync(path.join(ROOT, s, 'index.html'), build(s));
-  console.log('built', slugs.length, 'guides');
+  fs.writeFileSync(path.join(ROOT, 'guides/index.html'), buildIndex()); fs.writeFileSync(path.join(ROOT, 'glossary/index.html'), buildGlossary());
+  console.log('built', slugs.length, 'guides, the list of guides and the glossary');
 }

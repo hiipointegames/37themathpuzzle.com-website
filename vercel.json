@@ -52,12 +52,12 @@
     },
     {
       "source": "/blog/why-37",
-      "destination": "/blog/",
+      "destination": "/guides/",
       "statusCode": 301
     },
     {
       "source": "/blog/why-37/",
-      "destination": "/blog/",
+      "destination": "/guides/",
       "statusCode": 301
     },
     {
@@ -89,6 +89,76 @@
       "source": "/draw/:path+",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/math-games-for-kids",
+      "destination": "/teaching-order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/math-games-for-kids/",
+      "destination": "/teaching-order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/guides/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/",
+      "destination": "/guides/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/get-better-at-mental-math",
+      "destination": "/mental-math-practice/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/get-better-at-mental-math/",
+      "destination": "/mental-math-practice/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/how-the-math-wordle-was-born",
+      "destination": "/wordle-for-math/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/how-the-math-wordle-was-born/",
+      "destination": "/wordle-for-math/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/pemdas-bodmas-bidmas",
+      "destination": "/order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/pemdas-bodmas-bidmas/",
+      "destination": "/order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/summer-math-slide",
+      "destination": "/teaching-order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/summer-math-slide/",
+      "destination": "/teaching-order-of-operations/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/why-daily-puzzles-stick",
+      "destination": "/daily-math-puzzle/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/why-daily-puzzles-stick/",
+      "destination": "/daily-math-puzzle/",
+      "permanent": false
     }
   ]
 }

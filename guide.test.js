@@ -10,7 +10,7 @@ const vm = require('vm');
 const BRAND = require('./brand');
 
 const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8').replace(/\r\n/g, '\n');
-const GUIDES = fs.readdirSync(__dirname).filter((d) => fs.existsSync(path.join(__dirname, d, 'index.html')) && read(`${d}/index.html`).includes('/css/guide.css')).sort();
+const GUIDES = fs.readdirSync(__dirname).filter((d) => fs.existsSync(path.join(__dirname, d, 'index.html')) && fs.existsSync(path.join(__dirname, d, 'data.js'))).sort();
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(read('js/practice-rules.js') + ';this.R = PipdleRules;', ctx);
@@ -32,7 +32,7 @@ for (const g of GUIDES) {
   });
 
   test(`${g}: every "a = b" in the text is true`, () => {
-    for (const [, l, r] of text(html).matchAll(/(?<![\d+−×÷^(] ?)((?:[\d(][\d()+−×÷^ ]*[+−×÷^][\d()+−×÷^ ]*[\d)]))\s*=\s*(\d+)(?![\d ]*[+−×÷^])/g)) {
+    for (const [, l, r] of html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<\/?(?:td|th|tr|p|h\d|li|div|section|figure)[^>]*>/g, ' | ').replace(/<[^>]+>/g, '').matchAll(/(?<![\d+−×÷^(] ?)((?:[\d(][\d()+−×÷^ ]*[+−×÷^][\d()+−×÷^ ]*[\d)]))\s*=\s*(\d+)(?![\d ]*[+−×÷^])/g)) {
       const eq = l.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/ /g, '');
       assert.strictEqual(value(eq), Number(r), `${l} = ${r}`);
     }
@@ -44,7 +44,7 @@ for (const g of GUIDES) {
   });
 
   test(`${g}: the first state of each toy is already in the HTML, and the page loads its scripts`, () => {
-    const numbers = (id) => [...html.match(new RegExp(`id="${id}">(.*?)</div>`))[1].matchAll(/data-n="(\d)"/g)].map((m) => m[1]).join('');
+    const numbers = (id) => [...html.match(new RegExp(`id="${id}">(.*?)</div>`))[1].matchAll(/data-n="(\d)"|class="num">(\d+)</g)].map((m) => m[1] || m[2]).join('');
     const digits = (eq) => eq.replace(/\D/g, '');
     if (GUIDE.steps) assert.strictEqual(numbers('seq'), digits(GUIDE.steps[0].eq));
     if (GUIDE.toy) { assert.strictEqual(numbers('peq'), digits(GUIDE.toy[0].eq)); assert.ok(html.includes(`id="ptot">${value(GUIDE.toy[0].eq)}<`)); }
@@ -65,10 +65,10 @@ for (const g of GUIDES) {
   });
 
   test(`${g}: every link, picture and section exists, and Play goes to /game`, () => {
-    const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])), home = new Set([...read('index.html').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    const idsIn = (h) => new Set([...h.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, u] of html.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
       const [p, hash] = u.split('#');
-      if (hash) assert.ok((p === '/' ? home : ids).has(hash), u);
+      if (hash) assert.ok(idsIn(p ? read(p.slice(1) + 'index.html') : html).has(hash), u);
       if (!p || p === '/' || p === '/game') continue;
       assert.ok([p, p + 'index.html', p + '.html'].some((f) => fs.existsSync(path.join(__dirname, f)) && fs.statSync(path.join(__dirname, f)).isFile()), u);
     }
@@ -80,6 +80,10 @@ test('the guides wear the same colors as the home page', () => {
   const pick = (css, n) => css.match(new RegExp(`--${n}:(#[0-9a-f]{6})`, 'i'))[1];
   for (const n of ['bg', 'gold', 'cy', 'mg', 'gr', 'soft', 'line']) assert.strictEqual(pick(read('css/guide.css'), n), pick(read('css/home.css'), n), n);
   for (const [, f] of read('css/guide.css').matchAll(/url\((\/[^)]+)\)/g)) assert.ok(fs.existsSync(path.join(__dirname, f)), f);
+});
+
+test('no style rule wipes out the dice pictures (a "background:" shorthand on .die would)', () => {
+  assert.doesNotMatch(read('css/guide.css'), /\.die\{[^}]*background:/);
 });
 
 test('ALERT: a guide part that breaks is reported, once, from the live site only', () => {
@@ -94,4 +98,32 @@ test('ALERT: a guide part that breaks is reported, once, from the live site only
   const [body] = run('www.pipdle.com');
   assert.match(body, /guide-page/); assert.match(body, /"url":"https:\/\/www\.pipdle\.com\/x\/"/);
   assert.strictEqual(run('127.0.0.1').length, 0);
+});
+
+test('the list of guides and the glossary are built from the source, and list every guide', async () => {
+  const { buildIndex, buildGlossary, slugs, TERMS } = await import('./tools/build-guides.mjs');
+  for (const [file, html] of [['guides/index.html', buildIndex()], ['glossary/index.html', buildGlossary()]]) {
+    assert.strictEqual(read(file), html, `${file} is out of date: run node tools/build-guides.mjs`);
+    assert.strictEqual((html.match(/<h1/g) || []).length, 1);
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.strictEqual(new Set(ids).size, ids.length, 'no id twice');
+    for (const [, u] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(u), u);
+    JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.ok(read('sitemap.xml').includes(`https://www.pipdle.com/${file.split('/')[0]}/</loc>`), file);
+  }
+  for (const s of slugs) assert.strictEqual(buildIndex().split(`href="/${s}/"`).length, 2, `${s} is listed once`);
+  assert.ok(TERMS.flatMap((g) => g[2]).length >= 20);
+});
+
+test('every merged page forwards, for now with a temporary forward, to a page that exists', () => {
+  const list = JSON.parse(read('vercel.json')).redirects;
+  for (const old of ['math-games-for-kids', 'blog', 'blog/get-better-at-mental-math', 'blog/how-the-math-wordle-was-born', 'blog/pemdas-bodmas-bidmas', 'blog/summer-math-slide', 'blog/why-daily-puzzles-stick']) {
+    assert.ok(!fs.existsSync(path.join(__dirname, old, 'index.html')), `${old} is gone`);
+    assert.ok(!read('sitemap.xml').includes(`pipdle.com/${old}/<`), `${old} left the sitemap`);
+    for (const source of [`/${old}`, `/${old}/`]) {
+      const r = list.find((x) => x.source === source); assert.ok(r, source);
+      assert.strictEqual(r.permanent, false, 'temporary until the new site has had a good week');
+      assert.ok(fs.existsSync(path.join(__dirname, r.destination, 'index.html')), r.destination);
+    }
+  }
+  for (const f of ['index.html', 'llms.txt', 'guides/index.html', 'glossary/index.html']) assert.ok(!/pipdle\.com\/blog|href="\/blog|math-games-for-kids/.test(read(f)), `${f} links to an old page`);
 });
