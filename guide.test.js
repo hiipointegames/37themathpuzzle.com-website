@@ -142,14 +142,27 @@ test('one address per legal page, dated the same on the page and for search engi
 
 test('the privacy page names every outside service the pages use, and the ages agree', () => {
   const privacy = text(read('privacy.html')), terms = text(read('terms.html'));
-  for (const s of ['Supabase', 'Vercel', 'Sentry', 'Capgo', 'RevenueCat', 'Firebase', 'AdMob', 'Google Fonts', 'jsDelivr', 'Flagcdn']) assert.ok(privacy.includes(s), s);
+  for (const s of ['Supabase', 'Vercel', 'Sentry', 'Capgo', 'RevenueCat', 'Firebase', 'AdMob', 'Flagcdn']) assert.ok(privacy.includes(s), s);
   assert.match(privacy, /for players aged 13 and older/); assert.match(terms, /at least 13 years old/);
   for (const t of [privacy, terms]) { assert.match(t, /websites (there are|show) no ads today/i); assert.match(t, /play as a guest/); assert.doesNotMatch(t, /username[^.]* is required to play/i); }
-  const known = { 'supabase.co': 'Supabase', 'jsdelivr.net': 'jsDelivr', 'googleapis.com': 'Google Fonts', 'gstatic.com': 'Google Fonts', 'sentry.io': 'Sentry' };
+  const known = { 'supabase.co': 'Supabase', 'sentry.io': 'Sentry' };
   for (const f of ['play/index.html', 'js/report.js', 'js/home.js', 'js/premium.js', 'js/guide.js']) for (const [, host] of read(f).matchAll(/(?:src|href|SUPABASE_URL|TO)\s*=\s*['"]https:\/\/([^/'"]+)/g)) {
     if (/apple\.com|play\.google\.com|pipdle\.com/.test(host)) continue; // links and our own site
     assert.ok(Object.keys(known).some((k) => host.endsWith(k)), `${f} uses ${host}, which the privacy page does not name`);
   }
+});
+
+test('privacy: says what the law asks for, and only what the game really does', () => {
+  const p = text(read('privacy.html')).replace(/\s+/g, ' '), d = text(read('delete-account.html')).replace(/\s+/g, ' ');
+  assert.doesNotMatch(p, /not considered personal information|Google Fonts|jsDelivr/);
+  for (const s of ['How long', 'Legal reason', 'get a copy', 'correct it or delete it', 'object to how we use it', 'complain to your data protection authority', 'take back a consent', 'United States']) assert.ok(p.includes(s), s);
+  // The picture is made when the Daily ends, before anybody taps Share (app: src/share-card/shareDaily.js).
+  assert.match(p, /made when you finish a Daily/);
+  assert.match(p, /Activity records, stored with your account(.|&rsquo;)s random number/);
+  // Everything that stays after a deletion is on both pages.
+  for (const t of [p, d]) for (const s of [/backups[^.]*about a week/i, /error reports[^.]*up to 90 days/i, /payments we made to players in the past/i, /RevenueCat/]) assert.match(t, s);
+  assert.doesNotMatch(d, /keep no personal profile/);
+  assert.match(text(read('terms.html')), /rights that the law where you live gives you as a consumer/);
 });
 
 test('delete-account: the menu is where it is, and both email links carry the subject the page asks for', () => {
