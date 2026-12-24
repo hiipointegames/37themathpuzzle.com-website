@@ -145,8 +145,8 @@ test('no page, legal page or llms.txt mentions 37: the target is random now (Bry
   // Identifiers that cannot change are removed before checking: the Google Play package id, the
   // social handles, the AdSense publisher id, and decimals inside SVG paths and CSS. vercel.json
   // names the old hosts to redirect them; ads.txt files carry the publisher id.
-  // js/practice-rules.js is the game's own code and rolls: a random target can be any number.
-  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt', 'js/practice-rules.js']);
+  // js/practice-rules.js is the game's own code and rolls: a random target can be any number. js/qrcode.js is a library's number tables.
+  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt', 'js/practice-rules.js', 'js/qrcode.js']);
   const hits = [];
   for (const f of textFiles) {
     if (skip.has(rel(f)) || path.basename(f).startsWith('google')) continue;
