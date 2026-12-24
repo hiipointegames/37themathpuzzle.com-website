@@ -142,7 +142,7 @@ test('one address per legal page, dated the same on the page and for search engi
 
 test('the privacy page names every outside service the pages use, and the ages agree', () => {
   const privacy = text(read('privacy.html')), terms = text(read('terms.html'));
-  for (const s of ['Supabase', 'Vercel', 'Sentry', 'Capgo', 'RevenueCat', 'Firebase', 'AdMob', 'Flagcdn']) assert.ok(privacy.includes(s), s);
+  for (const s of ['Supabase', 'Vercel', 'Sentry', 'Capgo', 'RevenueCat', 'Firebase', 'AdMob', 'Flagcdn', 'Google Workspace']) assert.ok(privacy.includes(s), s);
   assert.match(privacy, /for players aged 13 and older/); assert.match(terms, /at least 13 years old/);
   for (const t of [privacy, terms]) { assert.match(t, /websites (there are|show) no ads today/i); assert.match(t, /play as a guest/); assert.doesNotMatch(t, /username[^.]* is required to play/i); }
   const known = { 'supabase.co': 'Supabase', 'sentry.io': 'Sentry' };
@@ -163,6 +163,10 @@ test('privacy: says what the law asks for, and only what the game really does', 
   for (const t of [p, d]) for (const s of [/backups[^.]*about a week/i, /error reports[^.]*up to 90 days/i, /payments we made to players in the past/i, /RevenueCat/]) assert.match(t, s);
   assert.doesNotMatch(d, /keep no personal profile/);
   assert.match(text(read('terms.html')), /rights that the law where you live gives you as a consumer/);
+  // The free apps show personalized ads where allowed, so a bare "we do not sell" would promise too much.
+  for (const s of text(read('privacy.html')).split(/(?<=[.:]) /).filter((x) => /do not sell/.test(x))) assert.match(s, /for money/);
+  // Apple's minimum terms: https://www.apple.com/legal/internet-services/itunes/dev/minterms/
+  assert.match(text(read('terms.html')), /between you and HiiPointe Games LLC, not Apple[\s\S]*third-party beneficiaries/);
 });
 
 test('delete-account: the menu is where it is, and both email links carry the subject the page asks for', () => {
