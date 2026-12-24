@@ -243,3 +243,12 @@ test('nothing can be scrolled sideways: the floating dice reach past the edge', 
     assert.match(css, /(^|\})body\{[^}]*overflow-x:clip/m, f);
   }
 });
+
+test('the sky stays sharp: soft clouds from a small picture, stars as shapes, and it never grows heavy', () => {
+  const size = (f) => fs.statSync(path.join(ROOT, 'img', f)).size;
+  for (const f of ['css/home.css', 'css/guide.css']) {
+    const css = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.match(css, /\/img\/stars\.svg/); assert.match(css, /\/img\/clouds-wide\.webp/); assert.doesNotMatch(css, /\/img\/sky-/);
+  }
+  assert.ok(size('stars.svg') + size('clouds-wide.webp') < 40000 && size('stars.svg') + size('clouds-tall.webp') < 40000);
+});
