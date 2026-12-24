@@ -198,6 +198,16 @@ test('fonts, stylesheet and script are self-hosted and exist', () => {
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
 });
 
+test('the practice board moves only with transform and opacity, and not for people who ask for less motion', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8').replace(/\r/g, '');
+  const from = css.indexOf('@media(prefers-reduced-motion:no-preference){.board'), part = css.slice(from, css.indexOf('/* the galaxy: the old swirl', from));
+  for (const name of ['drop', 'off', 'hop', 'burst']) assert.ok(part.includes('@keyframes ' + name + '{'), name);
+  const frames = [...part.matchAll(/@keyframes \w+\{((?:[^{}]+\{[^{}]*\})+)\}/g)].map((m) => m[1]).join('');
+  assert.deepStrictEqual([...new Set([...frames.matchAll(/[{;]([a-z-]+):/g)].map((m) => m[1]))].sort(), ['opacity', 'transform']);
+  assert.ok(!part.includes('infinite'));
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\.cue-label,\.scroll-cue i\{animation:none!important\}/, 'the Scroll sign stands still too');
+});
+
 test('the big pictures are sharp on a 2x screen: ring, the die in the middle of the galaxy, Premium dice', () => {
   const width = (f) => { const b = fs.readFileSync(path.join(ROOT, 'img', f)); assert.strictEqual(b.toString('latin1', 12, 16), 'VP8X', f); return b.readUIntLE(24, 3) + 1; };
   assert.ok(width('ring.webp') >= 500); assert.ok(width('h-white.webp') >= 640);

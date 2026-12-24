@@ -95,6 +95,21 @@
   function start(doc) {
     var $ = function (id) { return doc.getElementById(id); }, board = $('board'), g = new Game(root.PipdleRules, root.PipdleRolls);
     var dice = [].slice.call($('dice').children), ops = [].slice.call($('ops').children);
+    // Movement (the same as in the game): short, once, and none for people who ask for less motion.
+    var calm = function () { return !root.matchMedia || root.matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    var play = function (el, name) { if (calm() || !el.offsetWidth) return; el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
+    var fly = function (from, piece) {
+      if (!from || !piece || !piece.animate) return;
+      var to = piece.getBoundingClientRect(); if (!to.width) return;
+      piece.animate([{ transformOrigin: '0 0', transform: 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + from.width / to.width + ')' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+    var move = function (was, count) {
+      var n = g.toks.length, last = g.toks[n - 1], full = g.used().length === 7;
+      if (!was && g.playing()) { board.classList.remove('hop', 'burst'); play($('dice'), 'rolled'); return; }
+      if (n === count + 1 && last.d !== undefined && !calm()) fly(dice[last.d].getBoundingClientRect(), $('eq').lastElementChild);
+      if (was && g.judge().solved) { $('dice').classList.remove('rolled'); play(board, 'hop'); play(board, 'burst'); }
+      else if (n !== count && full && g.judge().result !== null) play($('eq'), 'off-target');
+    };
     var draw = function () {
       var d = g.dice(), used = g.used(), playing = g.playing();
       $('t').textContent = g.target(); $('msg').textContent = g.message(); $('on').hidden = !playing; $('won').hidden = playing;
@@ -115,7 +130,8 @@
     var act = function (fn) {
       return function (ev) {
         try {
-          var was = g.playing(); fn(ev); draw();
+          var was = g.playing(), count = g.toks.length; fn(ev); draw();
+          try { move(was, count); } catch (e) { /* movement is decoration: the tap already worked */ }
           if (was && !g.playing()) $('won').querySelector('a').focus({ preventScroll: true });
           if (!was && g.playing()) dice[0].focus({ preventScroll: true });
         } catch (e) { if (root.pipdlePracticeFailed) root.pipdlePracticeFailed(e); }

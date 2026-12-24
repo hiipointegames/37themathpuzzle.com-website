@@ -52,6 +52,7 @@ img{max-width:100%;height:auto}
   animation:read-down 2.4s ease-in-out infinite}
 .scroll-cue i{width:1.5px;height:56px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
 @keyframes read-down{0%{background-position:0 100%}35%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.cue-label,.scroll-cue i{animation:none!important}.cue-label{background-position:0 0}}
 @keyframes cue{0%,30%{transform:scaleY(0);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* ---------- dice ---------- */
@@ -207,6 +208,13 @@ img{display:block}h1,h2,h3{text-wrap:balance}
 .day.easy{--c:var(--gr)}.day.challenge{--c:var(--cy)}.day.expert{--c:var(--gold)}
 .side>p{margin:0;font-size:16px;line-height:1.5;text-shadow:0 0 8px #0a0620}
 .scroll-cue{margin:0 auto;padding-bottom:26px}.scroll-cue i{height:44px}.cue-label{--dim:#d5cff2}
+/* the practice board moves like the game's: transform and opacity only, once each (js/practice.js adds the names) */
+@media(prefers-reduced-motion:no-preference){.board{position:relative}
+.rolled .pd{animation:drop .46s cubic-bezier(.2,.9,.3,1.12) backwards}.row7 .pd:nth-child(2){--w:45ms}.row7 .pd:nth-child(3){--w:90ms}.row7 .pd:nth-child(4){--w:135ms}.row7 .pd:nth-child(5){--w:180ms}.row7 .pd:nth-child(6){--w:225ms}.row7 .pd:nth-child(7){--w:270ms}.rolled .pd,.hop .pd{animation-delay:var(--w,0ms)}
+@keyframes drop{0%{transform:translateY(-70px) rotate(-150deg) scale(.7);opacity:0}70%{transform:translateY(4px) rotate(6deg)}100%{transform:none}}
+.off-target{animation:off .3s}@keyframes off{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.hop .pd{animation:hop .5s ease-out;animation-delay:var(--w,0ms)}@keyframes hop{40%{transform:translateY(-20px) rotate(10deg)}}
+.burst::before{content:"";position:absolute;left:50%;top:30%;width:120px;height:120px;margin:-60px;border-radius:50%;border:4px solid var(--gold);animation:burst .7s ease-out both;pointer-events:none}@keyframes burst{to{transform:scale(5);opacity:0}}}
 /* the galaxy: the old swirl, now with real dice, driven by scrolling */
 .gal{position:relative;height:210vh;background:#07031a}
 .gal .pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
