@@ -3,10 +3,13 @@
 
 @font-face{font-family:"Unbounded";src:url(/fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Inter";src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* what shows for the first moment: a font every device has, stretched to the same size, so no line moves when ours arrives */
+@font-face{font-family:"Unbounded Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");font-weight:200 900;size-adjust:138%;ascent-override:72%;descent-override:18%;line-gap-override:0%}
+@font-face{font-family:"Inter Stand-in";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular");font-weight:100 900;size-adjust:106%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
 
 :root{color-scheme:dark;--bg:#0a0620;--ink:#fff;--soft:#e2def8;--dim:#c3bce6;--line:#4b3f96;--card:#150d3b;--gold:#ffdc3a;--cy:#1ff0ff;--mg:#ff6bdf;--btn:#ff6bdf;--gr:#27ff9e;--dk:#0a0620;--wrap:1180px;
   --green:#34d399;--blue:#60a5fa;--red:#f87171;--r:22px;
-  --display:"Unbounded",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+  --display:"Unbounded","Unbounded Stand-in",system-ui,sans-serif;--body:"Inter","Inter Stand-in",system-ui,-apple-system,"Segoe UI",sans-serif}
 /* ==================== base ==================== */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}

@@ -167,3 +167,13 @@ test('no page sends players to the old game address: the game is at /game on thi
     && /pipdle\.app|class="web-btn"|class="jump-play"/i.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
 });
+
+test('until our fonts arrive, a stand-in of the same size holds their place, so nothing jumps', () => {
+  for (const file of ['css/home.css', 'css/guide.css']) {
+    const css = require('node:fs').readFileSync(require('node:path').join(__dirname, file), 'utf8');
+    for (const [name, size] of [['Unbounded', '138%'], ['Inter', '106%']]) {
+      assert.match(css, new RegExp(`font-family:"${name} Stand-in";src:local\\([^}]*size-adjust:${size}`), `${file} ${name}`);
+      assert.match(css, new RegExp(`:"${name}","${name} Stand-in",`), `${file} uses the ${name} stand-in`);
+    }
+  }
+});
