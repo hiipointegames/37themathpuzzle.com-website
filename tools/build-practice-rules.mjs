@@ -10,7 +10,8 @@ const app = path.resolve(process.argv[2] || '../repo'), ref = process.argv[3] ||
 const git = (...a) => execFileSync('git', ['-C', app, ...a], { maxBuffer: 1 << 28 });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pipdle-rules-'));
 const COUNT = 60;
-// The first three rolls have hand-written hints in js/practice.js, so they stay first.
+// The first three rolls are picked by hand for beginners, with their own hints in js/practice.js. They stay first and need
+// not be in the game's list; like every roll, each must have an answer the game's real rules accept.
 const FIRST = [[4, 4, 4, 1, 1, 3, 2, 28], [5, 3, 3, 3, 1, 1, 6, 18], [5, 5, 6, 4, 5, 2, 5, 30]];
 
 // One friendly answer: at most two "a × b" pairs, then plain adding and taking away. No parentheses needed.
@@ -46,11 +47,11 @@ try {
   for (const f of inputs) hash.update(f + '\n' + fs.readFileSync(path.join(tmp, f), 'utf8').replace(/\r\n/g, '\n'));
   const code = out.outputFiles[0].text, ctx = {}; vm.createContext(ctx); vm.runInContext(code + ';this.R=PipdleRules', ctx);
   const deck = JSON.parse(fs.readFileSync(path.join(tmp, deckFile), 'utf8')).easy, key = String;
-  for (const f of FIRST) if (!deck.some((e) => key(e) === key(f))) throw new Error('no longer in the practice deck: ' + f);
   const rolls = [];
   for (const e of [...FIRST, ...deck.filter((x) => !FIRST.some((f) => key(f) === key(x)))]) {
     if (rolls.length === COUNT) break;
     const sol = solve(e.slice(0, 7), e[7]);
+    if (!sol && FIRST.includes(e)) throw new Error('an opening roll has no friendly answer: ' + e);
     if (!sol) continue;
     if (ctx.R.evaluateEquation(sol).result !== e[7]) throw new Error('the real rules disagree: ' + sol);
     rolls.push([...e, sol]);
