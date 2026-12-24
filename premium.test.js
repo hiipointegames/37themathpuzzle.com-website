@@ -58,7 +58,7 @@ test('prices, renewal, cancelling and the welcome gift are stated, and match the
   assert.strictEqual(Math.floor((1 - 24.99 / (12 * 3.99)) * 100), 47);
   assert.match(html, /href="\/terms"/); assert.match(html, /href="\/privacy"/);
   const terms = read('terms.html');
-  for (const s of ['There is no free trial', 'at least 24 hours before', 'Welcome gift']) assert.ok(terms.replace(/\s+/g, ' ').includes(s), s);
+  for (const s of ['There is no free trial', 'at least 24 hours before', 'Welcome gift', 'It is a free bonus: it cannot be bought']) assert.ok(terms.replace(/\s+/g, ' ').includes(s), s);
   assert.ok(!/<form|<input/.test(html), 'nothing can be bought or typed here');
 });
 
