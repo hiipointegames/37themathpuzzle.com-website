@@ -116,7 +116,7 @@ part('home-galaxy', function () {
   let w = 0, h = 0, pips = [], run = 0, last = 0, t = 0, sp = 0, loaded = false;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const orb = Array.from({ length: 17 }, (_, i) => ({ r: [.36, .62, .92][i % 3] + rnd() * .1, a: i * 2.4, s: [.1, .125, .16][i % 3] * (.72 + rnd() * .5), k: i % 6, v: (rnd() - .5) * 1.6 }));
-  const size = () => { const b = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); w = b.width; h = b.height; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); seed = 7;
+  const size = () => { const b = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, b.width < 820 ? 3 : 2); w = b.width; h = b.height; cv.width = w * d; cv.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); seed = 7;
     pips = Array.from({ length: w < 700 ? 900 : 2200 }, (_, k) => { const d = Math.pow(rnd(), .7); return { a: k % 3 * 2.0944 + d * 4.2 + (rnd() - .5) * .7, d, s: .5 + rnd() * 1.7, c: COL[rnd() * 7 | 0], o: .3 + rnd() * .7 }; }); };
   const paint = () => { x.clearRect(0, 0, w, h); const ph = w <= 820, e = sp, cx = ph ? w / 2 : w * (.75 - e * .02), cy = ph ? h * .3 : h * .54, R = (ph ? w * .56 : Math.min(w * .34, h * .62)) * (.72 + e * .5), tilt = .3 + e * .34, tw = t + e * 2.2;
     const gl = x.createRadialGradient(cx, cy, 0, cx, cy, R * 1.05); gl.addColorStop(0, 'rgba(255,236,170,.95)'); gl.addColorStop(.12, 'rgba(255,190,70,.6)'); gl.addColorStop(.34, 'rgba(255,90,200,.24)'); gl.addColorStop(.65, 'rgba(60,90,255,.14)'); gl.addColorStop(1, 'rgba(20,10,60,0)');

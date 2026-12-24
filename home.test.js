@@ -198,6 +198,13 @@ test('fonts, stylesheet and script are self-hosted and exist', () => {
   assert.doesNotMatch(html, /fonts\.googleapis\.com/);
 });
 
+test('the big pictures are sharp on a 2x screen: ring, the die in the middle of the galaxy, Premium dice', () => {
+  const width = (f) => { const b = fs.readFileSync(path.join(ROOT, 'img', f)); assert.strictEqual(b.toString('latin1', 12, 16), 'VP8X', f); return b.readUIntLE(24, 3) + 1; };
+  assert.ok(width('ring.webp') >= 500); assert.ok(width('h-white.webp') >= 640);
+  for (const f of fs.readdirSync(path.join(ROOT, 'img/premium')).filter((n) => /^[aen][WBRG]\d/.test(n))) assert.ok(width('premium/' + f) >= 184, f);
+  assert.match(fs.readFileSync(path.join(ROOT, 'js/home.js'), 'utf8'), /b\.width < 820 \? 3 : 2/, 'the galaxy is drawn at a phone\'s real sharpness');
+});
+
 test('the scroll cue links to the dice galaxy, and there is no Pause button (Bryce, 2026-12-07)', () => {
   assert.match(html, /<a class="scroll-cue" href="#galaxy"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
   assert.doesNotMatch(html, /motion-btn|Pause animation/);
