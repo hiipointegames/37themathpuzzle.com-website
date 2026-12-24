@@ -33,13 +33,13 @@
   @font-face{font-family:'Fredoka';font-weight:500 700;font-display:swap;src:url(/fonts/fredoka.woff2) format('woff2')}
   @font-face{font-family:'Outfit';font-weight:500 700;font-display:swap;src:url(/fonts/outfit.woff2) format('woff2')}
   :root{
-    --bg:#050310;
-    --magenta:#ff2bd0;
+    --bg:#0a0620;
+    --magenta:#ff6bdf;
     --cyan:#1ff0ff;
     --violet:#b13bff;
-    --gold:#ffcf3a;
-    --ink:#eeeaff;
-    --muted:#a9a3cc;
+    --gold:#ffdc3a;
+    --ink:#fff;
+    --muted:#d6d0f4;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{min-height:100%}
@@ -49,6 +49,7 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   /* ---- space background (same layered approach as the rest of the site;
      every layer is decorative and MUST keep pointer-events:none so it can
@@ -99,8 +100,8 @@
   }
   .btn:active{transform:scale(.98)}
   .btn-primary{
-    color:#fff;
-    background:linear-gradient(135deg,var(--magenta),var(--violet));
+    color:#0a0620;
+    background:var(--magenta);
     box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 28px rgba(255,43,208,.45);
   }
   .btn-primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.28) inset,0 10px 34px rgba(255,43,208,.6)}
@@ -162,7 +163,7 @@
   .side.you .t{color:#5b5677}
   .vsx{
     align-self:center;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-    font-family:'Fredoka',sans-serif;font-weight:700;color:#fff;background:var(--magenta);
+    font-family:'Fredoka',sans-serif;font-weight:700;color:#0a0620;background:var(--magenta);
     box-shadow:0 0 18px rgba(255,43,208,.6);
   }
   .steps{display:grid;gap:8px;margin-top:16px;text-align:left}

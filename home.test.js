@@ -154,8 +154,25 @@ test('mode names are colour-coded in the mode cards and the worked solves', () =
     assert.match(html, new RegExp(`<h3 class="mode-title ${cls}">${mode}<span class="sr-only">`), `${mode} worked solve`);
   }
   const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8');
-  const gold = css.match(/--gold:(#[0-9a-f]{6})/i)[1];
-  assert.ok(!css.match(/\.m-expert\{[^}]*\}/)[0].includes(gold), 'Expert gold differs from the UI gold');
+  // David, 2026-12-23: Expert is gold everywhere, as in the app, so the main button has a color of its own.
+  for (const rule of ['.day.expert{--c:', '.card.expert{--c:', '.m-expert{color:']) assert.ok(css.includes(rule + 'var(--gold)'), rule);
+  assert.match(fs.readFileSync(path.join(ROOT, 'daily-math-puzzle/index.html'), 'utf8'), /<li class="gold-c"><b>3<\/b><div><h3>Expert<\/h3>/);
+});
+
+test('the main button is one color on every page, easy to read, and no level wears it', () => {
+  const light = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const [home, guide, play] = ['css/home.css', 'css/guide.css', 'play/index.html'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  const of = (css, n) => css.match(new RegExp(`--${n}:(#[0-9a-f]{6})`, 'i'))[1];
+  for (const css of [home, guide]) {
+    assert.match(css, /\.big\{[^}]*background:var\(--btn\);color:var\(--dk\)/);
+    for (const n of ['gold', 'cy', 'gr']) assert.notStrictEqual(of(css, 'btn'), of(css, n), n);
+    assert.ok(contrast(of(css, 'btn'), of(css, 'dk')) >= 7);
+  }
+  assert.strictEqual(of(home, 'btn'), of(guide, 'btn'));
+  assert.strictEqual(of(play, 'magenta'), of(home, 'btn'));
+  assert.match(play, /\.btn-primary\{\s*color:#0a0620;\s*background:var\(--magenta\)/);
+  assert.ok(contrast(of(play, 'muted'), of(play, 'bg')) >= 4.5);
 });
 
 test('every section heading is unique and the page has exactly one h1', () => {
