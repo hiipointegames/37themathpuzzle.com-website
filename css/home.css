@@ -195,7 +195,7 @@ img{display:block}h1,h2,h3{text-wrap:balance}
 .pd{aspect-ratio:236/240;padding:0;border:0;background:center/contain no-repeat;cursor:pointer;border-radius:22%;transition:transform .15s}.pd:hover:not([aria-disabled]){transform:translateY(-4px)}.pd[aria-disabled]{opacity:.2;cursor:default}
 .op{min-height:48px;border:0;border-radius:12px;background:linear-gradient(#7df7ff,#12d6ee);box-shadow:0 4px 0 #067a92;color:var(--dk);font:800 22px/1 var(--body);cursor:pointer}.op:nth-child(5){font-size:32px;line-height:1;padding:10px 0 0}.op:hover{background:#c9fbff}.op:active{transform:translateY(3px);box-shadow:0 1px 0 #067a92}
 .eq7{min-height:60px;border-radius:14px;border:2px solid #6a5bd0;background:#0a0620;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:8px;font:700 22px/1 var(--body)}
-.eq7 i{width:36px;height:37px;background:center/contain no-repeat}.eq7 em{font:400 16px/1 var(--body);color:#d6d0f4}
+.eq7 i{width:36px;height:37px;background-position:center;background-size:contain;background-repeat:no-repeat}/* not the short form: it would erase the picture */.eq7 em{font:400 16px/1 var(--body);color:#d6d0f4}
 .msg{margin:0;min-height:26px;text-align:center;font-weight:600;font-size:16px;line-height:1.6}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.act{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid #8f83dc;background:#1f1552;color:#fff;font:600 16px/1 var(--body);cursor:pointer}.act:hover{background:#33237d}
 [hidden]{display:none!important}
@@ -209,12 +209,11 @@ img{display:block}h1,h2,h3{text-wrap:balance}
 .side>p{margin:0;font-size:16px;line-height:1.5;text-shadow:0 0 8px #0a0620}
 .scroll-cue{margin:0 auto;padding-bottom:26px}.scroll-cue i{height:44px}.cue-label{--dim:#d5cff2}
 /* the practice board moves like the game's: transform and opacity only, once each (js/practice.js adds the names) */
-@media(prefers-reduced-motion:no-preference){.board{position:relative}
-.rolled .pd{animation:drop .46s cubic-bezier(.2,.9,.3,1.12) backwards}.row7 .pd:nth-child(2){--w:45ms}.row7 .pd:nth-child(3){--w:90ms}.row7 .pd:nth-child(4){--w:135ms}.row7 .pd:nth-child(5){--w:180ms}.row7 .pd:nth-child(6){--w:225ms}.row7 .pd:nth-child(7){--w:270ms}.rolled .pd,.hop .pd{animation-delay:var(--w,0ms)}
+@media(prefers-reduced-motion:no-preference){.rolled .pd{animation:drop .46s cubic-bezier(.2,.9,.3,1.12) backwards}.row7 .pd:nth-child(2){--w:45ms}.row7 .pd:nth-child(3){--w:90ms}.row7 .pd:nth-child(4){--w:135ms}.row7 .pd:nth-child(5){--w:180ms}.row7 .pd:nth-child(6){--w:225ms}.row7 .pd:nth-child(7){--w:270ms}.rolled .pd,.hop .pd{animation-delay:var(--w,0ms)}
 @keyframes drop{0%{transform:translateY(-70px) rotate(-150deg) scale(.7);opacity:0}70%{transform:translateY(4px) rotate(6deg)}100%{transform:none}}
 .off-target{animation:off .3s}@keyframes off{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-.hop .pd{animation:hop .5s ease-out;animation-delay:var(--w,0ms)}@keyframes hop{40%{transform:translateY(-20px) rotate(10deg)}}
-.burst::before{content:"";position:absolute;left:50%;top:30%;width:120px;height:120px;margin:-60px;border-radius:50%;border:4px solid var(--gold);animation:burst .7s ease-out both;pointer-events:none}@keyframes burst{to{transform:scale(5);opacity:0}}}
+.hop .pd{opacity:1;animation:hop .5s ease-out;animation-delay:var(--w,0ms)}@keyframes hop{40%{transform:translateY(-20px) rotate(10deg)}}
+.tgt.burst::before{content:"";position:absolute;inset:12%;border-radius:50%;border:4px solid var(--gold);animation:burst .7s ease-out both;pointer-events:none}@keyframes burst{to{transform:scale(2.6);opacity:0}}}
 /* the galaxy: the old swirl, now with real dice, driven by scrolling */
 .gal{position:relative;height:210vh;background:#07031a}
 .gal .pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}

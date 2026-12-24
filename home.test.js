@@ -200,11 +200,12 @@ test('fonts, stylesheet and script are self-hosted and exist', () => {
 
 test('the practice board moves only with transform and opacity, and not for people who ask for less motion', () => {
   const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8').replace(/\r/g, '');
-  const from = css.indexOf('@media(prefers-reduced-motion:no-preference){.board'), part = css.slice(from, css.indexOf('/* the galaxy: the old swirl', from));
+  const from = css.indexOf('@media(prefers-reduced-motion:no-preference){.rolled'), part = css.slice(from, css.indexOf('/* the galaxy: the old swirl', from));
   for (const name of ['drop', 'off', 'hop', 'burst']) assert.ok(part.includes('@keyframes ' + name + '{'), name);
   const frames = [...part.matchAll(/@keyframes \w+\{((?:[^{}]+\{[^{}]*\})+)\}/g)].map((m) => m[1]).join('');
   assert.deepStrictEqual([...new Set([...frames.matchAll(/[{;]([a-z-]+):/g)].map((m) => m[1]))].sort(), ['opacity', 'transform']);
   assert.ok(!part.includes('infinite'));
+  assert.ok(!/\.eq7 i\{[^}]*background:/.test(css), 'the short form of background erases the dice in the equation');
   assert.match(css, /prefers-reduced-motion:reduce\)\{\.cue-label,\.scroll-cue i\{animation:none!important\}/, 'the Scroll sign stands still too');
 });
 

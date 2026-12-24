@@ -105,9 +105,9 @@
     };
     var move = function (was, count) {
       var n = g.toks.length, last = g.toks[n - 1], full = g.used().length === 7;
-      if (!was && g.playing()) { board.classList.remove('hop', 'burst'); play($('dice'), 'rolled'); return; }
+      if (!was && g.playing()) { board.classList.remove('hop'); play($('dice'), 'rolled'); return; }
       if (n === count + 1 && last.d !== undefined && !calm()) fly(dice[last.d].getBoundingClientRect(), $('eq').lastElementChild);
-      if (was && g.judge().solved) { $('dice').classList.remove('rolled'); play(board, 'hop'); play(board, 'burst'); }
+      if (was && g.judge().solved) { $('dice').classList.remove('rolled'); play(board, 'hop'); play(doc.querySelector('.tgt'), 'burst'); }
       else if (n !== count && full && g.judge().result !== null) play($('eq'), 'off-target');
     };
     var draw = function () {
