@@ -105,7 +105,7 @@ const GROUPS = [['play', 'Play better', 'How the puzzle works, and how to get qu
 export const TERMS = [['puzzle', 'The puzzle', [
   ['target', 'Target', 'The number your equation has to equal. Every puzzle gets a new one.'],
   ['roll', 'Roll', 'The seven dice you are given. You use every one of them exactly once.'],
-  ['solve', 'Solve', 'An equation that uses all seven dice and equals the target. In Challenge and Expert it must follow the Power Dice rule of the mode as well. Most puzzles have many solves.'],
+  ['solve', 'Solve', 'An equation that uses all seven dice and equals the target. In Challenge and Expert it must follow the Power Dice rule of the mode as well. The game also calls it a Valid Solve. Most puzzles have many.'],
   ['order', 'Order of operations', 'The order in which an equation is worked out: parentheses, exponents, then times and divide, then plus and minus. Our guide explains it <a href="/order-of-operations/">step by step</a>.'],
   ['caret', 'Caret (^)', 'The sign for an exponent. 2 ^ 5 means 2 × 2 × 2 × 2 × 2, which is 32.'],
   ['hint', 'Hint', 'A nudge toward a solve when you are stuck.']]],
@@ -152,7 +152,7 @@ ${footer}`;
 }
 
 export function buildPremium() {
-  const url = SITE + '/premium/', title = 'Pipdle Premium: No Ads, Past Dailies and Deep Stats', description = 'What Pipdle Premium adds to the free daily dice puzzle: no ads, every past Daily, Deep Stats, themes and ships. $3.99 a month or $24.99 a year in the US.';
+  const url = SITE + '/premium/', title = 'Pipdle Premium: Past Dailies, Deep Stats and Themes', description = 'What Pipdle Premium adds to the free daily dice puzzle: past Dailies, Deep Stats, full history, themes, and no ads in the phone apps. $3.99 a month or $24.99 a year in the US.';
   const ld = [{ '@type': 'WebPage', '@id': url + '#page', name: title, description, url, inLanguage: 'en-US', isPartOf: { '@id': SITE + '/#site' } }, crumbs(url, [['Home', SITE + '/'], ['Pipdle Premium', url]])];
   return head({ title, description, url, type: 'website', ld, scripts: '<link rel="stylesheet" href="/css/premium.css">\n<script src="/js/report.js" defer></script>\n<script src="/js/premium.js" defer></script>\n' })
     .replace('</head>', '<noscript><style>.js{display:none!important}</style></noscript>\n</head>')

@@ -11,7 +11,7 @@ Publisher: HiiPointe Games LLC
 Website: https://www.pipdle.com/
 App Store: https://apps.apple.com/app/id6762534650
 Google Play: https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37
-Price: Free to download and play, ad supported. No subscription required.
+Price: Free to download and play. The phone apps show ads; the website has none today. No subscription required.
 Rating: 5.0 from 25 ratings on the App Store.
 Content rating: Rated 13+ on the App Store and Google Play. Made for teens and adults.
 
@@ -76,7 +76,8 @@ puzzles; in Practice every roll of new dice brings a new target.
 
 Each day the game rolls three separate puzzles, one per mode, so the Easy Daily, Challenge Daily
 and Expert Daily are three different puzzles. Each Daily is timed, cannot be paused, and posts to
-that mode's own podium and Global Leaderboard. A day streak grows with at least one
+that mode's own podium and Global Leaderboard. A player who leaves partway can come back and carry on
+until the time is up; giving up ends that Daily for the day. A day streak grows with at least one
 Daily a day, and each mode also keeps a streak of its own.
 
 Blitz Colosseum sits alongside the three modes: Solo Blitz races your own previous best times in
@@ -88,12 +89,13 @@ given the same target so it is fair.
 Teens and adults; rated 13+. Easy has no Power Dice and Practice has no timer, so it suits beginners
 as well as people who want daily mental arithmetic. Teachers can show the practice puzzle on a shared
 screen. Free to
-play with no subscription or credit card required (an optional Premium subscription removes ads). Often compared to Wordle,
+play with no subscription or credit card required (an optional Premium subscription adds extras and removes the ads in the phone apps). Often compared to Wordle,
 Nerdle and Mathler.
 
 ## Quick facts
 
-Price: Free, ad supported. Every Daily stays free; an optional Pipdle Premium subscription removes ads and adds extras.
+Price: Free. Every Daily stays free. The phone apps show ads; the website has none today. An optional Pipdle Premium
+subscription adds replays of past Dailies, Deep Stats, full history and themes, and removes ads.
 Platforms: any modern web browser at https://www.pipdle.com/game, iPhone, iPad, and Android phones and tablets.
 Goal: Build one equation that hits the target number, which is new every puzzle.
 Dice per puzzle: Seven, each used exactly once.

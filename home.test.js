@@ -108,10 +108,29 @@ test('every worked example adds up and uses its seven dice', () => {
 test('everything is on one page: no carousel, no tabs, no collapsed FAQ answers', () => {
   assert.doesNotMatch(html, /role="tablist"|role="tabpanel"|class="slide"|<details/);
   const qs = html.match(/<div class="qa"><h4>/g) || [];
-  assert.ok(qs.length >= 40, `FAQ has ${qs.length} questions`);
-  for (const id of ['what', 'how', 'modes', 'power', 'examples', 'daily', 'friends', 'reviews', 'faq', 'glossary', 'download']) {
+  assert.ok(qs.length >= 10 && qs.length <= 14, `FAQ has ${qs.length} questions: only what players really ask`);
+  for (const id of ['how', 'modes', 'power', 'examples', 'daily', 'friends', 'reviews', 'faq', 'what', 'download']) {
     assert.match(html, new RegExp(`<section[^>]* id="${id}"`), id);
   }
+});
+
+test('no search bait, one glossary (its own page), and the rules are told once (2026-12-23)', () => {
+  assert.doesNotMatch(visible, /dementia|engineers|seniors|homeschool|grade level|best math games|brain sharp/i);
+  assert.ok(!/id="glossary"|"DefinedTerm|\/#glossary/.test(html));
+  const links = [...html.matchAll(/<main[\s\S]*<\/main>/g)][0][0].match(/href="\/glossary\/"/g);
+  assert.strictEqual(links.length, 1, 'one link to the glossary on the page itself');
+  for (const id of ['faq', 'what']) assert.doesNotMatch(html.slice(html.indexOf(`id="${id}"`)).split('</section>')[0], /exactly once|used correctly|in an addition/, id);
+  // Every word the old copy explained has its place in the glossary.
+  const glossary = fs.readFileSync(path.join(ROOT, 'glossary/index.html'), 'utf8');
+  for (const term of ['Target', 'Daily', 'Practice', 'Power Dice', 'Easy', 'Challenge', 'Expert', 'Perfect Solve', 'Puzzle Piece', 'Blitz Colosseum', 'Solo Blitz', 'Blitz Battle', 'Battle Friends', 'Podium', 'Streak']) assert.ok(glossary.includes(`<dt>${term}</dt>`), term);
+  assert.match(glossary, /Valid Solve/);
+});
+
+test('leaving a Daily is described the same way everywhere: the clock runs on, you can come back, giving up ends it', () => {
+  const said = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+/g, ' ');
+  assert.match(said('daily-math-puzzle/index.html'), /If you leave partway, the clock keeps running, and you can come back and carry on until the time is up\. Giving up ends that Daily/);
+  assert.match(said('llms.txt'), /leaves partway can come back and carry on until the time is up; giving up ends that Daily/);
+  for (const f of fs.readdirSync(ROOT, { recursive: true }).map(String).filter((x) => /\.(html|txt)$/.test(x))) assert.doesNotMatch(said(f), /quit partway|if you (quit|leave)[^.]*\b(is over|forfeits?|ends)\b/i, f);
 });
 
 test('"HiiPointe Games presents" sits right above the big Pipdle name, outside the h1', () => {

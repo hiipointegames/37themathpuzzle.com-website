@@ -62,6 +62,22 @@ test('prices, renewal, cancelling and the welcome gift are stated, and match the
   assert.ok(!/<form|<input/.test(html), 'nothing can be bought or typed here');
 });
 
+test('ads: true today, true if the website ever gets them, and never the first thing said', () => {
+  assert.match(text, /The free iPhone and Android apps show ads/);
+  assert.match(text, /This website has no ads today\. If that changes, Premium will remove them here too\./);
+  assert.match(text, /Ads in the phone apps\s+Yes\s+None/);
+  assert.doesNotMatch(text, /no ads, anywhere|ads are gone|if ads still show|without ads/i);
+  assert.ok(text.indexOf('No ads in the phone apps') > text.indexOf('A gold star by your name'), 'after replays, Deep Stats and the looks');
+  assert.doesNotMatch(html.match(/<title>.*<\/title>/)[0] + html.match(/<p class="lede">.*?<\/p>/)[0], /\bads\b/i);
+  assert.match(read('index.html'), /This website has no ads today\. If that changes, Premium will remove them here too\./);
+  assert.doesNotMatch(read('index.html') + read('llms.txt'), /no ads, anywhere|ad supported/i);
+});
+
+test('refunds: Apple decides its own, and we may help with Google Play, on this page and in the terms', () => {
+  for (const t of [text, read('terms.html').replace(/\s+/g, ' ')]) assert.match(t, /Apple decides refunds for App Store purchases/);
+  assert.doesNotMatch(read('terms.html'), /cannot issue them/);
+});
+
 test('without the script a visitor sees the visitor page, and the script-only parts are hidden, not empty', () => {
   assert.match(html, /<body data-as="visitor">/);
   for (const [, attrs, who, rest] of html.matchAll(/<\w+([^>]*) data-for="([^"]+)"([^>]*)>/g)) assert.strictEqual(/ hidden/.test(attrs + rest), !who.split(' ').includes('visitor'), who);
