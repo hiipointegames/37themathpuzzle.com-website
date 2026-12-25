@@ -177,3 +177,10 @@ test('until our fonts arrive, a stand-in of the same size holds their place, so 
     }
   }
 });
+
+// For pictures the nightly check only tells us; people do the removing (app repo, 20261224010000_account_forget.sql).
+test('the privacy page does not promise that leftovers go by themselves', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8').replace(/\s+/g, ' ');
+  assert.ok(!text.includes('is removed by a daily check'));
+  assert.ok(text.includes('A daily check looks for anything that slips through, and we remove it.'));
+});
