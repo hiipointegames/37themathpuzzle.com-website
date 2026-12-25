@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pipdle | Free Daily Dice Math Puzzle Game for iPhone and Android</title>
+<title>Pipdle | Free Daily Dice Math Puzzle Game, Play Online</title>
 <link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/home.css">
+<script src="/js/report.js" defer></script>
 <script src="/js/home.js" defer></script>
+<script src="/js/practice-rules.js" defer></script>
+<script src="/js/practice.js" defer></script>
 <meta name="description" content="Pipdle is a free daily math puzzle: roll 7 dice and combine them to hit the target number.">
 <link rel="canonical" href="https://www.pipdle.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="google-adsense-account" content="ca-pub-6906001828646372">
-<meta name="theme-color" content="#06070d">
+<meta name="theme-color" content="#0a0620">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="HiiPointe Games LLC">
 <meta name="apple-itunes-app" content="app-id=6762534650">
@@ -39,7 +42,8 @@
     {
       "@type": [
         "VideoGame",
-        "MobileApplication"
+        "MobileApplication",
+        "WebApplication"
       ],
       "@id": "https://www.pipdle.com/#app",
       "name": "Pipdle",
@@ -53,10 +57,11 @@
         "Math"
       ],
       "gamePlatform": [
+        "Web browser",
         "iOS",
         "Android"
       ],
-      "operatingSystem": "iOS, Android",
+      "operatingSystem": "Any (web browser), iOS, Android",
       "playMode": [
         "SinglePlayer",
         "MultiPlayer"
@@ -139,7 +144,7 @@
         "@id": "https://www.pipdle.com/#webpage"
       },
       "datePublished": "2026-04-01",
-      "dateModified": "2026-12-07"
+      "dateModified": "2026-12-23"
     },
     {
       "@type": "HowTo",
@@ -213,94 +218,7 @@
       "primaryImageOfPage": "https://www.pipdle.com/app-icon.jpg",
       "inLanguage": "en",
       "datePublished": "2026-04-01",
-      "dateModified": "2026-12-07"
-    },
-    {
-      "@type": "DefinedTermSet",
-      "@id": "https://www.pipdle.com/#glossary",
-      "name": "Pipdle glossary",
-      "hasDefinedTerm": [
-        {
-          "@type": "DefinedTerm",
-          "name": "Target",
-          "description": "The number your equation must equal. Pipdle generates a new target for every puzzle."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Daily",
-          "description": "The timed, once-a-day puzzle for a mode. Easy, Challenge and Expert each have one, with its own dice, target, podium, Global Leaderboard and streak. Every player gets the same Daily."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Practice",
-          "description": "The untimed, unlimited version of each mode. Every roll has new dice and a new target. Practice does not post to the leaderboards."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Power Dice",
-          "description": "The three coloured dice in Challenge and Expert. Green goes in an addition or subtraction, blue in a multiplication or division, and red in an exponent."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Easy",
-          "description": "Seven white dice and no Power Dice. Any equation using all seven that equals the target wins."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Challenge",
-          "description": "Four white dice plus three Power Dice. At least one Power Die must be used correctly."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Expert",
-          "description": "Four white dice plus three Power Dice. All three must be used correctly, and the red die must be the power."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Valid Solve",
-          "description": "An equation that uses all seven dice, equals the target and meets the Power Dice rule of its mode."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Perfect Solve",
-          "description": "A solve with all three Power Dice used correctly. Required in Expert; a bonus in Challenge."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Puzzle Piece",
-          "description": "A collectable reward from the Dailies: one for a Perfect Solve on the Challenge Daily, two for a very fast Expert Daily."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Blitz Colosseum",
-          "description": "The speed arena, home to Solo Blitz and Blitz Battle."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Solo Blitz",
-          "description": "Single-player speed rounds of one to ten minutes against your own best times."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Blitz Battle",
-          "description": "A 1-v-1 speed race against a friend. Both players get the same dice and target every round."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Battle Friends",
-          "description": "Head-to-head play against a friend you have added in the game."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Podium",
-          "description": "The three fastest solves of the day for a mode's Daily."
-        },
-        {
-          "@type": "DefinedTerm",
-          "name": "Streak",
-          "description": "The number of days in a row you have solved a mode's Daily."
-        }
-      ]
+      "dateModified": "2026-12-23"
     }
   ]
 }
@@ -308,36 +226,72 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
 
-<header class="topbar">
-  <a class="brand" href="/" aria-label="Pipdle home"><img src="/icon-192.png" width="36" height="36" alt=""><b>PIPDLE</b></a>
-  <nav class="pill" aria-label="Sections">
-    <a href="#how">How to play</a>
-    <a href="#modes">Modes</a>
-    <a href="#examples">Examples</a>
-    <a href="#faq">FAQ</a>
-    <a class="play" href="#download">Get the game</a>
-  </nav>
+<header class="bar">
+  <div class="top"><a href="/" aria-label="Pipdle home"><img src="/img/logo.svg" alt="" width="112" height="46"></a><a class="big" href="/game">Play today</a></div>
+  <nav class="chips" aria-label="On this page"><ul>
+    <li><a href="#how">How to play</a></li>
+    <li><a href="#modes">Modes</a></li>
+    <li><a href="#power">Power Dice</a></li>
+    <li><a href="#examples">Examples</a></li>
+    <li><a href="#daily">Dailies</a></li>
+    <li><a href="#friends">Friends</a></li>
+    <li><a href="#who">Who it’s for</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#learn">Guides</a></li>
+    <li><a href="#premium">Premium</a></li>
+    <li><a href="#what">About</a></li>
+  </ul></nav>
+  <div class="prog" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-<section class="hero" aria-labelledby="title">
-  <canvas id="pips" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="presents"><a href="https://www.hiipointegames.com">HiiPointe Games</a> presents</p>
-    <h1 id="title">Pipdle<span class="tag">The free daily dice math puzzle</span></h1>
-    <p class="hero-lead">Pipdle is a free daily math puzzle: roll 7 dice and combine them to hit the target number. <strong>Every puzzle rolls a brand-new target</strong>, so no two games are the same. Three new Daily puzzles every day, free on iPhone and Android.</p>
-    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> from 25 ratings on the App Store</p>
-    <div class="cta-row">
+<div class="first" id="top"><div class="sheet">
+  <div>
+    <h1>The daily dice math puzzle</h1>
+    <p class="sub">Warm up here: use all seven dice, once each, to reach the target.</p>
+    <div class="tgt"><img src="/img/ring.webp" alt="" width="250" height="250"><div>Target<span class="tnum" id="t">28</span></div></div>
+    <!-- Practice puzzle: js/practice.js. The first roll is written here so it shows at once. -->
+    <div class="board" id="board" role="group" aria-label="Practice puzzle">
+      <div class="row7" id="dice"><button type="button" class="pd" data-n="4" aria-label="Die showing 4"></button><button type="button" class="pd" data-n="4" aria-label="Die showing 4"></button><button type="button" class="pd" data-n="4" aria-label="Die showing 4"></button><button type="button" class="pd" data-n="1" aria-label="Die showing 1"></button><button type="button" class="pd" data-n="1" aria-label="Die showing 1"></button><button type="button" class="pd" data-n="3" aria-label="Die showing 3"></button><button type="button" class="pd" data-n="2" aria-label="Die showing 2"></button></div>
+      <div class="eq7" id="eq" role="group" aria-label="Your equation"><em>Your equation goes here</em></div>
+      <p class="msg" id="msg" aria-live="polite">Good first move: 4 × 4 makes 16.</p>
+      <div id="on">
+        <div class="row7" id="ops"><button type="button" class="op" aria-label="plus">+</button><button type="button" class="op" aria-label="minus">−</button><button type="button" class="op" aria-label="times">×</button><button type="button" class="op" aria-label="divided by">÷</button><button type="button" class="op" aria-label="to the power of">^</button><button type="button" class="op" aria-label="open parenthesis">(</button><button type="button" class="op" aria-label="close parenthesis">)</button></div>
+        <div class="acts"><button type="button" class="act" id="undo">Undo</button><button type="button" class="act" id="clear">Clear</button><button type="button" class="act" id="hint">Hint</button><button type="button" class="act" id="skip">Skip</button></div>
+      </div>
+      <div id="won" class="acts" hidden><a class="big" href="/game">Play today’s puzzle</a><button type="button" class="act" id="next">Another practice roll</button></div>
+      <p id="off" class="off" hidden>The practice puzzle did not load. <a class="big" href="/game">Play the Daily</a></p>
+      <noscript><p class="off">The practice puzzle needs JavaScript. The rules and solved examples are below.</p></noscript>
+    </div>
+  </div>
+  <aside class="side" aria-label="Today’s puzzles">
+    <h2>Today’s puzzles</h2>
+    <div class="day easy"><img src="/img/terra-s.webp" alt="" loading="lazy" width="112" height="112"><div><h3>Easy</h3><p>Seven white dice. Hit the target any way you like.</p><a href="/game?daily=easy" aria-label="Play Easy">Play</a></div></div>
+    <div class="day challenge"><img src="/img/ember-s.webp" alt="" loading="lazy" width="112" height="112"><div><h3>Challenge</h3><p>Three colored dice. Follow the rule for at least one.</p><a href="/game?daily=challenge" aria-label="Play Challenge">Play</a></div></div>
+    <div class="day expert"><img src="/img/titan-s.webp" alt="" loading="lazy" width="112" height="112"><div><h3>Expert</h3><p>Follow all three color rules in one equation.</p><a href="/game?daily=expert" aria-label="Play Expert">Play</a></div></div>
+    <p>Everyone gets the same dice and the same target. The fastest times take the podium.</p>
+  </aside>
+</div>
+<a class="scroll-cue" href="#galaxy"><span class="cue-label">Scroll</span><i aria-hidden="true"></i></a></div>
+
+<div class="gal" id="galaxy"><div class="pin"><canvas id="pips" aria-hidden="true"></canvas><div class="say">
+  <p class="presents"><a href="https://www.hiipointegames.com">HiiPointe Games</a> presents</p>
+  <p class="nm">Pipdle</p>
+  <p class="tg">The free daily dice math puzzle</p>
+  <p class="hero-lead">Pipdle is a free daily math puzzle: roll 7 dice and combine them to hit the target number. <strong>Every puzzle rolls a brand-new target</strong>, so no two games are the same. Three new Daily puzzles every day, free right here in your browser, on iPhone and on Android.</p>
+  <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> from 25 ratings on the App Store</p>
+  <div class="cta-row">
       <a class="store-btn" href="https://apps.apple.com/app/id6762534650" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.05 12.04c-.03-3.02 2.47-4.47 2.58-4.54-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.64 1.1-4.58 1.1-.95 0-2.4-1.08-3.95-1.05-2.03.03-3.9 1.18-4.94 3-2.11 3.66-.54 9.08 1.5 12.05 1 1.46 2.19 3.09 3.74 3.03 1.5-.06 2.07-.97 3.88-.97 1.8 0 2.32.97 3.9.94 1.61-.03 2.63-1.47 3.62-2.94 1.14-1.69 1.61-3.33 1.64-3.41-.04-.02-3.15-1.21-3.18-4.8zM14.13 3.36c.82-1 1.38-2.39 1.23-3.78-1.19.05-2.63.79-3.48 1.79-.76.88-1.43 2.29-1.25 3.64 1.33.1 2.68-.67 3.5-1.65z"></path></svg><span><span class="sm">Download on the</span><span class="lg">App Store</span></span></a>
       <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37" rel="noopener"><svg width="24" height="26" viewBox="0 0 24 24"><path fill="#00d9ff" d="M3.6 2.3C3.3 2.6 3.1 3 3.1 3.6v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2z"></path><path fill="#ffd400" d="M16.3 15.7L13 12.5v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.6 0 2.3l-3.9 2.1z"></path><path fill="#ff3333" d="M16.4 15.6L13 12.4 3.6 21.7c.4.4 1 .4 1.7.1l11.1-6.2"></path><path fill="#00f076" d="M16.4 9.1L5.3 2.9c-.7-.4-1.3-.3-1.7.1L13 12.4z"></path></svg><span><span class="sm">Get it on</span><span class="lg">Google Play</span></span></a>
     </div>
-    <p class="free-note">Free to download. Free to play. No subscription needed.</p>
+  <p class="free-note">Free to download. Free to play. No subscription needed.</p>
+</div></div></div>
 
-    <a class="scroll-cue" href="#how"><span class="cue-label">Scroll</span><i aria-hidden="true"></i></a>
-  </div>
-</section>
-
+<div class="rel">
+<img class="flt right" src="/img/h-red.webp" alt="" loading="lazy" width="150" height="150" data-s="0.22" data-r="40" style="top:30%">
 <section class="block" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <p class="eyebrow">How to play</p>
@@ -345,21 +299,25 @@
     <p class="answer">Roll seven dice, read the target number, and build one equation that uses all seven dice exactly once and equals the target. That is the whole game. The modes add Power Dice rules on top.</p>
     <div class="grid g3">
       <div class="card"><span class="num">Step 1</span><h3>Roll the dice and get a target</h3><p>Every puzzle deals seven dice and generates its own target number. Roll again in Practice and you get new dice and a new target.</p></div>
-      <div class="card"><span class="num">Step 2</span><h3>Build an equation that hits it</h3><p>Use all seven dice once each with +, −, ×, ÷, exponents and parentheses. The game works it out in the order of operations and tells you instantly if you have hit the target.</p></div>
+      <div class="card"><span class="num">Step 2</span><h3>Build an equation that hits it</h3><p>Use all seven dice once each with +, −, ×, ÷, exponents and parentheses. The game works it out in the order of operations (PEMDAS, BODMAS, BIDMAS or GEMDAS) and tells you instantly if you have hit the target.</p></div>
       <div class="card"><span class="num">Step 3</span><h3>Beat the clock and the leaderboard</h3><p>The three Dailies are timed. Your solve time goes on that mode's podium and Global Leaderboard and keeps your streak alive.</p></div>
     </div>
   </div>
 </section>
+</div>
 
+<div class="rel">
+<img class="flt left" src="/img/h-green.webp" alt="" loading="lazy" width="150" height="150" data-s="0.3" data-r="-50" style="top:24%">
+<img class="flt right" src="/img/h-white2.webp" alt="" loading="lazy" width="150" height="150" data-s="0.18" data-r="60" style="top:62%">
 <section class="block" id="modes" aria-labelledby="modes-h">
   <div class="wrap">
     <p class="eyebrow">Game modes</p>
     <h2 id="modes-h">What are the game modes in Pipdle?</h2>
     <p class="answer">Pipdle has three modes: Easy, Challenge and Expert. They all use seven dice and a random target. What changes is how many of the three Power Dice you must use correctly. Easy needs none, Challenge needs one, and Expert needs all three.</p>
     <div class="grid g3">
-      <div class="card easy"><span class="num">Mode 1</span><h3 class="m-easy">Easy</h3><p>Seven white dice and no Power Dice. Use all seven to reach the target and you win. The best place to start.</p><p class="win"><b>To win:</b> any equation that uses all 7 dice and equals the target.</p></div>
-      <div class="card challenge"><span class="num">Mode 2</span><h3 class="m-challenge">Challenge</h3><p>Four white dice plus three coloured Power Dice. Use any one of the three Power Dice correctly and the solve counts. Using all three correctly is a Perfect Solve, and on the Challenge Daily it earns a Puzzle Piece.</p><p class="win"><b>To win:</b> hit the target with at least 1 of the 3 Power Dice used correctly.</p></div>
-      <div class="card expert"><span class="num">Mode 3</span><h3 class="m-expert">Expert</h3><p>The same dice as Challenge with the strictest rule: every Power Dice rule must be met, and the red die must be the exponent itself, not the base.</p><p class="win"><b>To win:</b> hit the target with all 3 Power Dice used correctly, a Perfect Solve.</p></div>
+      <div class="card easy"><img class="planet" src="/img/terra.webp" alt="" loading="lazy" width="300" height="220"><span class="num">Mode 1</span><h3 class="m-easy">Easy</h3><p>Seven white dice and no Power Dice. Use all seven to reach the target and you win. The best place to start.</p><p class="win"><b>To win:</b> any equation that uses all 7 dice and equals the target.</p></div>
+      <div class="card challenge"><img class="planet" src="/img/ember.webp" alt="" loading="lazy" width="300" height="220"><span class="num">Mode 2</span><h3 class="m-challenge">Challenge</h3><p>Four white dice plus three colored Power Dice. Use any one of the three Power Dice correctly and the solve counts. Using all three correctly is a Perfect Solve, and on the Challenge Daily it earns a Puzzle Piece.</p><p class="win"><b>To win:</b> hit the target with at least 1 of the 3 Power Dice used correctly.</p></div>
+      <div class="card expert"><img class="planet" src="/img/titan.webp" alt="" loading="lazy" width="300" height="220"><span class="num">Mode 3</span><h3 class="m-expert">Expert</h3><p>The same dice as Challenge with the strictest rule: every Power Dice rule must be met, and the red die must be the exponent itself, not the base.</p><p class="win"><b>To win:</b> hit the target with all 3 Power Dice used correctly, a Perfect Solve.</p></div>
     </div>
     <div class="try" id="try">
       <h3 class="try-title"><span class="m-easy">Easy</span> mode examples</h3>
@@ -368,7 +326,7 @@
           <p>Use all 7 dice once to hit</p>
           <p class="target"><span>Target</span> <b>65</b></p>
         </div>
-        <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
+        <div class="dice" aria-label="The seven dice in this roll"><span class="die" role="img" aria-label="4"></span><span class="die" role="img" aria-label="1"></span><span class="die" role="img" aria-label="6"></span><span class="die" role="img" aria-label="3"></span><span class="die" role="img" aria-label="5"></span><span class="die" role="img" aria-label="4"></span><span class="die" role="img" aria-label="2"></span></div>
         <p class="demo-solution" hidden>One answer: <span class="eq">6 × 5 × 2 + 4 + 4 − 3 × 1 = 65</span></p>
         <div class="demo-actions">
           <button type="button" class="btn primary" data-act="roll">Roll new dice</button>
@@ -384,25 +342,29 @@
         ]</script>
     </div>
     <div class="grid g2">
-      <div class="card"><h3>Daily puzzles and Practice</h3><p>Every mode has one Daily puzzle a day. All players get the same dice and the same target for that mode, the clock runs and cannot be paused, and your time posts to the podium and Global Leaderboard. Practice is untimed and unlimited: every roll brings new dice and a new target, and tapping <em>Roll new dice</em> gives you another.</p></div>
-      <div class="card"><h3>Blitz Colosseum</h3><p>The speed arena. Solo Blitz is a race against the clock and your own best times, in rounds from one to ten minutes. A Blitz Battle is a 1-v-1 race against a friend, and both of you get the same dice and the same target each round, so it is always fair.</p></div>
+      <div class="card"><div class="planet duo"><img src="/img/h-white.webp" alt="" loading="lazy" width="150" height="150"><img src="/img/h-blue.webp" alt="" loading="lazy" width="150" height="150"></div><h3>Daily puzzles and Practice</h3><p>Every mode has one Daily puzzle a day. All players get the same dice and the same target for that mode, the clock runs and cannot be paused, and your time posts to the podium and Global Leaderboard. Practice is untimed and unlimited: every roll brings new dice and a new target, and tapping <em>Roll new dice</em> gives you another.</p></div>
+      <div class="card"><img class="planet" src="/img/colosseum.webp" alt="" loading="lazy" width="300" height="220"><h3>Blitz Colosseum</h3><p>The speed arena. Solo Blitz is a race against the clock and your own best times, in rounds from one to ten minutes. A Blitz Battle is a 1-v-1 race against a friend, and both of you get the same dice and the same target each round, so it is always fair.</p></div>
     </div>
   </div>
 </section>
+</div>
 
 <section class="block" id="power" aria-labelledby="power-h">
   <div class="wrap">
     <p class="eyebrow">The twist</p>
     <h2 id="power-h">What are the Power Dice?</h2>
-    <p class="answer">The Power Dice are the three coloured dice in Challenge and Expert. Each colour has a rule about where it goes in your equation: green in an addition or subtraction, blue in a multiplication or division, and red in an exponent.</p>
+    <p class="answer">The Power Dice are the three colored dice in Challenge and Expert. Each color has a rule about where it goes in your equation: green in an addition or subtraction, blue in a multiplication or division, and red in an exponent.</p>
     <div class="grid g3">
-      <div class="card green"><span class="die green" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><h3>Green: add or subtract</h3><p>The green die must be part of an addition or a subtraction.</p></div>
-      <div class="card blue"><span class="die blue" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><h3>Blue: multiply or divide</h3><p>The blue die must be part of a multiplication or a division.</p></div>
-      <div class="card red"><span class="die red" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><h3>Red: the exponent</h3><p>The red die must be used in an exponent. In Challenge it can be the base or the power; in Expert it must be the power (the small raised number).</p></div>
+      <div class="card green"><span class="die green" role="img" aria-label="3"></span><h3>Green: add or subtract</h3><p>The green die must be part of an addition or a subtraction.</p></div>
+      <div class="card blue"><span class="die blue" role="img" aria-label="6"></span><h3>Blue: multiply or divide</h3><p>The blue die must be part of a multiplication or a division.</p></div>
+      <div class="card red"><span class="die red" role="img" aria-label="5"></span><h3>Red: the exponent</h3><p>The red die must be used in an exponent. In Challenge it can be the base or the power; in Expert it must be the power (the small raised number).</p></div>
     </div>
   </div>
 </section>
 
+<div class="rel">
+<img class="flt right" src="/img/h-blue.webp" alt="" loading="lazy" width="150" height="150" data-s="0.26" data-r="50" style="top:12%">
+<img class="flt left" src="/img/h-red2.webp" alt="" loading="lazy" width="150" height="150" data-s="0.2" data-r="-40" style="top:58%">
 <section class="block" id="examples" aria-labelledby="ex-h">
   <div class="wrap">
     <p class="eyebrow">Worked solves</p>
@@ -412,7 +374,7 @@
 
     <div class="solve">
       <div class="solve-top"><h3 class="mode-title m-easy">Easy<span class="sr-only"> example, target 56</span></h3><p class="target"><span>Target</span> <b>56</b></p></div>
-      <div class="dice" aria-label="Seven white dice: 2, 6, 1, 5, 6, 3, 2"><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
+      <div class="dice" aria-label="Seven white dice: 2, 6, 1, 5, 6, 3, 2"><span class="die" role="img" aria-label="2"></span><span class="die" role="img" aria-label="6"></span><span class="die" role="img" aria-label="1"></span><span class="die" role="img" aria-label="5"></span><span class="die" role="img" aria-label="6"></span><span class="die" role="img" aria-label="3"></span><span class="die" role="img" aria-label="2"></span></div>
       <p class="eqline">6 × 6 + 5 × 3 + 2 + 2 + 1 = 56</p>
       <ol class="steps">
         <li><b>Start</b> 6 × 6 + 5 × 3 + 2 + 2 + 1</li>
@@ -424,7 +386,7 @@
 
     <div class="solve">
       <div class="solve-top"><h3 class="mode-title m-challenge">Challenge<span class="sr-only"> example, target 47</span></h3><p class="target"><span>Target</span> <b>47</b></p></div>
-      <div class="dice" aria-label="Four white dice 6, 4, 2 and 1, a green 3, a blue 5 and a red 2"><span class="die" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die green" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die blue ok" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die red" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
+      <div class="dice" aria-label="Four white dice 6, 4, 2 and 1, a green 3, a blue 5 and a red 2"><span class="die" role="img" aria-label="6"></span><span class="die" role="img" aria-label="4"></span><span class="die" role="img" aria-label="2"></span><span class="die" role="img" aria-label="1"></span><span class="die green" role="img" aria-label="3"></span><span class="die blue ok" role="img" aria-label="5"></span><span class="die red" role="img" aria-label="2"></span></div>
       <p class="eqline"><span class="b ok">5</span> × 6 + <span class="g">3</span> × 4 + 2 + <span class="r">2</span> + 1 = 47</p>
       <ol class="steps">
         <li><b>Start</b> 5 × 6 + 3 × 4 + 2 + 2 + 1</li>
@@ -436,7 +398,7 @@
 
     <div class="solve">
       <div class="solve-top"><h3 class="mode-title m-expert">Expert<span class="sr-only"> example, target 29</span></h3><p class="target"><span>Target</span> <b>29</b></p></div>
-      <div class="dice" aria-label="Four white dice 3, 4, 5 and 1, a green 6, a blue 2 and a red 2"><span class="die" role="img" aria-label="3"><i class="tl"></i><i class="mc"></i><i class="br"></i></span><span class="die" role="img" aria-label="4"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="5"><i class="tl"></i><i class="tr"></i><i class="mc"></i><i class="bl"></i><i class="br"></i></span><span class="die" role="img" aria-label="1"><i class="mc"></i></span><span class="die green ok" role="img" aria-label="6"><i class="tl"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="br"></i></span><span class="die blue ok" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span><span class="die red ok" role="img" aria-label="2"><i class="tl"></i><i class="br"></i></span></div>
+      <div class="dice" aria-label="Four white dice 3, 4, 5 and 1, a green 6, a blue 2 and a red 2"><span class="die" role="img" aria-label="3"></span><span class="die" role="img" aria-label="4"></span><span class="die" role="img" aria-label="5"></span><span class="die" role="img" aria-label="1"></span><span class="die green ok" role="img" aria-label="6"></span><span class="die blue ok" role="img" aria-label="2"></span><span class="die red ok" role="img" aria-label="2"></span></div>
       <p class="eqline">3<sup class="r ok">2</sup> + 4 × <span class="b ok">2</span> + <span class="g ok">6</span> + 5 + 1 = 29</p>
       <ol class="steps">
         <li><b>Start</b> 3² + 4 × 2 + 6 + 5 + 1</li>
@@ -448,6 +410,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <section class="block" id="daily" aria-labelledby="daily-h">
   <div class="wrap">
@@ -462,11 +425,13 @@
     <div class="grid g3">
       <div class="card"><h3>Timed, once a day</h3><p>Each Daily is timed and cannot be paused, with a little over 15 minutes on the clock. Most players finish in a few minutes, and the fastest times are often under a minute.</p></div>
       <div class="card"><h3>Podium and leaderboards</h3><p>Each mode has its own daily podium of the three fastest solves and its own Global Leaderboard, which tracks how you compare over time.</p></div>
-      <div class="card"><h3>Streaks</h3><p>Solve a mode's Daily every day to keep that mode's streak alive. Three modes means three streaks to protect.</p></div>
+      <div class="card"><h3>Streaks</h3><p>Solve at least one Daily a day and your day streak keeps growing. Each mode also keeps a streak of its own.</p></div>
     </div>
   </div>
 </section>
 
+<div class="rel">
+<img class="flt left" src="/img/h-white.webp" alt="" loading="lazy" width="150" height="150" data-s="0.24" data-r="45" style="top:20%">
 <section class="block" id="friends" aria-labelledby="friends-h">
   <div class="wrap">
     <p class="eyebrow">Multiplayer</p>
@@ -479,6 +444,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <section class="block" id="who" aria-labelledby="who-h">
   <div class="wrap">
@@ -488,11 +454,13 @@
     <div class="grid g3">
       <div class="card"><h3>Students</h3><p>Order-of-operations practice that feels like a game. Self-checking, with more than one right answer.</p></div>
       <div class="card"><h3>Adults and puzzlers</h3><p>A daily few-minute habit alongside Wordle, crosswords and sudoku, for anyone who misses being fast with numbers.</p></div>
-      <div class="card"><h3>Teachers and families</h3><p>Free on phones and tablets, and everyone gets the same Daily, so a whole class or family can compare answers.</p></div>
+      <div class="card"><h3>Teachers and families</h3><p>Free on computers, tablets and phones, and everyone gets the same Daily, so a whole class or family can compare answers.</p></div>
     </div>
   </div>
 </section>
 
+<div class="rel">
+<img class="flt right" src="/img/h-green.webp" alt="" loading="lazy" width="150" height="150" data-s="0.2" data-r="50" style="top:10%">
 <section class="block" id="reviews" aria-labelledby="rev-h">
   <div class="wrap">
     <p class="eyebrow">Player reviews</p>
@@ -510,174 +478,94 @@
     </div>
   </div>
 </section>
+</div>
 
+<div class="rel">
+<img class="flt left" src="/img/h-blue.webp" alt="" loading="lazy" width="150" height="150" data-s="0.1" data-r="90" style="top:14%">
+<img class="flt right" src="/img/h-red.webp" alt="" loading="lazy" width="150" height="150" data-s="0.1" data-r="-90" style="top:45%">
+<img class="flt left" src="/img/h-white2.webp" alt="" loading="lazy" width="150" height="150" data-s="0.1" data-r="90" style="top:78%">
 <section class="block" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <p class="eyebrow">Questions</p>
     <h2 id="faq-h">Pipdle FAQ</h2>
-    <p class="answer">Answers to the questions people ask most about Pipdle, all on one page.</p>
-    <nav class="faq-nav" aria-label="FAQ topics">
-      <a href="#faq-start">Getting started</a><a href="#faq-rules">How the game works</a><a href="#faq-compare">Compared to other games</a><a href="#faq-ages">Ages and grade levels</a><a href="#faq-brain">Brain training</a><a href="#faq-tech">For technical minds</a><a href="#faq-home">Parents, teachers and daily players</a>
-    </nav>
-    <h3 class="faq-group" id="faq-start">Getting started</h3>
+    <p class="answer">Quick answers about playing Pipdle.</p>
+    <h3 class="faq-group">Getting started</h3>
     <div class="qa-cols">
-      <div class="qa"><h4>What is Pipdle?</h4><p>Pipdle is a free math puzzle game for iPhone, iPad and Android phones and tablets. You roll seven dice and build one equation that uses every die exactly once and equals a target number, and every puzzle has its own randomly generated target. There are three modes, Easy, Challenge and Expert, each with one timed Daily puzzle a day and unlimited untimed Practice, plus Blitz Colosseum for speed rounds and 1-v-1 battles, a friends list, podiums, Global Leaderboards, streaks, badges and collectable Puzzle Pieces.</p></div>
-      <div class="qa"><h4>Is Pipdle free?</h4><p>Yes. Pipdle is free to download and free to play on every platform, and every Daily stays free. It is supported by ads. An optional Pipdle Premium subscription, bought in the iPhone or Android app, removes ads and adds extras; Apple or Google handles that payment, so we never see card details.</p></div>
-      <div class="qa"><h4>What devices does Pipdle run on?</h4><p>Pipdle is on iPhone and iPad through the App Store, and on Android phones and tablets through Google Play.</p></div>
-      <div class="qa"><h4>What age rating is Pipdle?</h4><p>Pipdle is rated 13+ on both the App Store and Google Play. The content is a dice and arithmetic puzzle with nothing objectionable in it; the rating reflects that the game is ad supported, shows player-chosen usernames on public leaderboards, and is built for teens and adults rather than as a children's product. Younger players are welcome alongside a parent or teacher.</p></div>
-      <div class="qa"><h4>Does Pipdle have ads?</h4><p>Yes. Ads are what keep every mode free. Pipdle Premium, an optional subscription in the app, removes them.</p></div>
-      <div class="qa"><h4>Who made Pipdle?</h4><p>Pipdle was made by HiiPointe Games LLC, an independent game studio in Kansas City.</p></div>
-    </div>
-    <h3 class="faq-group" id="faq-rules">How the game works</h3>
-    <div class="qa-cols">
-      <div class="qa"><h4>How do you play Pipdle?</h4><p>Every puzzle deals you seven dice and a target number. Use every die exactly once, with none left out and none reused, and combine them with addition, subtraction, multiplication, division, exponents and parentheses so the equation equals the target under the order of operations. Easy uses seven white dice. Challenge and Expert use four white dice and three coloured Power Dice: Challenge needs at least one Power Die used correctly, and Expert needs all three.</p></div>
-      <div class="qa"><h4>What is the target number in Pipdle?</h4><p>The target is the number your equation has to equal. Pipdle generates a new one for every puzzle, so the target changes from Daily to Daily, from mode to mode, and with every Practice roll. On a Daily puzzle, every player gets the same target, and in a Blitz Battle both players get the same target each round.</p></div>
-      <div class="qa"><h4>Is the target the same every day?</h4><p>No. Every puzzle has its own randomly generated target. The three Daily puzzles each have their own target, and every Practice roll brings a new one.</p></div>
-      <div class="qa"><h4>What are the Power Dice?</h4><p>Power Dice are the three coloured dice in Challenge and Expert, and each carries a rule. Green must be in an addition or a subtraction, blue must be in a multiplication or a division, and red must be used in an exponent. In Challenge the red die can be the base or the power; in Expert it must be the power. Easy has no Power Dice.</p></div>
-      <div class="qa"><h4>What is the difference between Easy, Challenge and Expert?</h4><p>The number of Power Dice you have to use correctly. Easy has seven white dice and no Power Dice, so any equation that uses all seven and hits the target wins. Challenge adds three Power Dice and needs at least one used correctly. Expert needs all three used correctly, with red as the power. Each mode has its own Daily puzzle, podium, Global Leaderboard and streak.</p></div>
-      <div class="qa"><h4>What is a Perfect Solve?</h4><p>A Perfect Solve uses all three Power Dice correctly in one equation. It is the only way to win Expert, and in Challenge it is a bonus beyond the one Power Die you need, which earns a Puzzle Piece on the Challenge Daily.</p></div>
-      <div class="qa"><h4>How many Daily puzzles are there each day?</h4><p>Three, one for each mode. Easy, Challenge and Expert each get their own seven dice and their own target, so all three are different puzzles. Each one is timed, posts to its own Global Leaderboard and keeps its own streak. Leaving the screen forfeits only that Daily, not the other two.</p></div>
-      <div class="qa"><h4>How do you earn a Puzzle Piece?</h4><p>Puzzle Pieces come from the Dailies. A Perfect Solve on the Challenge Daily earns one, and a very fast solve of the Expert Daily earns two. Practice and Blitz do not earn Puzzle Pieces.</p></div>
-      <div class="qa"><h4>What is Practice mode?</h4><p>Practice is the untimed, unlimited version of each mode. Every Practice roll has new dice and a new target, and tapping Roll new dice gives you another one straight away. Practice solves do not post to the Global Leaderboards.</p></div>
-      <div class="qa"><h4>What is Blitz Colosseum?</h4><p>Blitz Colosseum is the speed arena in Pipdle. Solo Blitz has you racing the clock and your own best times in rounds from one to ten minutes. A Blitz Battle is a 1-v-1 race against a friend, and both players get the same dice and the same target every round, so it is always fair.</p></div>
-      <div class="qa"><h4>Is the Daily puzzle timed, and can I pause it?</h4><p>Yes, it is timed, and no, it cannot be paused. Each Daily gives you a little over 15 minutes, with a 10-second countdown before time runs out. If you would rather play without a clock, every mode has an untimed Practice version.</p></div>
-      <div class="qa"><h4>How long does a Daily puzzle take?</h4><p>Usually a few minutes. The clock allows a little over 15 minutes, but that is a ceiling, not a target, and the fastest times on the daily podium are often under a minute.</p></div>
-      <div class="qa"><h4>What happens if I leave the screen during a Daily?</h4><p>Leaving the gameplay screen forfeits that mode's Daily for the day, and you are shown the solutions. A crash or a phone lock is treated differently: the clock keeps running and you go straight back into the puzzle when you return.</p></div>
-      <div class="qa"><h4>What if I cannot solve the Daily?</h4><p>Use Forfeit &amp; See Solves to reveal the answers. It ends your run for that Daily, but it shows you how the puzzle could have been solved, which is usually more useful than staring at it. New Dailies arrive tomorrow either way.</p></div>
-      <div class="qa"><h4>Is there a leaderboard in Pipdle?</h4><p>Yes. Each mode has a daily podium of the three fastest solves and a Global Leaderboard on the Stats page that tracks how you compare over time.</p></div>
-      <div class="qa"><h4>Does Pipdle have a daily streak?</h4><p>Yes. Solving a mode's Daily every day keeps that mode's streak alive, so there are three streaks to protect.</p></div>
-      <div class="qa"><h4>Can you play Pipdle with friends?</h4><p>Yes. Add friends, challenge them head to head in Battle Friends, race them 1-v-1 in a Blitz Battle, and see each other on the leaderboards. The Dailies are shared too: everyone gets the same dice and target, so you can compare answers and times.</p></div>
-    </div>
-    <h3 class="faq-group" id="faq-compare">How Pipdle compares to other games</h3>
-    <div class="qa-cols">
-      <div class="qa"><h4>What is a math Wordle?</h4><p>A math Wordle is a daily puzzle game that borrows Wordle's format and swaps letters for numbers: one shared puzzle a day, the same for every player, with a new one tomorrow. There are two kinds. Deduction games like Nerdle and Mathler hide an equation and ask you to work it out from colour feedback. Construction games like Pipdle hide nothing: they hand you the ingredients, here seven dice and a target, and ask you to build an equation yourself.</p></div>
-      <div class="qa"><h4>What was the first math Wordle game?</h4><p>Nerdle, launched on 20 January 2022. It was invented by London data scientist Richard Mann with his daughter Imogen and built by developer Marcus Tettmar within days. More than a million people in 200 countries were playing within three weeks. Pipdle came later and takes a different approach, but Nerdle created the category.</p></div>
-      <div class="qa"><h4>Is Pipdle like Wordle?</h4><p>In the way most players care about, yes: a daily math puzzle like Wordle, with a shared puzzle each day and a new one tomorrow. The difference is what you do. In Pipdle nothing is hidden; you build your own equation from a roll of seven dice to reach that puzzle's target, and there is usually more than one correct answer. Pipdle is its own game and is not connected to Wordle or The New York Times.</p></div>
-      <div class="qa"><h4>What are the best math games like Wordle?</h4><p>The best-known daily number games are Nerdle, Mathler and Pipdle. Nerdle gives you six guesses at a hidden calculation. Mathler gives you a target number and a hidden equation that makes it. Pipdle gives you seven dice and a new target every puzzle and asks you to build the equation yourself. They exercise different skills, and many players do more than one each morning.</p></div>
-      <div class="qa"><h4>How is Pipdle different from Nerdle?</h4><p>Nerdle is a deduction game: a hidden equation exists and you guess it in six tries with colour feedback. Pipdle is a construction game: nothing is hidden, and you build your own equation from seven dice to reach the target. Nerdle asks what the answer is. Pipdle asks how you can get there, and there is usually more than one way.</p></div>
-      <div class="qa"><h4>Why do people play daily puzzle games?</h4><p>Because they have a hard stop. One puzzle, a few minutes, and you are done until tomorrow, which is the opposite of an endless feed. Everyone gets the same puzzle on the same day, so there is something to compare with friends, and the streak gives you a reason to come back.</p></div>
-      <div class="qa"><h4>What should I play after Wordle?</h4><p>Popular daily companions to Wordle are Connections and the Mini Crossword for words, and Nerdle, Mathler or Pipdle for numbers. Pipdle is the one with dice: a roll of seven and a fresh target, and you construct the equation rather than guess it.</p></div>
-      <div class="qa"><h4>Is Pipdle a dice game?</h4><p>Yes, and that is what makes it unusual. Every round starts with a roll of seven dice. The roll and the target are what you are given, and the puzzle is what you build from them, so no two puzzles feel the same.</p></div>
-      <div class="qa"><h4>Is Pipdle just math flashcards or drills?</h4><p>No. Flashcards ask you to recall an answer that already exists. Pipdle gives you seven dice and a target and asks you to invent a route there, usually with more than one correct answer. The skill it builds is deciding where parentheses and exponents go, not memorising facts.</p></div>
-      <div class="qa"><h4>What are good math games for adults?</h4><p>Adults who want daily mental arithmetic practice usually want something short, repeatable and genuinely hard rather than an app made for children. Pipdle is built for exactly that: three Daily puzzles, seven dice, a new target each time, and a global podium to measure yourself against.</p></div>
-    </div>
-    <h3 class="faq-group" id="faq-ages">Ages and grade levels</h3>
-    <div class="qa-cols">
-      <div class="qa"><h4>What are good free math games for students?</h4><p>The ones students keep opening are free, take a few minutes, and feel like a puzzle instead of a test. Pipdle is built that way: seven dice and a target, which is order-of-operations practice in disguise, and it is self-checking, so a wrong order gives the wrong number straight away. It is free on phones and tablets, and Easy Practice drops the clock and the Power Dice for students still finding their footing.</p></div>
-      <div class="qa"><h4>What are good math games for 5th graders?</h4><p>5th grade is where parentheses and the order of operations are introduced in the US Common Core State Standards for Mathematics, under standard 5.OA.A.1, which is exactly the skill Pipdle uses. Pipdle is rated 13+, so at this age it works best as a teacher-led or family activity on a shared screen. Easy is the right setting: seven white dice, no Power Dice, and no clock in Practice.</p></div>
-      <div class="qa"><h4>What are good math games for 6th graders?</h4><p>Whole-number exponents arrive in 6th grade under Common Core standard 6.EE.A.1, which is when all three Power Dice rules become playable. A 6th grader has every tool the full game asks for. With the 13+ rating, it suits classroom or family play with an adult present.</p></div>
-      <div class="qa"><h4>What are good math games for 7th graders and middle school?</h4><p>By 7th grade most students know the order of operations, so the interesting part of Pipdle becomes speed and landing a Perfect Solve. One shared Daily means a whole class solves the identical puzzle, which makes it a natural warm-up or running competition, and the podium, streaks and Blitz Colosseum give students something to compete over.</p></div>
-      <div class="qa"><h4>Is Pipdle too hard for younger kids?</h4><p>The math is not the barrier; the rating is. Easy has no Power Dice and no exponents are required, and its Practice version has no clock, so a younger player can just hunt for a way to the target with +, −, × and ÷. Because Pipdle is rated 13+, under-13s should play alongside an adult.</p></div>
-    </div>
-    <h3 class="faq-group" id="faq-brain">Brain training and staying sharp</h3>
-    <div class="qa-cols">
-      <div class="qa"><h4>What games keep your brain sharp as you get older?</h4><p>People usually reach for activities that are effortful and easy to repeat: crosswords, sudoku, chess, learning a language, and daily number puzzles like Pipdle. Pipdle adds arithmetic under light time pressure and a reason to come back tomorrow. It is a puzzle game, not a medical product, and works best as one small habit alongside exercise, sleep and staying social.</p></div>
-      <div class="qa"><h4>Are brain games good for people with dementia?</h4><p>We will not claim Pipdle prevents, slows or treats dementia, because the evidence does not support that for any puzzle game. Reviews find computer brain training may give modest gains on the trained skill, but there is very little evidence it prevents dementia. If you are worried about memory or thinking, please talk to a doctor. Some families do enjoy the Daily together as a shared routine.</p></div>
-      <div class="qa"><h4>Is Pipdle a good game for seniors?</h4><p>Many daily players are well past school age. Nothing in Pipdle depends on quick reflexes or fine motor control, every mode has an untimed Practice version, and it plays well on a tablet if a phone screen feels small.</p></div>
-      <div class="qa"><h4>Does playing Pipdle make you better at math?</h4><p>It gives you repeated, self-checking practice at the order of operations, and players report getting faster at that. It will not teach you new mathematics, and we do not claim mental-arithmetic speed carries over to unrelated skills, because the research on that is weak. It is a puzzle game that exercises something useful.</p></div>
-      <div class="qa"><h4>Does Pipdle help with mental math?</h4><p>Pipdle is built on repeated order-of-operations practice against the clock, the kind of repetition that builds arithmetic speed. Players regularly say their mental math gets faster after a few weeks of daily play.</p></div>
-    </div>
-    <h3 class="faq-group" id="faq-tech">For engineers and technical minds</h3>
-    <div class="qa-cols">
-      <div class="qa"><h4>What are good games for engineers?</h4><p>Engineers tend to like games with clean rules and a search space worth exploring: chess, Go, sudoku, programming puzzles, Factorio, and daily number games like Nerdle, Mathler and Pipdle. Pipdle fits: seven dice, a target that changes every puzzle, and a few constraints that make the search interesting.</p></div>
-      <div class="qa"><h4>Is there a puzzle game based on constraint solving?</h4><p>Pipdle is a small constraint satisfaction problem dressed as a game. You get seven operands, each used exactly once, the operators +, −, ×, ÷, exponents and parentheses, and a target. Challenge and Expert add placement constraints: green in an additive operation, blue in a multiplicative one, red in an exponent. Challenge needs one of the three satisfied; Expert needs all three, with red as the power. There is usually more than one solution, and the question is which one you find first.</p></div>
-      <div class="qa"><h4>What is a good app to keep mental arithmetic sharp when you use a calculator all day?</h4><p>This is one of the most common reasons adults pick up Pipdle. Years of spreadsheets and calculators mean the arithmetic muscle goes unused, and speed is the first thing to go. Pipdle is a short daily rep, and Solo Blitz rounds run from one to ten minutes, so a session fits into a build or a coffee queue.</p></div>
-    </div>
-    <h3 class="faq-group" id="faq-home">For parents, teachers and daily players</h3>
-    <div class="qa-cols">
-      <div class="qa"><h4>Is Pipdle a good math game for kids?</h4><p>Pipdle is rated 13+, so it is built for teens and adults rather than young children playing alone. The math itself is within reach of younger students: Easy has seven white dice and no Power Dice, and its Practice version has no clock. For under-13s it works best with an adult, as a family activity or a teacher-led exercise on a shared screen.</p></div>
-      <div class="qa"><h4>What is a fun math game for a kid who hates worksheets?</h4><p>Kids usually reject math practice because it feels like being tested. Pipdle works the other way round: a puzzle with more than one right answer, so there is no single response to get marked wrong, and a new roll and a new target every time. Most kids who like it describe it as a game they beat, not homework they finished.</p></div>
-      <div class="qa"><h4>What is a good game to practice PEMDAS or order of operations?</h4><p>Pipdle is built directly on the order of operations. Every puzzle allows +, −, ×, ÷, exponents and parentheses, and you cannot hit the target unless you control the order they are applied in. The game checks your equation instantly, so a wrong order shows up straight away. The rule has different names: PEMDAS in the US, BODMAS or BIDMAS in the UK, India and Australia, BEDMAS in Canada, and GEMDAS in some newer US classrooms. They all describe the same rule, and Pipdle works the same wherever you learned it.</p></div>
-      <div class="qa"><h4>What are good free math games for teachers?</h4><p>Teachers need something free that students will actually open. Pipdle is free on iPhone, iPad and Android, with no subscription needed. Every player gets the same Daily, so a whole class can work the same puzzle and compare different routes to the target, which makes a good five-minute warm-up. A new puzzle appears every day, including over the summer.</p></div>
-      <div class="qa"><h4>Is Pipdle good for homeschool or classroom use?</h4><p>Yes. It gives self-checking order-of-operations practice, and because everyone gets the same Daily, a class or family can compare solutions to the identical puzzle. Easy removes the Power Dice rules for students still learning the basics.</p></div>
-      <div class="qa"><h4>Is Pipdle better screen time than scrolling?</h4><p>Every family decides that for itself, but the difference is real: the Dailies have an end. Solve them and you are done, with no infinite feed and no autoplay.</p></div>
-      <div class="qa"><h4>Is Pipdle good for family game night?</h4><p>Yes. Everyone gets the same Daily dice and target, so a grandparent and a grandchild in different states can compare answers and times on the same puzzle. Easy lets a younger player join in, and Battle Friends gives you a head-to-head winner.</p></div>
+      <div class="qa"><h4>Is Pipdle free?</h4><p>Yes. Pipdle is free to play in your browser and free to download on every platform, and every Daily stays free. The phone apps show ads. An optional Pipdle Premium subscription, bought in the iPhone or Android app, adds extras and removes those ads; Apple or Google handles that payment, so we never see card details.</p></div>
+      <div class="qa"><h4>Does Pipdle have ads?</h4><p>The phone apps do. Ads are what keep every mode free, and Pipdle Premium, an optional subscription, removes them. There are no ads on this website today. If that changes, Premium will remove them here too.</p></div>
+      <div class="qa"><h4>What devices does Pipdle run on?</h4><p>You can play in your web browser on this website, on a computer, tablet or phone. It is also a free app: on iPhone and iPad through the App Store, and on Android phones and tablets through Google Play.</p></div>
+      <div class="qa"><h4>What age rating is Pipdle?</h4><p>Pipdle is rated 13+ on both the App Store and Google Play. It is made for players aged 13 and up: the phone apps show ads, and there are player-chosen usernames on public leaderboards. The puzzle itself is dice and arithmetic, with nothing objectionable in it.</p></div>
       <div class="qa"><h4>What if I am bad at math?</h4><p>Pipdle is arithmetic, not algebra, and there is almost always more than one correct answer, so it rewards experimenting more than knowing. Easy Practice removes the clock and the Power Dice entirely, so you can take as long as you like.</p></div>
-      <div class="qa"><h4>Is Pipdle good for a commute?</h4><p>Yes. A Daily takes a few minutes, needs no sound and works one-handed. Solo Blitz is shorter still if you only have a moment.</p></div>
+      <div class="qa"><h4>Is Pipdle like Wordle?</h4><p>In the way most players care about, yes: a daily math puzzle like Wordle, with a shared puzzle each day and a new one tomorrow. The difference is what you do. In Pipdle nothing is hidden; you build your own equation from a roll of seven dice to reach that puzzle's target, and there is usually more than one correct answer. Pipdle is its own game and is not connected to Wordle or The New York Times.</p></div>
+    </div>
+    <h3 class="faq-group">The Dailies</h3>
+    <div class="qa-cols">
+      <div class="qa"><h4>How many Dailies are there, and when do new ones arrive?</h4><p>Three a day, one each for Easy, Challenge and Expert, and all three are different puzzles. New ones arrive at midnight US Central time. Giving up on one does not touch the other two.</p></div>
+      <div class="qa"><h4>Is the Daily puzzle timed, and can I pause it?</h4><p>Yes, it is timed, and no, it cannot be paused. Each Daily gives you a little over 15 minutes, with a 10-second countdown before time runs out. If you would rather play without a clock, every mode has an untimed Practice version.</p></div>
+      <div class="qa"><h4>What happens if I leave the screen during a Daily?</h4><p>The clock keeps running, but your try is not lost. Come back before the time is up, open the same Daily and carry on. Only giving up, or running out of time, ends it for the day.</p></div>
+      <div class="qa"><h4>What if I cannot solve the Daily?</h4><p>Press Give up to see how it could be done (in the phone apps the button says Forfeit &amp; See Solves). It ends your run for that Daily, but it shows you how the puzzle could have been solved, which is usually more useful than staring at it. New Dailies arrive tomorrow either way.</p></div>
+      <div class="qa"><h4>Does Pipdle have a daily streak?</h4><p>Yes. Your day streak grows every day you solve at least one Daily, whichever mode it is. Each mode also keeps its own streak, which grows when you solve that mode's Daily every day.</p></div>
+      <div class="qa"><h4>How do you earn a Puzzle Piece?</h4><p>Puzzle Pieces come from the Dailies. A Perfect Solve on the Challenge Daily earns one, and a very fast solve of the Expert Daily earns two. Practice and Blitz do not earn Puzzle Pieces.</p></div>
     </div>
   </div>
 </section>
-
-<section class="block" id="glossary" aria-labelledby="gl-h">
-  <div class="wrap">
-    <p class="eyebrow">Glossary</p>
-    <h2 id="gl-h">What do the terms in Pipdle mean?</h2>
-    <dl class="gloss">
-      <div><dt>Target</dt><dd>The number your equation must equal. Pipdle generates a new target for every puzzle.</dd></div>
-      <div><dt>Daily</dt><dd>The timed, once-a-day puzzle for a mode. Easy, Challenge and Expert each have one, with its own dice, target, podium, Global Leaderboard and streak. Every player gets the same Daily.</dd></div>
-      <div><dt>Practice</dt><dd>The untimed, unlimited version of each mode. Every roll has new dice and a new target. Practice does not post to the leaderboards.</dd></div>
-      <div><dt>Power Dice</dt><dd>The three coloured dice in Challenge and Expert. Green goes in an addition or subtraction, blue in a multiplication or division, and red in an exponent.</dd></div>
-      <div><dt>Easy</dt><dd>Seven white dice and no Power Dice. Any equation using all seven that equals the target wins.</dd></div>
-      <div><dt>Challenge</dt><dd>Four white dice plus three Power Dice. At least one Power Die must be used correctly.</dd></div>
-      <div><dt>Expert</dt><dd>Four white dice plus three Power Dice. All three must be used correctly, and the red die must be the power.</dd></div>
-      <div><dt>Valid Solve</dt><dd>An equation that uses all seven dice, equals the target and meets the Power Dice rule of its mode.</dd></div>
-      <div><dt>Perfect Solve</dt><dd>A solve with all three Power Dice used correctly. Required in Expert; a bonus in Challenge.</dd></div>
-      <div><dt>Puzzle Piece</dt><dd>A collectable reward from the Dailies: one for a Perfect Solve on the Challenge Daily, two for a very fast Expert Daily.</dd></div>
-      <div><dt>Blitz Colosseum</dt><dd>The speed arena, home to Solo Blitz and Blitz Battle.</dd></div>
-      <div><dt>Solo Blitz</dt><dd>Single-player speed rounds of one to ten minutes against your own best times.</dd></div>
-      <div><dt>Blitz Battle</dt><dd>A 1-v-1 speed race against a friend. Both players get the same dice and target every round.</dd></div>
-      <div><dt>Battle Friends</dt><dd>Head-to-head play against a friend you have added in the game.</dd></div>
-      <div><dt>Podium</dt><dd>The three fastest solves of the day for a mode's Daily.</dd></div>
-      <div><dt>Streak</dt><dd>The number of days in a row you have solved a mode's Daily.</dd></div>
-    </dl>
-  </div>
-</section>
+</div>
 
 <section class="block" id="learn" aria-labelledby="learn-h">
   <div class="wrap">
     <p class="eyebrow">Read more</p>
-    <h2 id="learn-h">Guides and articles</h2>
+    <h2 id="learn-h">Guides</h2>
+    <p class="answer">Met a word you don’t know? Every Pipdle term is in the <a href="/glossary/">glossary</a>.</p>
     <div class="grid g3 links">
-      <a href="/blog/"><div class="card"><b>The blog</b><p>How daily number puzzles began, PEMDAS around the world, and more.</p></div></a>
-      <a href="/wordle-for-math/"><div class="card"><b>Is there a Wordle for math?</b><p>How Pipdle compares with Nerdle, Mathler and Wordle.</p></div></a>
-      <a href="/order-of-operations/"><div class="card"><b>Order of operations practice</b><p>PEMDAS, BODMAS, BIDMAS and BEDMAS explained with worked examples.</p></div></a>
-      <a href="/math-games-for-kids/"><div class="card"><b>For kids, students and classrooms</b><p>By grade level, plus how teachers and homeschoolers use it.</p></div></a>
-      <a href="/daily-math-puzzle/"><div class="card"><b>The daily math puzzle</b><p>How the Daily puzzles work and why the daily format sticks.</p></div></a>
-      <a href="/mental-math-practice/"><div class="card"><b>Mental math practice</b><p>For adults and engineers who use a calculator all day.</p></div></a>
+      <a href="/how-to-solve-pipdle/"><div class="card"><b>How to solve any Pipdle</b><p>A method that works on every roll.</p></div></a>
+      <a href="/power-dice/"><div class="card"><b>Power Dice</b><p>What each color needs, with examples.</p></div></a>
+      <a href="/order-of-operations/"><div class="card"><b>The order of operations</b><p>Which part of a sum comes first, and why.</p></div></a>
+      <a href="/wordle-for-math/"><div class="card"><b>Is there a Wordle for math?</b><p>Nerdle, Mathler and Pipdle side by side.</p></div></a>
+      <a href="/mental-math-practice/"><div class="card"><b>Mental math practice</b><p>Five habits that make you quicker with numbers.</p></div></a>
+      <a href="/guides/"><div class="card"><b>All guides</b><p>Powers, daily puzzles, teaching with dice and more.</p></div></a>
     </div>
   </div>
 </section>
 
-<section class="final" id="download" aria-labelledby="dl-h">
-  <h2 id="dl-h">Today's puzzle is waiting.</h2>
-  <p class="lead" style="margin:0 auto">Pipdle is free on iPhone, iPad and Android. Download it and play today's puzzles.</p>
-  <div class="cta-row">
-      <a class="store-btn" href="https://apps.apple.com/app/id6762534650" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.05 12.04c-.03-3.02 2.47-4.47 2.58-4.54-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.64 1.1-4.58 1.1-.95 0-2.4-1.08-3.95-1.05-2.03.03-3.9 1.18-4.94 3-2.11 3.66-.54 9.08 1.5 12.05 1 1.46 2.19 3.09 3.74 3.03 1.5-.06 2.07-.97 3.88-.97 1.8 0 2.32.97 3.9.94 1.61-.03 2.63-1.47 3.62-2.94 1.14-1.69 1.61-3.33 1.64-3.41-.04-.02-3.15-1.21-3.18-4.8zM14.13 3.36c.82-1 1.38-2.39 1.23-3.78-1.19.05-2.63.79-3.48 1.79-.76.88-1.43 2.29-1.25 3.64 1.33.1 2.68-.67 3.5-1.65z"></path></svg><span><span class="sm">Download on the</span><span class="lg">App Store</span></span></a>
-      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37" rel="noopener"><svg width="24" height="26" viewBox="0 0 24 24"><path fill="#00d9ff" d="M3.6 2.3C3.3 2.6 3.1 3 3.1 3.6v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2z"></path><path fill="#ffd400" d="M16.3 15.7L13 12.5v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.6 0 2.3l-3.9 2.1z"></path><path fill="#ff3333" d="M16.4 15.6L13 12.4 3.6 21.7c.4.4 1 .4 1.7.1l11.1-6.2"></path><path fill="#00f076" d="M16.4 9.1L5.3 2.9c-.7-.4-1.3-.3-1.7.1L13 12.4z"></path></svg><span><span class="sm">Get it on</span><span class="lg">Google Play</span></span></a>
-    </div>
-  <p class="free-note">Free to download. Free to play. No subscription needed.</p>
-</section>
+<section class="block" id="premium"><div class="wrap"><p class="eyebrow">Premium</p><h2>Go further with Pipdle Premium</h2><p class="answer">Every game, level and Daily stays free. Premium adds extras for people who love it. Buy it in the phone app and it works here too, with the same account.</p><div class="grid g3"><div class="card"><h3>Every past Daily</h3><p>Replay the real dice from past days, and browse your full history.</p></div><div class="card"><h3>Deep stats and themes</h3><p>Your progress over time, records and monthly recaps, plus Premium dice and board themes.</p></div><div class="card"><h3>No ads in the phone apps</h3><p>Premium removes them from the iPhone and Android apps. This website has no ads today. If that changes, Premium will remove them here too.</p></div></div><p style="margin-top:26px"><a class="big" href="/premium/">See everything in Premium</a></p></div></section>
 
 <section class="block" id="what" aria-labelledby="what-h">
   <div class="wrap">
     <p class="eyebrow">The game</p>
     <h2 id="what-h">What is Pipdle?</h2>
-    <p class="answer">Pipdle is a free daily math puzzle game for iPhone, iPad and Android, made by HiiPointe Games in Kansas City. You roll seven dice, use every one of them exactly once, and combine them with +, −, ×, ÷, exponents and parentheses to hit a target number. The target is different for every puzzle.</p>
-    <p class="lead">It is a daily math puzzle like Wordle: each of the three modes, Easy, Challenge and Expert, has one Daily puzzle a day that every player gets, with a podium and a Global Leaderboard. Around the Dailies there is unlimited Practice, Blitz speed rounds, 1-v-1 battles against friends, streaks, badges and collectable Puzzle Pieces.</p>
+    <p class="answer">Pipdle is a free daily math puzzle game for web browsers, iPhone, iPad and Android, made by HiiPointe Games in Kansas City.</p>
+    <p class="lead">Like Wordle, it gives everyone the same puzzles each day. Around the Dailies there is unlimited Practice, Blitz speed rounds, 1-v-1 battles against friends, streaks, badges and collectable Puzzle Pieces.</p>
     <table class="facts">
       <caption class="sr-only">Pipdle at a glance</caption>
       <tbody>
-        <tr><th scope="row">Price</th><td>Free. Ad supported. An optional Pipdle Premium subscription removes ads.</td></tr>
-        <tr><th scope="row">Platforms</th><td>iPhone and iPad (App Store), and Android phones and tablets (Google Play).</td></tr>
-        <tr><th scope="row">Goal</th><td>Build one equation that equals the puzzle's target number. Every puzzle has its own randomly generated target.</td></tr>
-        <tr><th scope="row">Dice</th><td>Seven per puzzle, and all seven must be used exactly once. Easy uses seven white dice; Challenge and Expert use four white dice plus three coloured Power Dice.</td></tr>
-        <tr><th scope="row">Operations</th><td>Addition, subtraction, multiplication, division, exponents and parentheses, worked out in the order of operations (PEMDAS, BODMAS, BIDMAS or GEMDAS).</td></tr>
-        <tr><th scope="row">Modes</th><td>Easy, Challenge and Expert, each with one timed Daily puzzle a day and unlimited untimed Practice, plus Blitz Colosseum.</td></tr>
+        <tr><th scope="row">Price</th><td>Free. The phone apps show ads. This website has none today. An optional Pipdle Premium subscription adds extras and removes ads.</td></tr>
+        <tr><th scope="row">Platforms</th><td>Any modern web browser, iPhone and iPad (App Store), and Android phones and tablets (Google Play).</td></tr>
         <tr><th scope="row">Multiplayer</th><td>Add friends, Battle Friends head to head, and 1-v-1 Blitz Battles where both players get the same dice and the same target.</td></tr>
         <tr><th scope="row">Progress</th><td>Daily streaks, badges, Puzzle Pieces, personal stats, a daily podium and Global Leaderboards for each mode.</td></tr>
         <tr><th scope="row">Typical session</th><td>A few minutes a day.</td></tr>
         <tr><th scope="row">Age rating</th><td>13+ on the App Store and Google Play. Younger students play best alongside a parent or teacher.</td></tr>
-        <tr><th scope="row">Made by</th><td><a href="https://www.hiipointegames.com">HiiPointe Games LLC</a>, an independent studio in Kansas City.</td></tr>
+        <tr><th scope="row">Made by</th><td><a href="https://www.hiipointegames.com">HiiPointe Games LLC</a>, an independent studio in Kansas City. Founded by Bryce Casper and David Kearney.</td></tr>
       </tbody>
     </table>
   </div>
 </section>
+
+<section class="final" id="download" aria-labelledby="dl-h"><div class="panel">
+  <h2 id="dl-h">Today's puzzle is waiting.</h2>
+  <p class="lead">Play it right here in your browser, or get the free app for iPhone, iPad and Android.</p>
+  <p><a class="big" href="/game">Play today’s puzzle</a></p>
+  <div class="cta-row">
+      <a class="store-btn" href="https://apps.apple.com/app/id6762534650" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.05 12.04c-.03-3.02 2.47-4.47 2.58-4.54-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.64 1.1-4.58 1.1-.95 0-2.4-1.08-3.95-1.05-2.03.03-3.9 1.18-4.94 3-2.11 3.66-.54 9.08 1.5 12.05 1 1.46 2.19 3.09 3.74 3.03 1.5-.06 2.07-.97 3.88-.97 1.8 0 2.32.97 3.9.94 1.61-.03 2.63-1.47 3.62-2.94 1.14-1.69 1.61-3.33 1.64-3.41-.04-.02-3.15-1.21-3.18-4.8zM14.13 3.36c.82-1 1.38-2.39 1.23-3.78-1.19.05-2.63.79-3.48 1.79-.76.88-1.43 2.29-1.25 3.64 1.33.1 2.68-.67 3.5-1.65z"></path></svg><span><span class="sm">Download on the</span><span class="lg">App Store</span></span></a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37" rel="noopener"><svg width="24" height="26" viewBox="0 0 24 24"><path fill="#00d9ff" d="M3.6 2.3C3.3 2.6 3.1 3 3.1 3.6v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2z"></path><path fill="#ffd400" d="M16.3 15.7L13 12.5v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.6 0 2.3l-3.9 2.1z"></path><path fill="#ff3333" d="M16.4 15.6L13 12.4 3.6 21.7c.4.4 1 .4 1.7.1l11.1-6.2"></path><path fill="#00f076" d="M16.4 9.1L5.3 2.9c-.7-.4-1.3-.3-1.7.1L13 12.4z"></path></svg><span><span class="sm">Get it on</span><span class="lg">Google Play</span></span></a>
+    </div>
+  <p class="free-note">Free to download. Free to play. No subscription needed.</p>
+</div></section>
 </main>
 
 <footer>
   <div class="wrap">
     <nav aria-label="Footer">
-      <a href="#how">How to play</a><a href="#modes">Game modes</a><a href="#examples">Examples</a><a href="#faq">FAQ</a><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a>
+      <a href="#how">How to play</a><a href="#modes">Game modes</a><a href="#examples">Examples</a><a href="#faq">FAQ</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/premium/">Premium</a>
     </nav>
     <nav aria-label="Legal">
       <a href="mailto:contactus@hiipointegames.com">Contact us</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/delete-account">Delete Account</a>
@@ -687,7 +575,8 @@
           <a href="https://www.facebook.com/profile.php?id=61573302642082" aria-label="HiiPointe Games on Facebook" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8.5V6.9c0-.74.16-1.11 1.3-1.11h1.45V3.11C16.87 3.06 16.13 3 15.28 3c-2.4 0-3.9 1.4-3.9 3.98V8.5H9.1v2.9h2.28V21h3.12v-9.6h2.34l.36-2.9z"/></svg></a>
           <a href="https://www.youtube.com/@37-themathpuzzle" aria-label="Pipdle on YouTube" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.09 0 12 0 12s0 3.91.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.91 24 12 24 12s0-3.91-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
           <a href="https://x.com/37themathpuzzle" aria-label="Pipdle on X" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></a></div>
-    <p>Last updated <time datetime="2026-12-07">December 7, 2026</time></p>
+    <p>Founded by Bryce Casper and David Kearney.</p>
+    <p>Last updated <time datetime="2026-12-23">December 23, 2026</time></p>
     <p>© 2026 <a href="https://www.hiipointegames.com">HiiPointe Games LLC</a> · Kansas City · Smart games for smart people.</p>
   </div>
 </footer>

@@ -1,0 +1,98 @@
+<!--
+{
+ "title": "Order of Operations: PEMDAS Explained With Dice | Pipdle",
+ "h1": "Order of operations: PEMDAS explained with dice",
+ "description": "What PEMDAS and BODMAS really mean, the mistake most people make with multiplying and dividing, and a short quiz to test yourself. Free, with dice you can play with.",
+ "lede": "Parentheses first, then exponents, then multiplication and division from left to right, then addition and subtraction from left to right. That is the whole rule. Here is how to use it without getting caught out.",
+ "published": "2026-08-23",
+ "updated": "2026-12-23",
+ "card": "Order of operations",
+ "cardText": "PEMDAS and BODMAS, and the trap in both.",
+ "picture": "terra-s",
+ "color": "gr",
+ "chips": [
+  [
+   "order",
+   "The order"
+  ],
+  [
+   "trap",
+   "The trap"
+  ],
+  [
+   "parentheses",
+   "Parentheses"
+  ],
+  [
+   "powers",
+   "Powers"
+  ],
+  [
+   "names",
+   "PEMDAS or BODMAS"
+  ],
+  [
+   "quiz",
+   "Quiz"
+  ],
+  [
+   "pipdle",
+   "In Pipdle"
+  ],
+  [
+   "questions",
+   "Questions"
+  ]
+ ],
+ "more": [
+  "how-to-solve-pipdle",
+  "powers-worth-knowing",
+  "teaching-order-of-operations"
+ ]
+}
+-->
+<section id="order"><h2>What is the order of operations?</h2>
+<p>The order of operations is an agreement about which part of a calculation to do first. Without it, 2 + 3 × 4 could mean 20 to one person and 14 to another. With it, everyone gets 14, because multiplying comes before adding.</p>
+<ol class="ladder"><li class="mg"><b>( )</b><div><h3>Parentheses</h3><p>Do whatever is inside them first. If there is a pair inside another pair, start with the innermost.</p></div></li><li class="gold-c"><b>^</b><div><h3>Exponents</h3><p>Work out powers next, such as 3 ^ 2, which is 3 × 3.</p></div></li><li class="cy"><b>× ÷</b><div><h3>Multiply and divide</h3><p>These two are equals. Take them as they come, from left to right.</p></div></li><li class="gr"><b>+ −</b><div><h3>Add and subtract</h3><p>These two are equals as well. Work from left to right again.</p></div></li></ol>
+<p>The safest way to check your own work is in passes. Go through the whole line looking only for parentheses. Then go through it again looking only for exponents, and so on down the list. It takes a few seconds, and it stops you from grabbing the nearest two numbers just because they are next to each other.</p></section>
+
+<section id="trap" class="gold"><div><h2>The trap: multiplication does not beat division</h2>
+<p>Look at the letters in PEMDAS. The M comes before the D, so it seems that multiplying should always come first. Now look at BODMAS, the version taught in Britain. The D comes before the M. Both can’t be right if the letters are a strict ranking.</p>
+<p>They are not a ranking. Multiplication and division share one level, and so do addition and subtraction. Within a level, you go from left to right.</p>
+<div class="vs"><div class="panel"><h3>12 ÷ 3 × 2</h3><p class="yes">Left to right: 4 × 2 = <b>8</b></p><p class="no">Multiplying first: 12 ÷ 6 = 2, which is wrong</p></div><div class="panel"><h3>10 − 4 + 3</h3><p class="yes">Left to right: 6 + 3 = <b>9</b></p><p class="no">Adding first: 10 − 7 = 3, which is wrong</p></div></div></div></section>
+
+<section id="parentheses"><h2>Parentheses let you change the order</h2>
+<p>Sometimes the normal order isn’t the one you want. Parentheses are how you overrule it. Anything inside them is finished before the rest of the line gets a turn, so moving one pair can change the answer completely.</p>
+<p>Try it here. The dice and signs never change. Only the parentheses move.</p>
+
+{{toy}}
+<p>Four dice and three signs give five different totals. This is why parentheses are the most useful tool in a number puzzle: they turn the same few numbers into many more possible answers.</p></section>
+
+<section id="powers"><h2>Powers only touch the number beside them</h2>
+<p>An exponent belongs to the one thing directly to its left. In 2 × 3 ^ 2, only the 3 is squared. You get 2 × 9, which is 18. If you want the whole product squared, you need parentheses: (2 × 3) ^ 2 is 6 ^ 2, which is 36.</p>
+<p>Stacked powers are the one place where you do not go left to right. In mathematics, 2 ^ 3 ^ 2 is read from the top down: 3 ^ 2 is 9, and 2 ^ 9 is 512. Pipdle follows that convention. Some spreadsheet programs work from the left instead and give 64, so add parentheses whenever you share a formula with a stack in it.</p></section>
+
+<section id="names"><h2>PEMDAS, BODMAS and the other names</h2>
+<p>The rule is the same everywhere. Only the memory aid changes, depending on where you went to school.</p>
+
+<dl class="names"><div><dt>PEMDAS</dt><dd>Parentheses, Exponents, Multiplication and Division, Addition and Subtraction. <span>United States</span></dd></div><div><dt>BODMAS</dt><dd>Brackets, Orders, Division and Multiplication, Addition and Subtraction. <span>United Kingdom, India, Australia</span></dd></div><div><dt>BIDMAS</dt><dd>The same as BODMAS, with Indices in place of Orders. <span>United Kingdom</span></dd></div><div><dt>BEDMAS</dt><dd>Brackets, Exponents, Division and Multiplication, Addition and Subtraction. <span>Canada, New Zealand</span></dd></div><div><dt>GEMDAS</dt><dd>Grouping in place of Parentheses, because brackets and fraction bars group numbers too. <span>Some newer US classrooms</span></dd></div></dl>
+<p>Orders, indices, exponents and powers are four words for the same thing. In the US Common Core standards, parentheses appear in <a href="https://www.thecorestandards.org/Math/Content/5/OA/" rel="noopener">5th grade</a> and whole-number exponents in <a href="https://www.thecorestandards.org/Math/Content/6/EE/" rel="noopener">6th grade</a>. Some states use their own standards.</p></section>
+
+<section id="quiz"><h2>Test yourself</h2><p>Five quick ones. Each wrong answer is what you get by falling into a common trap.</p>
+
+{{quiz}}</section>
+
+<section id="pipdle"><h2>How this helps you in Pipdle</h2>
+<p>In <a href="/">Pipdle</a> you get seven dice and a target number, and you build one equation that uses every die once. The game follows exactly the rules on this page. If your total surprises you, the order of operations is the first thing to check.</p>
+<p>Three habits make a real difference:</p>
+<ul class="tips">
+  <li><img src="/img/h-white.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Multiply early, then fix the gap</h3><p>Two dice multiplied get you close to the target quickly. The rest are for adding and subtracting your way to the exact number.</p></div></li>
+  <li><img src="/img/h-green.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Group small dice</h3><p>A 1 and a 2 look weak alone. Put them in parentheses as (1 + 2) and multiply, and they can triple another die.</p></div></li>
+  <li><img src="/img/h-red.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Watch the red die</h3><p>In Expert, the red die must be the exponent. (In Challenge it can also be the number being raised.) An exponent changes only the number right before it, not the whole line so far.</p></div></li></ul>
+{{cta}}</section>
+
+<section id="questions"><h2>Common questions</h2>
+<h3>Is PEMDAS the same as BODMAS?</h3><p>Yes. They describe the same rule with different words. If you follow either one correctly, treating multiplication and division as equals, you always get the same answer.</p>
+<h3>Why do people argue about 8 ÷ 2(2 + 2)?</h3><p>Because it is written badly. There is no × sign between the 2 and the parentheses. Working strictly from left to right gives 16. Some textbooks and calculators treat a number pressed against parentheses as one tight group, which gives 1. The fix is to write what you mean: (8 ÷ 2) × (2 + 2), or 8 ÷ (2 × (2 + 2)). Pipdle works strictly from left to right, so there it makes 16.</p>
+<h3>Do I need parentheses if the order is already right?</h3><p>No. 2 + (3 × 4) and 2 + 3 × 4 are the same. Extra parentheses do no harm, though, and they often make a long line easier to read.</p>
+<h3>What is a good way to practice?</h3><p>Use problems that tell you straight away whether you are right. Worksheets work if the answers are close by. A puzzle with a target number does the same job, because a wrong order gives you a wrong total on the spot.</p></section>

@@ -7,330 +7,130 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="How Pipdle collects, uses and protects your information, including advertising and analytics disclosures.">
+<meta name="description" content="What Pipdle collects, why, how long we keep it, who else handles it, and how to see or delete it.">
 <link rel="canonical" href="https://www.pipdle.com/privacy">
 <meta name="robots" content="index, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --black:#070510;
-    --deep:#0d0a1f;
-    --gold:#f5c84b;
-    --gold-bright:#ffe07a;
-    --red:#ff4d4d;
-    --blue:#4d7dff;
-    --green:#3ecf6a;
-    --ink:#eae6ff;
-    --muted:#a39fc4;
-    --card:rgba(255,255,255,.04);
-    --line:rgba(255,255,255,.10);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--black);
-    color:var(--ink);
-    font-family:'Outfit',sans-serif;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-  }
-  a{color:var(--gold-bright);text-decoration:none}
-  a:hover{text-decoration:underline}
-
-  /* cosmic backdrop (self-contained, no external assets) */
-  .cosmos{
-    position:fixed;inset:0;z-index:-2;
-    background:
-      radial-gradient(ellipse 55% 45% at 72% 8%, rgba(166,77,255,.28), transparent 68%),
-      radial-gradient(ellipse 50% 42% at 15% 26%, rgba(77,125,255,.22), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 88% 62%, rgba(255,77,160,.15), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 50% 98%, rgba(245,200,75,.10), transparent 72%),
-      var(--black);
-  }
-  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 22px}
-
-  /* nav */
-  nav{border-bottom:1px solid var(--line);position:sticky;top:0;
-      background:rgba(7,5,16,.72);backdrop-filter:blur(10px);z-index:10}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;
-          padding:14px 22px;max-width:760px;margin:0 auto}
-  .brand{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.25rem;
-         display:flex;align-items:center;gap:2px}
-  .brand .n{color:var(--gold)}
-  .brand .rest{color:var(--ink);font-weight:600;font-size:.95rem;margin-left:6px}
-  .nav-in a.home{font-size:.9rem;color:var(--muted);font-weight:500}
-  .nav-in a.home:hover{color:var(--gold-bright);text-decoration:none}
-
-  /* main */
-  main{flex:1 0 auto;padding:48px 0 64px}
-  .badge{display:inline-flex;align-items:center;gap:8px;
-         background:rgba(255,77,77,.10);border:1px solid rgba(255,77,77,.32);
-         color:#ff9d9d;font-size:.8rem;font-weight:600;letter-spacing:.4px;
-         text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:20px}
-  h1{font-family:'Fredoka',sans-serif;font-weight:700;
-     font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;color:#fff;margin-bottom:14px}
-  .lede{color:var(--muted);font-size:1.08rem;max-width:60ch;margin-bottom:8px}
-
-  h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.4rem;color:#fff;
-     margin:44px 0 6px;display:flex;align-items:center;gap:10px}
-  h2 .num{display:inline-flex;align-items:center;justify-content:center;
-          width:32px;height:32px;border-radius:9px;font-size:1rem;
-          background:linear-gradient(180deg,var(--gold),#e0a92f);color:#1a1206;flex-shrink:0}
-  h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.08rem;color:#fff;margin-bottom:6px}
-  .sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-        padding:24px 26px;margin-top:14px}
-  .card.recommended{border-color:rgba(62,207,106,.30);
-                    background:linear-gradient(180deg,rgba(62,207,106,.06),rgba(255,255,255,.03))}
-  .tag-rec{display:inline-block;background:rgba(62,207,106,.14);
-           border:1px solid rgba(62,207,106,.34);color:#8ef0b0;
-           font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
-           padding:3px 10px;border-radius:999px;margin-bottom:12px}
-
-  ol.steps{list-style:none;counter-reset:step;margin:6px 0 0}
-  ol.steps li{counter-increment:step;position:relative;padding:10px 0 10px 44px;
-              border-top:1px solid var(--line)}
-  ol.steps li:first-child{border-top:none}
-  ol.steps li::before{content:counter(step);position:absolute;left:0;top:11px;
-              width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);
-              border:1px solid var(--line);color:var(--gold-bright);
-              font-family:'Fredoka',sans-serif;font-weight:600;font-size:.9rem;
-              display:flex;align-items:center;justify-content:center}
-  ol.steps b{color:#fff;font-weight:600}
-
-  ul.plain{list-style:none;margin:6px 0 0}
-  ul.plain li{position:relative;padding:6px 0 6px 24px;color:var(--ink)}
-  ul.plain li::before{content:"";position:absolute;left:4px;top:15px;
-              width:6px;height:6px;border-radius:50%;background:var(--gold)}
-
-  .btn-email{display:inline-flex;align-items:center;gap:9px;margin-top:16px;
-             background:linear-gradient(180deg,var(--gold),#e0a92f);color:#1a1206;
-             font-family:'Fredoka',sans-serif;font-weight:600;font-size:.98rem;
-             padding:12px 22px;border-radius:12px}
-  .btn-email:hover{transform:translateY(-2px);text-decoration:none;
-             box-shadow:0 8px 24px rgba(245,200,75,.22);transition:.2s}
-
-  .note{display:flex;gap:12px;align-items:flex-start;
-        background:rgba(255,77,77,.07);border:1px solid rgba(255,77,77,.26);
-        border-radius:14px;padding:16px 18px;margin-top:28px}
-  .note svg{flex-shrink:0;margin-top:2px}
-  .note p{font-size:.95rem;color:#ffc9c9}
-  .note b{color:#fff}
-
-  code{background:rgba(255,255,255,.08);border:1px solid var(--line);
-       border-radius:6px;padding:2px 7px;font-size:.9em;color:var(--gold-bright);
-       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
-  .help{margin-top:36px;color:var(--muted);font-size:.95rem}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;margin-top:8px}
-  footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}
-  footer .links a{color:var(--muted);font-size:.9rem}
-  footer .links a:hover{color:var(--gold-bright);text-decoration:none}
-  footer .copy{color:var(--muted);font-size:.85rem;opacity:.8}
-
-  @media (max-width:520px){
-    main{padding:32px 0 48px}
-    .card{padding:20px 18px}
-    h2{font-size:1.25rem}
-  }
-</style>
+<link rel="stylesheet" href="/css/guide.css">
+<link rel="stylesheet" href="/css/legal.css">
+<meta name="theme-color" content="#0a0620">
 <meta name="google-adsense-account" content="ca-pub-6906001828646372">
 </head>
 <body>
-<div class="cosmos" aria-hidden="true"></div>
-
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Pipdle home">
-      <span class="n">Pipdle</span>
-    </a>
-    <a class="home" href="/">← Back to home</a>
-  </div>
-</nav>
-
-<main>
-  <div class="wrap prose">
-<nav class="top"><a href="/">&larr; Back to Pipdle</a></nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="top"><a href="/"><img src="/img/logo.svg" alt="Pipdle home" width="112" height="46"></a><a class="big" href="/game">Play today</a></div>
+</header>
+<main id="main">
+  <div class="doc">
     <h1>Privacy Policy</h1>
-    <p class="meta">Last Updated: December 9, 2026</p>
+    <p class="meta">Last Updated: December 25, 2026</p>
 
-    <p>HiiPointe Games LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
-      operates Pipdle, available as a mobile app and as a website at
-      pipdle.app and www.pipdle.com (the &ldquo;App&rdquo;). This Privacy Policy explains what
-      information we collect, how we use it, and your choices when you use the App and these websites.</p>
-    <p>By using the App and these websites, you agree to this Privacy Policy.</p>
+    <p>HiiPointe Games LLC (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs Pipdle: the iPhone and Android apps and the
+      game on www.pipdle.com and our other web addresses, such as pipdle.app. This page says what we collect, why,
+      how long we keep it, who else handles it, and what you can ask us to do. We decide how this information is
+      used, so we are responsible for it (the law calls that the &ldquo;controller&rdquo;).</p>
+    <div class="note"><p><b>In short.</b> You can play as a guest. We keep what the game needs to work: your username,
+      scores and times. We do not sell your information for money; section 3 explains the ads in the free phone apps. Your username and scores are public on leaderboards. You can
+      delete your account in the menu at any time.</p></div>
 
-    <h2>1. Information We Collect</h2>
-    <p>We collect only the minimum information necessary to operate the App and these websites.</p>
+    <h2>1. What we collect, why, and for how long</h2>
+    <p>&ldquo;Your account&rdquo; includes a guest profile: guests get a random number instead of a login. The last
+      column is the legal reason that European and UK law asks us to name.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="What we collect"><table>
+      <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th><th scope="col">Legal reason</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Account: username, password (scrambled, so we cannot read it), email address and country if you give them</th><td>To sign you in, save your progress on every device, help you back in, and show your name and flag on leaderboards</td><td>Until you delete your account</td><td>Our contract with you</td></tr>
+      <tr><th scope="row">Play: your answers, times, scores, streaks, badges, in-game items, friends and battles</th><td>To run the game, leaderboards and statistics</td><td>Until you delete your account</td><td>Our contract with you</td></tr>
+      <tr><th scope="row">Result cards: a picture of your result, made when you finish a Daily so that it is ready if you share it. It can show your username. Shared links also hold the puzzle, your result and your time</th><td>So that a friend sees your result when you share it. We count visits to shared links and which button was pressed, with the kind of device, but not who the visitor was</td><td>Until you delete your account</td><td>Our interest in letting players share results</td></tr>
+      <tr><th scope="row">Activity records, stored with your account&rsquo;s random number: for example a sign-in, a Daily sent in, a tip or an ad shown, with the app version and kind of device</th><td>To find faults and see which parts of the game work</td><td>Until you delete your account</td><td>Our interest in a game that works</td></tr>
+      <tr><th scope="row">Error reports: what went wrong, kind of device, app version, and your account&rsquo;s random number</th><td>To fix what breaks</td><td>Up to 90 days</td><td>Our interest in a game that works</td></tr>
+      <tr><th scope="row">Pipdle Premium: plan, status, dates, whether it renews, which store, and a list of changes to it. Never your card details</th><td>To unlock Premium on your account</td><td>Until you delete your account. Apple, Google and RevenueCat keep their own purchase records</td><td>Our contract with you</td></tr>
+      <tr><th scope="row">Notifications (phone apps, only if you allow them): a device token, phone type, time zone, app version, your choices, which ones we sent and whether they were opened</th><td>To send at most one notification a day, and fewer, more useful ones</td><td>Until you delete your account. Turning them off stops them</td><td>Your consent</td></tr>
+      <tr><th scope="row">IP address and technical details your device sends with every request</th><td>To deliver the game and keep it safe. After a wrong password we keep a scrambled code of the username and IP address, to stop password guessing</td><td>The scrambled code about a day after the last attempts. Our hosting companies keep short-term logs</td><td>Our interest in keeping the game safe</td></tr>
+      <tr><th scope="row">Emails you send us</th><td>To answer you</td><td>As long as needed to help you</td><td>Our interest in helping players</td></tr>
+      </tbody></table></div>
+    <p>You only have to give us a username and password if you want an account. The phone apps also ask guests for a
+      username. Your username is personal information when it is linked to you, so please don&rsquo;t put your real name in it.</p>
+    <p>Before you play we ask your birth year. The year never leaves your device; we only remember there whether you are
+      old enough.</p>
+    <p><b>On your device</b> we keep what is needed to stay signed in, your settings, and a copy of the game so that it
+      opens without a connection. The practice puzzle on our home page saves nothing and sends nothing; if the page
+      breaks, it sends us an error report.</p>
 
-    <h3>Required Username (Non-Personal)</h3>
-    <p>A username (display name) is required to play. This username:</p>
+    <h2>2. Who else handles it</h2>
+    <p>We do not sell or rent personal information for money. These companies do work for us:</p>
     <ul>
-      <li>identifies players within the game</li>
-      <li>displays scores, leaderboards, and statistics</li>
-      <li>saves gameplay progress</li>
+      <li><strong>Supabase</strong> (United States): our database, sign-in, emails about your account, and result cards</li>
+      <li><strong>Vercel</strong>: delivers our websites</li>
+      <li><strong>Sentry</strong>: receives error reports</li>
+      <li><strong>Capgo</strong>: delivers updates to the phone apps</li>
+      <li><strong>RevenueCat</strong>: receives Premium purchases from Apple and Google with your account&rsquo;s random number, and tells us which plan you have</li>
+      <li><strong>Google Firebase</strong> and <strong>Apple</strong>: deliver notifications</li>
+      <li><strong>Google AdMob</strong>: ads in the phone apps, see below</li>
+      <li><strong>Google Workspace</strong>: our email, so it holds the messages you send us</li>
+      <li><strong>Flagcdn</strong>: pictures of flags, except in the game on www.pipdle.com. It sees your IP address</li>
     </ul>
-    <p>Usernames are pseudonymous, are not required to include real names, and are
-      not considered personal information. Players should not include personal
-      information in their username.</p>
+    <p>Usernames, flags, scores and times are public on leaderboards. We may also share information when the law
+      requires it, or if the company is sold, and then we would tell you first.</p>
 
-    <h3>Optional Account Linking (Email and Password)</h3>
-    <p>Players may optionally create a linked account to save and transfer progress
-      across devices. If you choose to link an account, we collect:</p>
+    <h2>3. Ads</h2>
+    <p>On our websites there are no ads today. If we add them, we will change this page first, they will be from Google AdSense
+      and not based on your personal information, and Premium members will see none.</p>
+    <p>The free phone apps show ads from Google AdMob. Google may use your device&rsquo;s advertising ID, IP address and
+      what you do with an ad. In Europe and the UK the app asks for your choice first. Elsewhere you can turn off
+      personalized ads in your phone&rsquo;s privacy settings or at
+      <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>. See
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this data</a>. The
+      legal reason is your consent where the law asks for it, and otherwise our interest in keeping the game free.</p>
+
+    <p>Some US state laws call personalized ads &ldquo;sharing&rdquo; or &ldquo;selling&rdquo; information, or &ldquo;targeted advertising&rdquo;, even
+      when no money changes hands. Turning off personalized ads as described above stops that. You can also email us.</p>
+
+    <h2>4. Deleting your account</h2>
+    <p>Choose Delete Account in the game&rsquo;s menu, or email us: see <a href="/delete-account">how to delete your account</a>.
+      Everything in the table that is kept &ldquo;until you delete your account&rdquo; is deleted. A daily
+      check looks for anything that slips through, and we remove it. Some things stay:</p>
     <ul>
-      <li>Email address</li>
-      <li>Password</li>
+      <li>Backups of our database, for about a week.</li>
+      <li>Error reports, up to 90 days.</li>
+      <li>Records of payments we made to players in the past: who was paid. Other records from that time stay without your name, as &ldquo;Deleted player&rdquo;.</li>
+      <li>Your email address, only if you asked us never to email you, so that we don&rsquo;t.</li>
+      <li>Purchase records at Apple, Google and RevenueCat. Email us and we will ask RevenueCat to delete theirs.</li>
     </ul>
-    <p>This information is used only to:</p>
+    <p>Deleting your account does not cancel a subscription. Cancel it with Apple or Google first.</p>
+
+    <h2>5. Your rights</h2>
+    <p>Wherever you live, you can email us to:</p>
     <ul>
-      <li>authenticate your account</li>
-      <li>restore progress</li>
-      <li>enable multi-device access</li>
-      <li>provide account recovery</li>
+      <li>see the information we have about you, and get a copy you can take elsewhere</li>
+      <li>correct it or delete it</li>
+      <li>object to how we use it, or ask us to use it less while we look into a question</li>
+      <li>take back a consent, for example for notifications. That does not change what happened before</li>
     </ul>
-    <p>Providing this information is voluntary. The App can be fully used without
-      creating an account, but progress may not be recoverable without one. Email
-      addresses are considered personal information.</p>
+    <p>We answer within one month and it is free. If we say no, we tell you why, and you can write back and ask us to look again. We may ask you to show that the account is yours. If you live in the
+      European Economic Area, the UK or Switzerland you can also complain to your data protection authority, such as the
+      <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ICO</a> in the UK. We make no automatic decisions about you that have legal effects.</p>
 
-    <h3>Purchases (Pipdle Premium)</h3>
-    <p>If you subscribe to Pipdle Premium, Apple or Google processes the payment. We do
-      not receive your card details, name or billing address. Our subscription service
-      provider, RevenueCat, receives the purchase details from Apple or Google together
-      with your Pipdle account ID (a random number, not your name or email), and tells our
-      servers which plan you have. We store: the plan (monthly or yearly), its status, when
-      it started, when it renews or ends, whether it will renew, and which store it came
-      from. We use this only to unlock Premium on your account and to keep our
-      subscription records working.</p>
+    <h2>6. Children and teenagers</h2>
+    <p>Pipdle is for players aged 13 and older. We ask for an age before play, and we do not let players who say they
+      are under 13 continue. We do not knowingly collect personal information from children under 13. If you believe a
+      child has given us some, write to us and we will delete it. Parents of players under 18 can write to us with any
+      question or request about their child&rsquo;s account.</p>
 
-    <h3>Notifications</h3>
-    <p>On iPhone and Android we ask before sending notifications, and only after you have
-      played. If you allow them, your device gives us a notification token. We store it
-      with your account or guest profile, together with your phone type (iPhone or
-      Android), time zone, app version and your notification choices. We use these, along
-      with your game activity (for example your streak, or a friend beating your time), to
-      send at most one notification a day, delivered through Google&rsquo;s Firebase Cloud
-      Messaging (and Apple&rsquo;s push service on iPhone). We keep a record of each
-      notification we send, whether it was opened, and whether you played within two
-      hours, so we can send fewer and more useful ones. You can turn notifications, or
-      each kind of notification, off at any time in the App or in your device settings.
-      We never send notifications to players under 13 or in school editions.</p>
+    <h2>7. Where it is kept, and safety</h2>
+    <p>We are a company in the United States and our database is there. Some of our service providers also work in other
+      countries. Privacy law there can differ from the law where you live. We use encrypted connections, scrambled
+      passwords and limits on who can reach the data, but no system is completely safe.</p>
 
-    <h3>Automatically Collected Information</h3>
-    <p>We may automatically collect limited technical information, such as:</p>
-    <ul>
-      <li>device type and operating system</li>
-      <li>IP address</li>
-      <li>anonymous device or advertising identifiers</li>
-      <li>crash reports and diagnostics</li>
-      <li>general gameplay metrics</li>
-    </ul>
-    <p>This data is used to operate, maintain, and improve the App and these websites.</p>
+    <h2>8. Changes to this page</h2>
+    <p>When we change this page we change the date at the top. If a change matters to you, we will say so in the game
+      before it starts.</p>
 
-    <h2>2. Advertising and Third-Party Services</h2>
-    <p>The App may use third-party advertising, analytics, hosting, and
-      authentication providers. On the web version at pipdle.app and www.pipdle.com,
-      advertising is served through <strong>Google AdSense</strong>. Third-party
-      vendors, including Google, use cookies to serve ads based on your prior
-      visits to this and other websites.</p>
-    <p>These services may collect device information, advertising identifiers, IP
-      address, and ad-interaction data according to their own privacy policies. We
-      do not control third-party data practices.</p>
-    <p>You may opt out of personalized advertising by visiting
-      <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>
-      or <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info/choices</a>.
-      On mobile, you may also limit or disable personalized advertising through your
-      device&rsquo;s privacy or advertising settings; these controls are provided by
-      your device&rsquo;s operating system and do not require action within the App and these websites.
-      See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Google&rsquo;s partner policy</a>
-      for how Google uses data.</p>
-
-    <h2>3. How We Use Information</h2>
-    <p>We use information to:</p>
-    <ul>
-      <li>provide gameplay functionality</li>
-      <li>save player progress</li>
-      <li>enable optional account features</li>
-      <li>maintain performance and security</li>
-      <li>serve advertisements</li>
-      <li>process Premium subscriptions</li>
-      <li>send the notifications you allow</li>
-      <li>comply with legal obligations</li>
-    </ul>
-    <p>We do not sell or rent personal information.</p>
-
-    <h2>4. Data Sharing</h2>
-    <p>We may share information only with service providers that help operate the
-      App (such as hosting, analytics, authentication, or advertising partners).
-      These providers may process information solely to perform services on our
-      behalf.</p>
-    <p>These include RevenueCat (subscription status) and Google Firebase Cloud Messaging
-      and Apple Push Notification service (delivering notifications). Payments for Premium
-      are processed by Apple or Google under their own privacy policies.</p>
-
-    <h2>5. Data Retention</h2>
-    <ul>
-      <li>Gameplay and username data may be stored locally on your device or on our servers</li>
-      <li>Account information is retained while your account remains active</li>
-      <li>Subscription and notification records are kept while your account exists and are
-        deleted with it. (Deleting your account does not cancel a subscription; see the
-        <a href="/terms.html">Terms</a>.)</li>
-    </ul>
-    <p>You may request deletion of your account and associated personal information
-      at any time by contacting us directly via email at
-      <a href="mailto:contactus@hiipointegames.com">contactus@hiipointegames.com</a>.</p>
-
-    <h2>6. Your Rights</h2>
-    <p>Depending on your location, you may have the right to access, correct, or
-      delete your personal information. To make a request, contact us below.</p>
-
-    <h2>7. Children&rsquo;s Privacy</h2>
-    <p>The App is intended for general audiences. We comply with the Children&rsquo;s
-      Online Privacy Protection Act (COPPA) and similar laws. We do not knowingly
-      collect personal information from children under 13 without parental consent.
-      Because account linking requires an email address, children should not create
-      accounts without parental permission. If we learn personal information has been
-      collected improperly, we will delete it.</p>
-
-    <h2>8. Security</h2>
-    <p>We use reasonable administrative, technical, and physical safeguards to
-      protect information, but no system is completely secure.</p>
-
-    <h2>9. International Processing</h2>
-    <p>Information may be processed and stored in the United States or other
-      countries where our service providers operate.</p>
-
-    <h2>10. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Continued use of the App and these websites
-      after updates indicates acceptance.</p>
-
-      <h2>11. Contact Us</h2>
-    <p>HiiPointe Games LLC<br />
-      7430 Jefferson Street, Kansas City, Missouri 64114, United States<br />
+    <h2>9. Contact</h2>
+    <p>HiiPointe Games LLC<br>
+      7430 Jefferson Street, Kansas City, Missouri 64114, United States<br>
       Email: <a href="mailto:contactus@hiipointegames.com">contactus@hiipointegames.com</a></p>
-
-    <h2>Acceptance</h2>
-    <p>By using Pipdle, you acknowledge that you have read and agree to
-      this Privacy Policy.</p>
   </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="/">Home</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms &amp; Conditions</a>
-      <a href="mailto:contactus@hiipointegames.com">Contact Us</a>
-    </div>
-    <p class="copy">© 2026 HiiPointe Games LLC · Smart games for smart people.</p>
-  </div>
-</footer>
+<footer><nav aria-label="Site"><a href="/">Home</a><a href="/game">Play</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/premium/">Premium</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:contactus@hiipointegames.com">Contact</a></nav><p>HiiPointe Games LLC, Kansas City. Founded by Bryce Casper and David Kearney.</p></footer>
 </body>
 </html>

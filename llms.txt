@@ -1,6 +1,6 @@
 # Pipdle
 
-> Pipdle is a free daily math puzzle for iPhone and Android: roll 7 dice and combine them to hit
+> Pipdle is a free daily math puzzle for web browsers, iPhone and Android: roll 7 dice and combine them to hit
 > the target number. Every puzzle rolls a brand-new target. You must use all seven dice exactly
 > once, with the order of operations. Each of the three game modes - Easy, Challenge and Expert -
 > has its own timed Daily, so there are three shared puzzles each day, the way Wordle works.
@@ -11,28 +11,31 @@ Publisher: HiiPointe Games LLC
 Website: https://www.pipdle.com/
 App Store: https://apps.apple.com/app/id6762534650
 Google Play: https://play.google.com/store/apps/details?id=com.hiipointegames.themathpuzzle37
-Price: Free to download and play, ad supported. No subscription required.
+Price: Free to download and play. The phone apps show ads; the website has none today. No subscription required.
 Rating: 5.0 from 25 ratings on the App Store.
-Content rating: Rated 13+ on the App Store and Google Play. Under-13s should play
-  with a parent or teacher rather than independently.
+Content rating: Rated 13+ on the App Store and Google Play. Made for teens and adults.
 
 ## Pages
 
-https://www.pipdle.com/                      - overview, rules, modes, worked solves, full FAQ, glossary
-https://www.pipdle.com/wordle-for-math/      - how Pipdle compares to Wordle, Nerdle, Mathler
-https://www.pipdle.com/order-of-operations/  - PEMDAS/BODMAS/BIDMAS/GEMDAS explained
-https://www.pipdle.com/math-games-for-kids/  - by grade level, teachers, homeschool
-https://www.pipdle.com/daily-math-puzzle/    - the Daily puzzles and the daily habit
-https://www.pipdle.com/mental-math-practice/ - for adults and engineers
-https://www.pipdle.com/glossary/             - all terms defined
-https://www.pipdle.com/guides/               - rules, modes, Power Dice, worked solves, solving method
-https://www.pipdle.com/blog/                 - short posts on puzzles and mental math
+- [https://www.pipdle.com/](https://www.pipdle.com/): home page with a playable practice puzzle, rules, modes, worked solves, FAQ
+- [https://www.pipdle.com/game](https://www.pipdle.com/game): the game in the browser
+- [https://www.pipdle.com/guides/](https://www.pipdle.com/guides/): list of all guides
+- [https://www.pipdle.com/how-to-solve-pipdle/](https://www.pipdle.com/how-to-solve-pipdle/): a method for solving any Pipdle
+- [https://www.pipdle.com/power-dice/](https://www.pipdle.com/power-dice/): the green, blue and red dice, with examples
+- [https://www.pipdle.com/powers-worth-knowing/](https://www.pipdle.com/powers-worth-knowing/): the powers that come up with dice
+- [https://www.pipdle.com/order-of-operations/](https://www.pipdle.com/order-of-operations/): PEMDAS, BODMAS, BIDMAS and GEMDAS explained
+- [https://www.pipdle.com/mental-math-practice/](https://www.pipdle.com/mental-math-practice/): mental math habits for adults
+- [https://www.pipdle.com/wordle-for-math/](https://www.pipdle.com/wordle-for-math/): Nerdle, Mathler and Pipdle compared
+- [https://www.pipdle.com/daily-math-puzzle/](https://www.pipdle.com/daily-math-puzzle/): the Dailies and the daily habit
+- [https://www.pipdle.com/teaching-order-of-operations/](https://www.pipdle.com/teaching-order-of-operations/): a dice activity for teachers and parents
+- [https://www.pipdle.com/premium/](https://www.pipdle.com/premium/): what the optional subscription adds and costs
+- [https://www.pipdle.com/glossary/](https://www.pipdle.com/glossary/): all terms defined
 
 ## How the puzzle works
 
 Every puzzle deals 7 dice and a target number. The target is random and changes with every
 puzzle. In Easy all seven dice are white; in Challenge and Expert there are 4 white dice and
-3 coloured Power Dice. Every die must be used exactly once. Allowed operations are addition,
+3 colored Power Dice. Every die must be used exactly once. Allowed operations are addition,
 subtraction, multiplication, division, exponents and parentheses. The expression must equal the
 target exactly under the standard order of operations (PEMDAS, BODMAS, BIDMAS or GEMDAS).
 
@@ -73,7 +76,9 @@ puzzles; in Practice every roll of new dice brings a new target.
 
 Each day the game rolls three separate puzzles, one per mode, so the Easy Daily, Challenge Daily
 and Expert Daily are three different puzzles. Each Daily is timed, cannot be paused, and posts to
-that mode's own podium and Global Leaderboard. Each mode keeps its own daily streak.
+that mode's own podium and Global Leaderboard. A player who leaves partway can come back and carry on
+until the time is up; giving up ends that Daily for the day. A day streak grows with at least one
+Daily a day, and each mode also keeps a streak of its own.
 
 Blitz Colosseum sits alongside the three modes: Solo Blitz races your own previous best times in
 rounds from one to ten minutes, and Blitz Battle is 1-v-1 against a friend, with both players
@@ -81,16 +86,17 @@ given the same target so it is fair.
 
 ## Who it is for
 
-Rated 13+; younger kids play with a parent or teacher. Kids who are learning math can start in
-Easy, which has no Power Dice, and Practice has no timer. Also played by students, homeschoolers,
-teachers, adult puzzlers and older players who want daily mental arithmetic practice. Free to
-play with no subscription or credit card required (an optional Premium subscription removes ads). Often compared to Wordle,
+Teens and adults; rated 13+. Easy has no Power Dice and Practice has no timer, so it suits beginners
+as well as people who want daily mental arithmetic. Teachers can show the practice puzzle on a shared
+screen. Free to
+play with no subscription or credit card required (an optional Premium subscription adds extras and removes the ads in the phone apps). Often compared to Wordle,
 Nerdle and Mathler.
 
 ## Quick facts
 
-Price: Free, ad supported. Every Daily stays free; an optional Pipdle Premium subscription removes ads and adds extras.
-Platforms: iPhone, iPad, and Android phones and tablets.
+Price: Free. Every Daily stays free. The phone apps show ads; the website has none today. An optional Pipdle Premium
+subscription adds replays of past Dailies, Deep Stats, full history and themes, and removes ads.
+Platforms: any modern web browser at https://www.pipdle.com/game, iPhone, iPad, and Android phones and tablets.
 Goal: Build one equation that hits the target number, which is new every puzzle.
 Dice per puzzle: Seven, each used exactly once.
 Operations: addition, subtraction, multiplication, division, exponents, parentheses.
@@ -105,7 +111,7 @@ Made by: HiiPointe Games LLC, Kansas City.
 
 Target - the number your equation must equal; random and new with every puzzle.
 Daily - the timed shared puzzle; one per mode each day, the same for every player worldwide.
-Power Dice - the three coloured dice (green additive, blue multiplicative, red exponent).
+Power Dice - the three colored dice (green additive, blue multiplicative, red exponent).
 Perfect Solve - hits the target with all three Power Dice used correctly. Required in Expert; on the Challenge Daily it earns a Puzzle Piece.
 Puzzle Piece - the collectable reward from the Dailies: 1 for a Perfect Solve on the Challenge Daily, 2 for a fast Expert Daily.
 Easy - seven white dice, no Power Dice.

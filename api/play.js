@@ -9,8 +9,13 @@ const { codeFrom, hasShareCard, renderPlayPage } = require('./_playMeta');
 const PAGE = path.join(process.cwd(), 'play', 'index.html');
 
 module.exports = async function handler(req, res) {
-  const html = fs.readFileSync(PAGE, 'utf8');
   const code = codeFrom(req.query && req.query.code);
+  let html;
+  try { html = fs.readFileSync(PAGE, 'utf8'); } catch (_err) {
+    // The page file did not ship with this function: send the visitor to the plain page, which reports it ("play-function").
+    res.writeHead(302, { Location: '/play/?fallback=1' + (code ? '&code=' + code : ''), 'Cache-Control': 'no-store' });
+    return res.end();
+  }
   const hasCard = code ? await hasShareCard(code) : false;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   // A found card never changes (insert-only bucket), so cache it at the edge.

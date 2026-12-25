@@ -10,166 +10,29 @@
 <meta name="description" content="The terms governing use of Pipdle, on the web and in the iOS and Android apps.">
 <link rel="canonical" href="https://www.pipdle.com/terms">
 <meta name="robots" content="index, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --black:#070510;
-    --deep:#0d0a1f;
-    --gold:#f5c84b;
-    --gold-bright:#ffe07a;
-    --red:#ff4d4d;
-    --blue:#4d7dff;
-    --green:#3ecf6a;
-    --ink:#eae6ff;
-    --muted:#a39fc4;
-    --card:rgba(255,255,255,.04);
-    --line:rgba(255,255,255,.10);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--black);
-    color:var(--ink);
-    font-family:'Outfit',sans-serif;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-  }
-  a{color:var(--gold-bright);text-decoration:none}
-  a:hover{text-decoration:underline}
-
-  /* cosmic backdrop (self-contained, no external assets) */
-  .cosmos{
-    position:fixed;inset:0;z-index:-2;
-    background:
-      radial-gradient(ellipse 55% 45% at 72% 8%, rgba(166,77,255,.28), transparent 68%),
-      radial-gradient(ellipse 50% 42% at 15% 26%, rgba(77,125,255,.22), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 88% 62%, rgba(255,77,160,.15), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 50% 98%, rgba(245,200,75,.10), transparent 72%),
-      var(--black);
-  }
-  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 22px}
-
-  /* nav */
-  nav{border-bottom:1px solid var(--line);position:sticky;top:0;
-      background:rgba(7,5,16,.72);backdrop-filter:blur(10px);z-index:10}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;
-          padding:14px 22px;max-width:760px;margin:0 auto}
-  .brand{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.25rem;
-         display:flex;align-items:center;gap:2px}
-  .brand .n{color:var(--gold)}
-  .brand .rest{color:var(--ink);font-weight:600;font-size:.95rem;margin-left:6px}
-  .nav-in a.home{font-size:.9rem;color:var(--muted);font-weight:500}
-  .nav-in a.home:hover{color:var(--gold-bright);text-decoration:none}
-
-  /* main */
-  main{flex:1 0 auto;padding:48px 0 64px}
-  .badge{display:inline-flex;align-items:center;gap:8px;
-         background:rgba(255,77,77,.10);border:1px solid rgba(255,77,77,.32);
-         color:#ff9d9d;font-size:.8rem;font-weight:600;letter-spacing:.4px;
-         text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:20px}
-  h1{font-family:'Fredoka',sans-serif;font-weight:700;
-     font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;color:#fff;margin-bottom:14px}
-  .lede{color:var(--muted);font-size:1.08rem;max-width:60ch;margin-bottom:8px}
-
-  h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.4rem;color:#fff;
-     margin:44px 0 6px;display:flex;align-items:center;gap:10px}
-  h2 .num{display:inline-flex;align-items:center;justify-content:center;
-          width:32px;height:32px;border-radius:9px;font-size:1rem;
-          background:linear-gradient(180deg,var(--gold),#e0a92f);color:#1a1206;flex-shrink:0}
-  h3{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.08rem;color:#fff;margin-bottom:6px}
-  .sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
-        padding:24px 26px;margin-top:14px}
-  .card.recommended{border-color:rgba(62,207,106,.30);
-                    background:linear-gradient(180deg,rgba(62,207,106,.06),rgba(255,255,255,.03))}
-  .tag-rec{display:inline-block;background:rgba(62,207,106,.14);
-           border:1px solid rgba(62,207,106,.34);color:#8ef0b0;
-           font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;
-           padding:3px 10px;border-radius:999px;margin-bottom:12px}
-
-  ol.steps{list-style:none;counter-reset:step;margin:6px 0 0}
-  ol.steps li{counter-increment:step;position:relative;padding:10px 0 10px 44px;
-              border-top:1px solid var(--line)}
-  ol.steps li:first-child{border-top:none}
-  ol.steps li::before{content:counter(step);position:absolute;left:0;top:11px;
-              width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);
-              border:1px solid var(--line);color:var(--gold-bright);
-              font-family:'Fredoka',sans-serif;font-weight:600;font-size:.9rem;
-              display:flex;align-items:center;justify-content:center}
-  ol.steps b{color:#fff;font-weight:600}
-
-  ul.plain{list-style:none;margin:6px 0 0}
-  ul.plain li{position:relative;padding:6px 0 6px 24px;color:var(--ink)}
-  ul.plain li::before{content:"";position:absolute;left:4px;top:15px;
-              width:6px;height:6px;border-radius:50%;background:var(--gold)}
-
-  .btn-email{display:inline-flex;align-items:center;gap:9px;margin-top:16px;
-             background:linear-gradient(180deg,var(--gold),#e0a92f);color:#1a1206;
-             font-family:'Fredoka',sans-serif;font-weight:600;font-size:.98rem;
-             padding:12px 22px;border-radius:12px}
-  .btn-email:hover{transform:translateY(-2px);text-decoration:none;
-             box-shadow:0 8px 24px rgba(245,200,75,.22);transition:.2s}
-
-  .note{display:flex;gap:12px;align-items:flex-start;
-        background:rgba(255,77,77,.07);border:1px solid rgba(255,77,77,.26);
-        border-radius:14px;padding:16px 18px;margin-top:28px}
-  .note svg{flex-shrink:0;margin-top:2px}
-  .note p{font-size:.95rem;color:#ffc9c9}
-  .note b{color:#fff}
-
-  code{background:rgba(255,255,255,.08);border:1px solid var(--line);
-       border-radius:6px;padding:2px 7px;font-size:.9em;color:var(--gold-bright);
-       font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
-  .help{margin-top:36px;color:var(--muted);font-size:.95rem}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;margin-top:8px}
-  footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}
-  footer .links a{color:var(--muted);font-size:.9rem}
-  footer .links a:hover{color:var(--gold-bright);text-decoration:none}
-  footer .copy{color:var(--muted);font-size:.85rem;opacity:.8}
-
-  @media (max-width:520px){
-    main{padding:32px 0 48px}
-    .card{padding:20px 18px}
-    h2{font-size:1.25rem}
-  }
-</style>
+<link rel="stylesheet" href="/css/guide.css">
+<link rel="stylesheet" href="/css/legal.css">
+<meta name="theme-color" content="#0a0620">
 <meta name="google-adsense-account" content="ca-pub-6906001828646372">
 </head>
 <body>
-<div class="cosmos" aria-hidden="true"></div>
-
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Pipdle home">
-      <span class="n">Pipdle</span>
-    </a>
-    <a class="home" href="/">← Back to home</a>
-  </div>
-</nav>
-
-<main>
-  <div class="wrap prose">
-<nav class="top"><a href="/">&larr; Back to Pipdle</a></nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><div class="top"><a href="/"><img src="/img/logo.svg" alt="Pipdle home" width="112" height="46"></a><a class="big" href="/game">Play today</a></div>
+</header>
+<main id="main">
+  <div class="doc">
     <h1>Terms and Conditions</h1>
-    <p class="meta">Last Updated: December 9, 2026</p>
+    <p class="meta">Last Updated: December 25, 2026</p>
 
     <p>These Terms and Conditions (&ldquo;Terms&rdquo;) govern your access to and use
       of Pipdle, available as a mobile app and as a website at
-      pipdle.app and www.pipdle.com (the &ldquo;App&rdquo;), operated by HiiPointe Games LLC
+      www.pipdle.com and our other web addresses, such as pipdle.app (the &ldquo;App&rdquo;), operated by HiiPointe Games LLC
       (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;).</p>
     <p>By downloading, installing, or using the App and these websites, you agree to be bound by these
       Terms. If you do not agree, you must not use the App and these websites.</p>
 
     <h2>1. Eligibility</h2>
-    <p>You must meet the minimum age required in your jurisdiction to use the App and these websites. If
+    <p>You must be at least 13 years old, and old enough under the law where you live, to use the App and these websites. If
       you are under the age of majority, you may only use the App and these websites with the consent
       and supervision of a parent or legal guardian.</p>
 
@@ -181,18 +44,19 @@
       Terms.</p>
 
     <h2>3. Accounts / Usernames / Data Collection</h2>
-    <h3>Username (Required)</h3>
-    <p>A username (display name) is required to play. Usernames are pseudonymous
-      gameplay identifiers and are not intended to identify you personally. You agree
-      not to include personal or inappropriate content in your username. Usernames
+    <h3>Username</h3>
+    <p>You can play as a guest on our websites without a username. The phone apps, and creating
+      an account, need one. Your username is public on
+      leaderboards. You agree not to put personal or inappropriate content in it. To report a username or
+      anything else in the game, email us; we look at every report and may rename or remove an account. Usernames
       may be changed at any time within the App and these websites.</p>
-    <h3>Optional Account Linking</h3>
-    <p>You may optionally create an account using an email address and password to
-      save and transfer progress across devices. Providing an email address
+    <h3>Optional Account</h3>
+    <p>You may optionally create an account with a username and password, and an email
+      address if you wish, to save and transfer progress across devices. Providing an email address
       constitutes personal information, which is collected and used to enable account
       features, and to send you the communications described below, as set out in
       our Privacy Policy. Providing this information
-      is voluntary. Without account linking, gameplay progress may be lost if the App and these websites
+      is voluntary. Without an account, gameplay progress may be lost if the App and these websites
       is deleted, you log out, or you change devices.</p>
     <p>You are responsible for maintaining the confidentiality of your login
       credentials. We may remove or suspend accounts that violate these Terms.</p>
@@ -204,9 +68,8 @@
 
     <h2>4. Privacy</h2>
     <p>Your use of the App and these websites is also governed by our
-      <a href="/privacy.html">Privacy Policy</a>, which explains how information is
-      collected, used, and protected. By using the App and these websites, you agree to the practices
-      described in the Privacy Policy.</p>
+      <a href="/privacy">Privacy Policy</a>, which explains how information is
+      collected, used, and protected. Please read it.</p>
 
     <h2>5. Free Play, Pipdle Premium and Advertising</h2>
     <p>The App is free to download and play, and every Daily puzzle stays free.</p>
@@ -236,19 +99,21 @@
         for. <strong>Deleting your Pipdle account or the App does not cancel your
         subscription</strong>; cancel it with Apple or Google first.</li>
       <li><strong>Refunds.</strong> Refunds are handled by Apple or Google under their own
-        policies. We cannot issue them ourselves.</li>
+        policies. Apple decides refunds for App Store purchases. For Google Play
+        purchases you can also contact us, and we may be able to refund you through Google.
+        If you live in the European Union or the UK you may have a right to cancel within 14 days of buying; Apple and
+        Google explain how when you buy.</li>
       <li><strong>Welcome gift.</strong> The first time an account subscribes, it receives a
         one-time welcome gift of in-game Stars and Streak Savers. It is given once per
-        account, ever. If a purchase is refunded or reversed, we may remove the gift.</li>
+        account, ever. It is a free bonus: it cannot be bought, it is not needed to play, and it has no value outside the game. If a purchase is refunded or reversed, we may remove the gift.</li>
       <li><strong>In-game items.</strong> Stars, Streak Savers and other in-game items have
         no cash value and cannot be sold, transferred or exchanged for money.</li>
       <li><strong>Fair play.</strong> Premium never changes Daily times, scores, ranks or
         leaderboard places. Everything in the welcome gift can also be earned in the game
         for free.</li>
     </ul>
-    <p>The free version of the App is supported by third-party advertising (including
-      Google AdSense on the web version). By using the App and these websites, you acknowledge that advertisements may be
-      displayed. We are not responsible for the content or practices of third-party
+    <p>The free phone apps are supported by third-party advertising (Google AdMob). Our websites
+      show no ads today; if we add them, they will come from Google AdSense. We are not responsible for the content or practices of third-party
       advertisers.</p>
 
     <h2>6. Acceptable Use</h2>
@@ -274,6 +139,8 @@
       interruptions of service.</p>
 
     <h2>9. Disclaimers</h2>
+    <p>Nothing in these Terms takes away rights that the law where you live gives you as a consumer and that cannot be
+      changed by an agreement. Sections 9, 10, 11 and 14 apply only as far as that law allows.</p>
     <p>THE APP IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE,&rdquo; WITHOUT
       WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
       MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. YOUR USE
@@ -297,7 +164,8 @@
       account in accordance with our Privacy Policy.</p>
 
     <h2>13. Changes to These Terms</h2>
-    <p>We may update these Terms from time to time. Continued use of the App and these websites after
+    <p>We may update these Terms from time to time, and we change the date at the top when we do. If a change matters
+      to you, we will say so in the game before it starts. Continued use of the App and these websites after
       updates constitutes acceptance of the revised Terms.</p>
 
     <h2>14. Governing Law</h2>
@@ -305,7 +173,19 @@
       Missouri, without regard to conflict of law principles. Any disputes shall be
       resolved in the courts located in Kansas City, Missouri.</p>
 
-      <h2>15. Contact</h2>
+    <h2>15. If you got the App from Apple&rsquo;s App Store</h2>
+    <p>These Terms are between you and HiiPointe Games LLC, not Apple. We, not Apple, are responsible for the App, its
+      support, any warranty, and any claim about it, including claims about product liability, consumer protection or
+      intellectual property. Apple has no duty to support the App. If the App fails a warranty that applies, you
+      can tell Apple, which will refund what you paid for the App, if anything; as far as the law allows, Apple has no other
+      warranty duty.</p>
+    <p>Your license is for Apple devices that you own or control, as Apple&rsquo;s Usage Rules allow, including Family
+      Sharing. You confirm that you are not in a country under a United States embargo and not on a United States list
+      of prohibited or restricted parties. Follow the terms of others that apply to you, such as your mobile data plan. Apple and
+      its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you.</p>
+
+
+      <h2>16. Contact</h2>
     <p>HiiPointe Games LLC<br />
       7430 Jefferson Street, Kansas City, Missouri 64114, United States<br />
       Email: <a href="mailto:contactus@hiipointegames.com">contactus@hiipointegames.com</a></p>
@@ -315,17 +195,6 @@
       these Terms and Conditions.</p>
   </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="/">Home</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms &amp; Conditions</a>
-      <a href="mailto:contactus@hiipointegames.com">Contact Us</a>
-    </div>
-    <p class="copy">© 2026 HiiPointe Games LLC · Smart games for smart people.</p>
-  </div>
-</footer>
+<footer><nav aria-label="Site"><a href="/">Home</a><a href="/game">Play</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/premium/">Premium</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:contactus@hiipointegames.com">Contact</a></nav><p>HiiPointe Games LLC, Kansas City. Founded by Bryce Casper and David Kearney.</p></footer>
 </body>
 </html>
