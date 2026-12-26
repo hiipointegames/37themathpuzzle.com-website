@@ -8,7 +8,7 @@ const path = require('path');
 const BRAND = require('./brand');
 
 const ROOT = __dirname;
-const SKIP_DIRS = new Set(['.git', 'node_modules']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools']); // tools: not deployed; its guides are checked as built pages
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -52,9 +52,9 @@ test('every page has the favicon and the apple-touch-icon, and the files exist',
   }
 });
 
-test('the home page leads with the one-liner, and its meta descriptions are the one-liner', () => {
+test('the home page states the one-liner under its name, and its meta descriptions are the one-liner', () => {
   const t = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(t, new RegExp(`<h1 id="title">${BRAND.NAME}<span class="tag">[^<]+</span></h1>\\s*<p class="hero-lead">${BRAND.ONE_LINER} `));
+  assert.match(t, new RegExp(`<p class="nm">${BRAND.NAME}</p>\\s*<p class="tg">[^<]+</p>\\s*<p class="hero-lead">${BRAND.ONE_LINER} `));
   for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
     assert.ok(t.includes(`<meta ${tag} content="${BRAND.ONE_LINER}">`), tag);
   }
@@ -127,7 +127,7 @@ test('Wordle appears only as a comparison, never as if Pipdle were part of it', 
   assert.match(t, /not connected to Wordle or The New York Times/);
 });
 
-test('the "Why 37?" naming story is gone everywhere, and its old address 301s to the blog', () => {
+test('the "Why 37?" naming story is gone everywhere, and its old address 301s to the guides', () => {
   // vercel.json is exempt: it names the old address in order to redirect it.
   const hits = textFiles.filter((f) => rel(f) !== 'vercel.json' && /why-37|why 37|started as 37/i.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
@@ -136,7 +136,7 @@ test('the "Why 37?" naming story is gone everywhere, and its old address 301s to
   for (const src of ['/blog/why-37', '/blog/why-37/']) {
     const r = v.redirects.find((x) => x.source === src);
     assert.ok(r, src);
-    assert.strictEqual(r.destination, '/blog/');
+    assert.strictEqual(r.destination, '/guides/');
     assert.strictEqual(r.statusCode, 301);
   }
 });
@@ -145,7 +145,8 @@ test('no page, legal page or llms.txt mentions 37: the target is random now (Bry
   // Identifiers that cannot change are removed before checking: the Google Play package id, the
   // social handles, the AdSense publisher id, and decimals inside SVG paths and CSS. vercel.json
   // names the old hosts to redirect them; ads.txt files carry the publisher id.
-  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt']);
+  // js/practice-rules.js is the game's own code and rolls: a random target can be any number. js/qrcode.js is a library's number tables.
+  const skip = new Set(['vercel.json', 'ads.txt', 'app-ads.txt', 'js/practice-rules.js', 'js/qrcode.js']);
   const hits = [];
   for (const f of textFiles) {
     if (skip.has(rel(f)) || path.basename(f).startsWith('google')) continue;
@@ -160,9 +161,26 @@ test('no page, legal page or llms.txt mentions 37: the target is random now (Bry
   assert.deepStrictEqual(hits, []);
 });
 
-test('no subpage offers a web or browser version: phone apps only (Bryce, 2026-12-07)', () => {
-  // terms.html and privacy.html are exempt: they must describe every service that exists.
+test('no page sends players to the old game address: the game is at /game on this site (David, 2026-12-23)', () => {
+  // terms.html and privacy.html are exempt until the switch: they must describe every service that exists.
   const hits = textFiles.filter((f) => !['terms.html', 'privacy.html', 'vercel.json'].includes(rel(f)) && !rel(f).startsWith('api/')
-    && /pipdle\.app|class="web-btn"|class="jump-play"|Play in browser|browser version|desktop version/i.test(fs.readFileSync(f, 'utf8')));
+    && /pipdle\.app|class="web-btn"|class="jump-play"/i.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(hits.map(rel), []);
+});
+
+test('until our fonts arrive, a stand-in of the same size holds their place, so nothing jumps', () => {
+  for (const file of ['css/home.css', 'css/guide.css']) {
+    const css = require('node:fs').readFileSync(require('node:path').join(__dirname, file), 'utf8');
+    for (const [name, size] of [['Unbounded', '138%'], ['Inter', '106%']]) {
+      assert.match(css, new RegExp(`font-family:"${name} Stand-in";src:local\\([^}]*size-adjust:${size}`), `${file} ${name}`);
+      assert.match(css, new RegExp(`:"${name}","${name} Stand-in",`), `${file} uses the ${name} stand-in`);
+    }
+  }
+});
+
+// For pictures the nightly check only tells us; people do the removing (app repo, 20261224010000_account_forget.sql).
+test('the privacy page does not promise that leftovers go by themselves', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8').replace(/\s+/g, ' ');
+  assert.ok(!text.includes('is removed by a daily check'));
+  assert.ok(text.includes('A daily check looks for anything that slips through, and we remove it.'));
 });

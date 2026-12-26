@@ -1,0 +1,100 @@
+<!--
+{
+ "published": "2026-12-23",
+ "updated": "2026-12-23",
+ "title": "How to Solve Any Pipdle: A Simple Strategy That Works",
+ "h1": "How to solve any Pipdle",
+ "description": "A simple three-step method for reaching the target with all seven dice: pick an anchor, count the gap, spend the rest. With worked solves and a trick for odd and even gaps.",
+ "lede": "Get close with two or three dice. Count how far off you are. Then use up the rest to close the gap. That is the whole method, and it works on every puzzle.",
+ "card": "How to solve any Pipdle",
+ "cardText": "Pick an anchor, count the gap, spend the rest.",
+ "picture": "terra-s",
+ "color": "gr",
+ "chips": [
+  [
+   "method",
+   "The method"
+  ],
+  [
+   "anchor",
+   "Anchor"
+  ],
+  [
+   "gap",
+   "Gap"
+  ],
+  [
+   "odd",
+   "Odd or even"
+  ],
+  [
+   "spare",
+   "Spare dice"
+  ],
+  [
+   "colors",
+   "Power Dice"
+  ],
+  [
+   "stuck",
+   "Stuck?"
+  ],
+  [
+   "questions",
+   "Questions"
+  ]
+ ],
+ "more": [
+  "power-dice",
+  "powers-worth-knowing",
+  "order-of-operations"
+ ]
+}
+-->
+<section id="method"><h2>The method in one minute</h2>
+<p>Most people start by pushing small dice around and hoping. It feels like work because every move changes the total only a little. Start big instead.</p>
+<ol class="ladder"><li class="gr"><b>1</b><div><h3>Pick an anchor</h3><p>Use two or three dice to land near the target. Multiplying is usually the fastest way there.</p></div></li><li class="cy"><b>2</b><div><h3>Count the gap</h3><p>How far is the anchor from the target? That number is now your real puzzle.</p></div></li><li class="mg"><b>3</b><div><h3>Spend the rest</h3><p>Use every die you have left to make exactly the gap. No die may stay behind.</p></div></li></ol>
+<p>The point of the anchor is to turn a hard question into an easy one. “Make 47 with seven dice” is hard. “Make 1 with a 4, two 2s and a 1” takes a few seconds.</p></section>
+
+<section id="anchor"><h2>Step 1: find an anchor</h2>
+<p>Look at the target and ask which multiplication lands near it. Near is enough. Being 3 or 4 away is often better than being exactly right, because you still have dice to use up.</p>
+<div class="table"><table><thead><tr><th scope="col">Target near</th><th scope="col">Anchors to look for</th></tr></thead><tbody>
+<tr><th scope="row">10 to 20</th><td>4 × 4 = 16, 6 × 3 = 18, 5 × 3 = 15, or simply adding</td></tr>
+<tr><th scope="row">20 to 30</th><td>5 × 5 = 25, 6 × 4 = 24, 3 ^ 3 = 27</td></tr>
+<tr><th scope="row">30 to 45</th><td>6 × 6 = 36, 2 ^ 5 = 32, 6 × (5 + 2) = 42</td></tr>
+<tr><th scope="row">45 to 70</th><td>6 × (5 + 3) = 48, 4 ^ 3 = 64, 5 × 6 × 2 = 60</td></tr>
+<tr><th scope="row">70 and up</th><td>3 ^ 4 = 81, 5 × 5 × 3 = 75, 6 × 6 × 3 = 108</td></tr></tbody></table></div>
+<p>Parentheses give you more anchors than your dice seem to allow. There is no 8 on a die, but there is a 5 + 3. There is no 9, but there is a 4 + 5.</p></section>
+
+<section id="gap"><h2>Step 2: count the gap</h2>
+<p>Say the target is 33 and your dice are 6, 5, 4, 3, 2, 2 and 1. The anchor 6 × 5 gives 30, so the gap is 3. You have 4, 3, 2, 2 and 1 left, and they must make 3 between them.</p>
+<p>Adding all five gives 12, which is 9 too many. Taking a die away instead of adding it moves the total by twice its value. So you would need to flip dice worth 4 and a half. That is impossible, which tells you to try something else: 3 × 2 − 4 + 2 − 1 = 3. The whole line is 6 × 5 + 3 × 2 − 4 + 2 − 1 = 33.</p>
+<p>That “twice its value” rule is worth remembering. Once you know it, closing the gap stops being guesswork.</p></section>
+
+<section id="odd" class="gold"><div><h2>The odd or even trick</h2>
+<p>Add up the dice you have left. If you only use plus and minus on them, the result will always be odd when that sum is odd, and even when that sum is even. No arrangement will change it.</p>
+<p>So compare it with your gap. If one is odd and the other is even, stop trying plus and minus. Multiply two of the dice instead. As long as at least one of the two is odd, that switches the result from odd to even, or back.</p></div></section>
+
+<section id="try"><h2>See it happen</h2>
+<p>The dice 5, 3, 2 and 1 add up to 11, which is odd. Try the choices below. Every one that uses only plus and minus is odd as well.</p>
+{{toy}}
+<p>Players who know this trick save a lot of time, because they never hunt for an answer that can’t exist.</p></section>
+
+<section id="spare"><h2>Step 3: get rid of spare dice</h2>
+<p>Often the anchor is nearly perfect and the problem is that you have too many dice left. These combinations use dice up without doing much:</p>
+<ul class="tips"><li><img src="/img/h-white.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Make a zero</h3><p>Two equal dice cancel out, such as 5 − 5. So do three dice when two add up to the third: 6 − 4 − 2.</p></div></li><li><img src="/img/h-blue.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Multiply by one</h3><p>A 1 can multiply anything and change nothing. Neighbors work too: × (4 − 3) uses two dice for free.</p></div></li><li><img src="/img/h-green.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Let a zero swallow dice</h3><p>Anything times zero is zero. In 5 × 6 + (5 − 5) × (5 + 4 + 2) = 30, five dice disappear at once.</p></div></li><li><img src="/img/h-red.webp" alt="" width="84" height="84" loading="lazy"><div><h3>Use a power of 1</h3><p>1 ^ 6 is still 1, so a 1 can hide any die in its exponent.</p></div></li></ul></section>
+
+<section id="colors"><h2>With Power Dice, start with red</h2>
+<p>In Challenge at least one colored die has to follow its rule. In Expert all three do. The red die is the hardest to place, so decide where it goes before anything else. Then place blue inside a multiplication, and keep green for last, because adding or subtracting fits almost anywhere.</p>
+<p>In other words, red often <em>is</em> your anchor. A red 2 as an exponent turns a 5 into 25 or a 6 into 36. The <a href="/power-dice/">Power Dice guide</a> shows exactly what counts and what doesn’t.</p></section>
+
+<section id="stuck"><h2>When you are stuck</h2>
+<p>If the leftovers won’t make the gap after four or five tries, change the anchor. This is the habit that separates quick solvers from slow ones. Moving the same small dice around again rarely helps. A new anchor gives you a new gap and different leftovers, and one of them is usually easy.</p>
+<p>In Practice there is no clock, so it is the best place to train this. Set yourself a rule: three anchors before you ask for help.</p>
+{{cta}}</section>
+
+<section id="questions"><h2>Common questions</h2>
+<h3>Is there always an answer?</h3><p>Yes. Every roll in Pipdle is checked before you see it, and most have many answers. Two people can solve the same Daily in completely different ways and both be right.</p>
+<h3>Should I use the big dice first?</h3><p>Usually. Big dice make good anchors, and small dice are better for closing a gap because they change the total gently. If you use up the 1s and 2s early, you will miss them later.</p>
+<h3>Can I put two dice together to make a bigger number?</h3><p>No. A 3 and a 1 are never 31. Each die is its own number, and there has to be a sign between them.</p>
+<h3>How long should a Daily take?</h3><p>A few minutes is normal. The clock allows a little over 15 minutes, and the fastest times on the podium are often under a minute.</p></section>

@@ -11,7 +11,7 @@ module.exports = Object.freeze({
   ONE_LINER:
     'Pipdle is a free daily math puzzle: roll 7 dice and combine them to hit the target number.',
   SITE: 'https://www.pipdle.com', // this site; the bare pipdle.com redirects here
-  GAME: 'https://pipdle.app', // the playable web game
+  GAME: 'https://www.pipdle.com/game', // the full game in the browser (the app repo's web build)
   OLD_NAME_PATTERN: /37\s*(?:-|—|–|&mdash;|&ndash;|,)?\s*the math puzzle/i,
   OLD_DOMAIN_PATTERN: /37themathpuzzle\.(?:com|app)/,
   // The weekly $37 giveaway ended on 2026-12-06 and was removed from every page.

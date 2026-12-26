@@ -93,3 +93,25 @@ test('a hostile username stays one text part (the page paints parts with textCon
   assert.deepStrictEqual(v.headline[1], ['@<img src=x onerror=alert(1)>', 'who']);
   assert.ok(!PAGE.slice(PAGE.indexOf('function render(view)')).split('</script>')[0].includes('innerHTML'));
 });
+
+test('everyone gets a way to play in the browser, at the same level as the share', () => {
+  assert.strictEqual(playView(null).web, '/game');
+  assert.strictEqual(playView(row()).web, '/game?daily=expert');
+  assert.strictEqual(playView(row({ mode: 'daily', username: null })).web, '/game?daily=challenge');
+  assert.strictEqual(playView(row({ mode: 'daily_easy', result: 'forfeit' })).web, '/game?daily=easy');
+  assert.match(PAGE, /id="web-play" href="\/game"[^>]*>Play today's Daily in your browser</, 'there without the script too');
+  assert.doesNotMatch(PAGE, /is a phone game/);
+});
+
+test('ALERT: an error answer or our own code breaking on this page is reported', () => {
+  assert.match(PAGE, /<script src="\/js\/report\.js"><\/script>/);
+  for (const part of ['play-log', 'play-link', 'play-card', 'play-qr', 'play-function']) assert.ok(PAGE.includes(`'${part}'`), part);
+});
+
+test('ALERT: when the server function cannot read the page, the visitor gets the plain page, which reports it', async () => {
+  const real = fs.readFileSync, sent = {};
+  const handler = require('../api/play.js');
+  fs.readFileSync = () => { throw new Error('gone'); };
+  try { await handler({ query: { code: 'abc123xy' } }, { writeHead: (s, h) => Object.assign(sent, { s, ...h }), end: () => {} }); } finally { fs.readFileSync = real; }
+  assert.strictEqual(sent.s, 302); assert.strictEqual(sent.Location, '/play/?fallback=1&code=abc123xy');
+});
