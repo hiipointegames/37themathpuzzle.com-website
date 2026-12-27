@@ -216,6 +216,17 @@ test('the big pictures are sharp on a 2x screen: ring, the die in the middle of 
   assert.match(fs.readFileSync(path.join(ROOT, 'js/home.js'), 'utf8'), /b\.width < 820 \? 3 : 2/, 'the galaxy is drawn at a phone\'s real sharpness');
 });
 
+test('on a phone the words never lie on top of the dice galaxy while it is at rest (David, 2026-12-27)', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8'), at = css.indexOf('@media(max-width:820px){.sky'), phone = css.slice(at, css.indexOf('@media(prefers-reduced-motion:reduce){.gal{height:auto}', at));
+  const pips = phone.match(/\.gal #pips\{([^}]*)\}/)[1], say = phone.match(/\.gal \.say\{([^}]*)\}/)[1], pin = phone.match(/\.gal \.pin\{([^}]*)\}/)[1];
+  // The picture takes its own room on the page (it was laid under a 619 px block of text) and waits under the menu.
+  assert.match(pips, /position:sticky/); assert.match(pips, /top:104px/); assert.match(pips, /height:min\(100svh - 104px,125vw\)/);
+  assert.match(pin, /height:auto/); assert.match(pin, /overflow:visible/, 'anything else would switch sticky off');
+  assert.match(say, /margin:18vh 0 0/, 'some scrolling before the words slide over it');
+  assert.match(css, /max-width:820px\) and \(prefers-reduced-motion:reduce\)\{\.gal #pips\{position:relative;top:0\}\.gal \.say\{margin-top:0\}\}/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'js/home.js'), 'utf8'), /cy = ph \? h \* \.5 : .*Math\.min\(w \* \.42, h \* \.5\)/, 'in the middle of its room, and no wider than the screen');
+});
+
 test('the scroll cue links to the dice galaxy, and there is no Pause button (Bryce, 2026-12-07)', () => {
   assert.match(html, /<a class="scroll-cue" href="#galaxy"><span class="cue-label">Scroll<\/span><i aria-hidden="true"><\/i><\/a>/);
   assert.doesNotMatch(html, /motion-btn|Pause animation/);
